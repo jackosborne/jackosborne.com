@@ -5,6 +5,7 @@ title: "Resolutions for 2011"
 tags: ["blog", "life"]
 excerpt: ""
 eleventyExcludeFromCollections: true
+noindex: true
 ---
 
 I'm not normally one to moan, I usually keep what I'm thinking to myself, but to say I'm glad to see the back of 2010 is a massive understatement. This time last year I blogged about my plans for the [year ahead](/blog/2009/12/resolutions-for-2010/) but unfortunately things don't always turn out the way you intended. I'm not going to bore you with the whys, we've all been there, I'm just really looking forward to the new year.

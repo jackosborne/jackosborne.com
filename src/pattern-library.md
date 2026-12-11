@@ -7,4 +7,7 @@ css:
   - /_/css/pattern-library.min.css
 js:
   - /_/js/pattern-library.min.js
+noindex: true
+sitemap:
+  ignore: true
 ---

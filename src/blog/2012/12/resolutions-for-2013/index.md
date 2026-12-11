@@ -5,6 +5,7 @@ title: "Resolutions for 2013"
 tags: ["blog", "life"]
 excerpt: ""
 eleventyExcludeFromCollections: true
+noindex: true
 ---
 
 It's 4pm on New Years eve and I've just realised that I've forgot to write my annual review/resolutions. So, I'm just going to start writing franticly with little or no plan and see where it takes me.

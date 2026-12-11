@@ -5,6 +5,7 @@ title: "Resolutions for 2010"
 tags: ["life"]
 excerpt: ""
 eleventyExcludeFromCollections: true
+noindex: true
 ---
 
 I'm not a great one for New Years Resolutions. The reason is simple, I don't like failure and when most people make a resolution this is exactly what they are doing. However, exactly one year ago, I decided to [break my tradition](/blog/2008/12/resolutions-for-2009/ "Jack Osborne 2009 Resolutions"). The reason was simple, I knew that if I published my aims and goals for the forthcoming year I would be more likely to see them through as people had been able to see what I had laid down for myself.

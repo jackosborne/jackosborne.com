@@ -5,6 +5,7 @@ title: "Resolutions for 2012"
 tags: ["blog", "life"]
 excerpt: ""
 eleventyExcludeFromCollections: true
+noindex: true
 ---
 
 In what is becoming traditional for this blog, it's time to post my resolutions for the coming year. If you fancy a nosey then feel free to have a peak at my previous posts; [2009](/blog/2008/12/resolutions-for-2009/), [2010](/blog/2009/12/resolutions-for-2010/) & [2011](/blog/2010/12/resolutions-for-2011/).
