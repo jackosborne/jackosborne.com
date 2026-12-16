@@ -6,7 +6,30 @@
 
   {{ pageIntro(title, product, overview) }}
 
-    <div class="banner{% if banner.length > 1 %} has-controls{% endif %}">
+  {% if highlights and highlights.length %}
+  <div class="highlights">
+    {% for row in highlights %}
+      {% set grouped = row.width == 'half' and row.images %}
+      {% if grouped %}
+      <div class="highlights__row">
+      {% endif %}
+      {% for item in (row.images if grouped else [row]) %}
+        {% set image = item.url | highlightImageSrc %}
+        <div class="highlights__item{% if row.width == 'half' %} highlights__item--half{% endif %}"{% if not image %} aria-hidden="true"{% endif %}>
+          {% if image and row.width == 'half' %}
+            {% responsiveImage image, item.alt, "(min-width: 1512px) 648px, (min-width: 1280px) calc(50vw - 108px), (min-width: 1024px) calc(50vw - 44px), calc(100vw - 64px)", "wide" %}
+          {% elif image %}
+            {% responsiveImage image, item.alt, "(min-width: 1512px) 1320px, (min-width: 1280px) calc(100vw - 192px), calc(100vw - 64px)", "wide" %}
+          {% endif %}
+        </div>
+      {% endfor %}
+      {% if grouped %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% elif banner and banner.length %}
+  <div class="banner{% if banner.length > 1 %} has-controls{% endif %}">
     <div class="banner-container">
       <span class="loader"></span>
       {% for item in banner %}
@@ -32,6 +55,8 @@
     {% endif %}
 
   </div>
+
+  {% endif %}
 
   <div class="content grid reading-layout">
       <div class="main content-main prose row-start-7 row-end-19">

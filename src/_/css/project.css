@@ -188,11 +188,48 @@
     margin-top: var(--space-6);
   }
 
-  #case-study .banner:has(+ .highlights) {
-    margin-bottom: var(--space-3);
+  #case-study :is(.highlights, .highlights__row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  #case-study .highlights {
+    width: min(100%, 1320px);
+    margin: 0 auto var(--project-chapter-space);
+  }
+
+  #case-study .highlights__item {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-card-mobile);
+    background: var(--color-stage);
+  }
+
+  #case-study .highlights__item--half {
+    aspect-ratio: 4 / 3;
+  }
+
+  #case-study .highlights__item picture,
+  #case-study .highlights__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #case-study .highlights__item img {
+    object-fit: contain;
   }
 
   @media (min-width: 1024px) {
+    #case-study :is(.highlights, .highlights__row) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #case-study .highlights > :not(.highlights__item--half) {
+      grid-column: 1 / -1;
+    }
+
     #case-study .page-intro:has(+ .banner, + .highlights) {
       margin-bottom: var(--space-7);
     }
@@ -327,7 +364,7 @@
     border-radius: calc(0.5 * var(--spacing-unit));
     overflow: hidden;
   }
-  #case-study .content-main .quotes li .card blockquote {
+  #case-study .content-main .quotes li .card :is(blockquote, p) {
     color: var(--quote-supporting-ink);
     border: 0;
     font-size: var(--font-size-base);
@@ -335,8 +372,30 @@
     margin: 0;
     padding: 0;
   }
-  #case-study .content-main .quotes li .card blockquote strong {
+  #case-study .content-main .quotes li .card :is(blockquote, p) strong {
     color: var(--color-ink);
+  }
+  #case-study .content-main .reward-stack .card > span {
+    margin-top: auto;
+    color: var(--color-ink);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-xl);
+    letter-spacing: var(--tracking-lg);
+  }
+  #case-study .content-main .reward-stack .card strong {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  #case-study .content-main .reward-stack svg {
+    flex: none;
+    width: var(--space-3);
+    height: var(--space-3);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   #case-study .content-main .quotes li:before {
     display: none;

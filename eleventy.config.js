@@ -41,6 +41,46 @@ function localImagePath(value) {
   return value;
 }
 
+function isImageFile(file) {
+  return fs.statSync(file, { throwIfNoEntry: false })?.isFile();
+}
+
+function projectImageSources(src) {
+  const fallback = localImagePath(src);
+  if (!/^(?:src)?\/_\/images\/work\/(?:[^/]+\/)+(?:content|highlights|card)\/[^/]+$/.test(src)) {
+    return { fallback };
+  }
+
+  const directory = path.dirname(fallback);
+  const filename = path.basename(fallback);
+  const light = path.join(directory, "light", filename);
+  const dark = path.join(directory, "dark", filename);
+
+  if (!isImageFile(light)) return { fallback };
+  return { fallback: light, dark: isImageFile(dark) ? dark : undefined };
+}
+
+async function generateResponsiveImage(src, options, attributes) {
+  const { fallback, dark } = projectImageSources(src);
+  const metadata = await Image(fallback, options);
+  const html = Image.generateHTML(metadata, attributes);
+  if (!dark) return html;
+
+  const darkMetadata = await Image(dark, options);
+  const darkSources = Object.values(darkMetadata)
+    .filter((entries) => entries.length)
+    .map((entries) => {
+      const { sourceType, width, height } = entries[entries.length - 1];
+      const srcset = entries.map((entry) => entry.srcset).join(", ");
+      return `<source media="(prefers-color-scheme: dark)" type="${sourceType}" srcset="${srcset}" sizes="${attributes.sizes}" width="${width}" height="${height}">`;
+    })
+    .join("");
+
+  return html.startsWith("<picture>")
+    ? html.replace("<picture>", `<picture>${darkSources}`)
+    : `<picture>${darkSources}${html}</picture>`;
+}
+
 const responsiveImageProfiles = {
   phone: [240, 480, 720, 960],
   watch: [240, 480, 720, 960, 1296],
@@ -154,7 +194,7 @@ async function projectContentImages(content = "") {
           sizes: `(min-width: 1512px) ${(1320 - gaps) / columns}px, (min-width: 1280px) calc((100vw - ${192 + gaps}px) / ${columns}), calc((100vw - ${64 + gaps}px) / ${columns})`,
         };
       }
-      const metadata = await Image(localImagePath(node.attribs.src), {
+      const html = await generateResponsiveImage(node.attribs.src, {
         widths: profile.widths,
         // Case-study body images do not need lossless PNG fallbacks. WebP is
         // preferred, with progressive JPEG as the broadly compatible fallback.
@@ -172,17 +212,17 @@ async function projectContentImages(content = "") {
           quality: 88,
           progressive: true,
         },
+      }, {
+        alt: node.attribs.alt || "",
+        sizes: profile.sizes,
+        loading: "lazy",
+        decoding: "async",
       });
 
       return {
         start: node.startIndex,
         end: node.endIndex + 1,
-        html: Image.generateHTML(metadata, {
-          alt: node.attribs.alt || "",
-          sizes: profile.sizes,
-          loading: "lazy",
-          decoding: "async",
-        }),
+        html,
       };
     }),
   );
@@ -199,7 +239,7 @@ async function projectContentImages(content = "") {
 }
 
 async function responsiveImage(src, alt, sizes, profile = "phone") {
-  const metadata = await Image(localImagePath(src), {
+  return generateResponsiveImage(src, {
     widths: responsiveImageProfiles[profile] || responsiveImageProfiles.phone,
     formats: responsiveImageFormats[profile] || ["webp", "png"],
     outputDir: "./_site/_/images/generated/",
@@ -215,9 +255,7 @@ async function responsiveImage(src, alt, sizes, profile = "phone") {
       quality: 88,
       progressive: true,
     },
-  });
-
-  return Image.generateHTML(metadata, {
+  }, {
     alt,
     sizes,
     loading: "lazy",
@@ -346,6 +384,17 @@ module.exports = function (eleventyConfig) {
     require("./src/filters/nunjucks-dayjs-filter"),
   );
   eleventyConfig.addNunjucksFilter("imageSrc", imageSrc);
+  eleventyConfig.addNunjucksFilter("highlightImageSrc", (value) => {
+    const src = typeof value === "string" ? value.trim() : "";
+    if (!src) return "";
+    if (isRemoteUrl(src)) return src;
+    if (src.endsWith("/")) return "";
+
+    const { fallback } = projectImageSources(src);
+    const file = fs.statSync(fallback, { throwIfNoEntry: false });
+    if (file) return file.isFile() ? src : "";
+    return isProduction ? src : "";
+  });
   eleventyConfig.addNunjucksFilter("assetPath", (value) => {
     if (isProduction || typeof value !== "string") return value;
     return value.replace(/\.min\.(css|js)$/i, ".$1");
