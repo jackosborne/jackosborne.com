@@ -1,6 +1,6 @@
 ---
 title: Search
-metaDesc: "The Swarm Search redesign unified fragmented search flows into a single, intuitive hub—combining history, friends, and places with faster results and smarter filtering."
+metaDesc: "How I combined three separate search experiences in Swarm so people could find friends, places and past check-ins in one place."
 product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: Scattered across three separate views, users found themselves navigating a labyrinth of searches to uncover their activity and that of their friends. Over time, Swarm's search experience had become increasingly fragmented, leaving users frustrated and unsure where to find what they were looking for.

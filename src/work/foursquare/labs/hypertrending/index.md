@@ -1,6 +1,6 @@
 ---
 title: Hypertrending
-metaDesc: "Hypertrending was a Foursquare Labs showcase at SXSW 2019—an interactive, real-time heatmap visualising Austin’s activity through anonymised location data."
+metaDesc: "How we built a real-time map of Austin for SXSW 2019, using Foursquare’s location data to show where people were gathering."
 product: Foursquare Labs
 shortcode: Foursquare / Labs
 overview: Using anonymised data gathered from our existing app users, we sought to create a dynamic and immersive experience for attendees of the two-week technology segment of the SXSW festival in Austin, Texas, to discover the city. This innovative showcase paid homage to Foursquare's legacy in location-based services while inviting users to witness how our technology transforms real-time data into meaningful insights, enriching their exploration of Austin.

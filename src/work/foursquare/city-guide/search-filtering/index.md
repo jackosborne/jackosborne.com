@@ -1,6 +1,6 @@
 ---
 title: Search Filtering
-metaDesc: "City Guide Search Filtering reimagined Foursquare’s search experience with smarter filters, inline suggestions, and a dynamic bottom sheet for faster, more personal discovery."
+metaDesc: "How I redesigned search filters in Foursquare City Guide to help people narrow down their options and find places that suited their needs."
 product: Foursquare City Guide
 overview: Foursquare City Guide has been the go‐to tool for discovering local gems for years, but even the most trusted platforms must adapt to meet evolving user expectations. We identified an opportunity to enhance how users refine their results—ensuring searches remain personal and purposeful—while preserving the sense of discovery that makes Foursquare so engaging.
 shortcode: Foursquare / City Guide

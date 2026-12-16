@@ -1,6 +1,6 @@
 ---
 title: Apple Watch
-metaDesc: "The Swarm Apple Watch redesign streamlined check-ins, added stickers and detail views, and improved performance for faster, more intuitive on-the-go interactions."
+metaDesc: "How I redesigned Swarm for Apple Watch to make checking in quicker and bring more of the app’s personality to a smaller screen."
 product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: A streamlined version of Swarm for those who live constantly on the go. By focusing on essential actions, the Apple Watch app offers quicker check‐ins while keeping more detailed features on the mobile app for when users need greater control.

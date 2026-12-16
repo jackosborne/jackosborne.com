@@ -1,6 +1,6 @@
 ---
 title: Venue Page
-metaDesc: "The Swarm Venue Page redesign reintroduced rich venue details—photos, tips, and ratings—streamlining exploration within Swarm while bridging its handoff to City Guide."
+metaDesc: "How I redesigned Swarm’s venue pages to help people explore photos, tips and ratings without having to switch to City Guide."
 product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: When a friend checks into a venue, it sparks curiosity to explore that place further. Yet, with City Guide now housing all the information about a place, users communicated that the experience often frustrated them. Could Swarm prioritise key elements that align with its core purpose while still offering a venue page without overlapping the content of its sister app?

@@ -1,6 +1,6 @@
 ---
 title: PCI Cards
-metaDesc: "The PCI Cards redesign refreshed Swarm’s post check-in insights with dynamic trivia, user-generated content, and a modern visual language to boost engagement."
+metaDesc: "How I redesigned Swarm’s post check-in cards to bring back the element of surprise and help people discover patterns in their check-ins."
 product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: Concise insights that enrich your check‐in experience by revealing intriguing details about you and the places you visit. Each card offers a new perspective, adding a discovery layer that enhances your experience, keeping you engaged with each interaction.

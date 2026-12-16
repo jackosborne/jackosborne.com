@@ -1,6 +1,6 @@
 ---
 title: Touch Pages
-metaDesc: "Touch Pages brought Foursquare’s app content to mobile web users for the first time—offering a responsive, app-like experience that bridged web and app discovery."
+metaDesc: "How I designed and built Foursquare’s first mobile web experience, making venue information available to people without the app."
 product: Foursquare Web
 shortcode: Foursquare / Web
 overview: With responsive web design still in its infancy and Foursquare's desktop site not optimised for the growing number of mobile users, Touch Pages offered a bridge. This mobile-friendly web layer ensured anyone without the app could seamlessly view shared content on their mobile phone while providing a clear path to installing or opening the app directly.

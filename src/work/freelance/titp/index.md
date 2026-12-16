@@ -1,6 +1,6 @@
 ---
 title: Tweet in the Park
-metaDesc: "Tweet in the Park was a real-time web app that surfaced festival-related tweets into a single timeline, capturing the collective mood of T in the Park as it happened."
+metaDesc: "How missing T in the Park inspired me to build my first web app, bringing together tweets from festivalgoers in real time."
 #product: Freelance
 #shortcode: Freelance
 overview: Tweet in the Park was a lightweight web app built to capture the live pulse of Scotlands music festival T in the Park through Twitter. By aggregating festival-related tweets into a single, real-time feed, it offered a way to experience the energy, commentary, and shared moments of the festival without physically being there.

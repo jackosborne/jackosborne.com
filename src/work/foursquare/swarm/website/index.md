@@ -1,6 +1,6 @@
 ---
 title: Website
-metaDesc: "The Swarm website redesign transformed a static landing page into an interactive web companion—extending mobile app features like Year in Review to desktop users."
+metaDesc: "How I turned Swarm’s website from a simple landing page into a place where people could explore their check-in history on a larger screen."
 product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: The Swarm website had long been a static placeholder, simply redirecting users to the app store. The redevelopment aimed to create a versatile and engaging web platform that complemented the mobile app, offering users a more integrated and accessible experience.

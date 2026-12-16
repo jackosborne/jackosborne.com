@@ -1,6 +1,6 @@
 ---
 title: Add & Edit Flow
-metaDesc: "The City Guide Add & Edit Flow brought Foursquare’s venue editing tools to mobile—streamlining how users and Superusers update and create places on the go."
+metaDesc: "How I brought Foursquare’s venue editing tools to mobile, making it easier for people to add places and correct information on the go."
 product: Foursquare City Guide
 overview: Imagine arriving at your favourite café only to discover that the opening hours have changed. For years, fixing mistakes like this meant waiting until you got home, sitting at a computer, and navigating a desktop interface. But what if updating venue information could happen right where you were? Easily and in the moment when it matters most.
 shortcode: Foursquare / City Guide

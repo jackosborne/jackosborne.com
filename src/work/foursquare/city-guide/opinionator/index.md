@@ -1,6 +1,6 @@
 ---
 title: Opinionator
-metaDesc: "The City Guide Opinionator redesign refined Foursquare’s contribution flow with tailored questions, clearer progress, and expertise rewards to boost engagement and accuracy."
+metaDesc: "How I redesigned Foursquare’s Opinionator to make answering questions about places more relevant, rewarding and less repetitive."
 product: Foursquare City Guide
 overview: Whether it's a quick stop at a new café or a return to a neighbourhood favourite, every visit gives you something new—an opinion, insight, or knowledge you didn't have before. The Opinionator builds on this connection by tailoring questions to your familiarity, ensuring every contribution feels purposeful. The result? A community-driven tool that keeps venue information accurate, engaging, and deeply relevant.
 shortcode: Foursquare / City Guide

@@ -1,6 +1,6 @@
 ---
 title: Summaries
-metaDesc: "City Guide Summaries paired top tips with photos using machine learning—turning Foursquare’s venue pages into fast, visual highlights that captured what each place is known for."
+metaDesc: "How a Hack Week idea grew into a City Guide feature that paired tips with photos to show people what made a place worth visiting."
 product: Foursquare City Guide
 shortcode: Foursquare / City Guide
 overview: Venue pages are packed with content—photos, tips, tastes, and more—but not everyone has time to take it all in. Summaries distilled the best of a venue, pairing popular photos with standout tips to create quick, digestible snapshots. This feature surfaced what to see and what to try in a format that instantly highlighted what the place was known for.
