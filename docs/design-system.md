@@ -229,9 +229,9 @@ The site currently uses a deliberately light weight ladder. Large statements are
 | Hero statement | `clamp(34px, 5vw, 48px)` | 400 | 1.08 | 0 | Homepage introduction |
 | Page introduction | `clamp(18px, 1.5vw, 20px)` | 400 | 1.5 | 0 | Interior-page descriptions and opening paragraphs |
 | Product title | `clamp(22px, 2.4vw, 28px)` | 500 | 1.1 | `-0.02em` | Company or product group |
-| Body | 16px | 400 | 1.5 | 0 | Descriptions and details |
+| Body | 16px | 400 | 1.5 | 0 | Descriptions, details and footer |
 | Card label | 16px | 500 | 1 | `-0.01em` | Project reveal label |
-| Utility | 14px | 400–500 | 1.45 | 0 to `-0.01em` | Eyebrows, footer, status |
+| Utility | 14px | 400–500 | 1.45 | 0 to `-0.01em` | Eyebrows and status |
 
 Guidance:
 
@@ -445,9 +445,9 @@ Use whitespace to separate the footer from the page. Leave the top edge borderle
 
 At rest, only the current page uses primary ink. All other links, including Email, use muted ink. Hover brings links to primary ink and adds an underline.
 
-Place “© 2005–[current year] Jack Osborne” aligned with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Let the link wrap onto its own right-aligned line when space is limited. Keep both items muted at 14px, with 32px bottom padding at every width. Leave 72px below navigation on desktop and 48px on mobile.
+On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
 
-On mobile, stack Home, Explore, Utilities and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Do not convert the footer into cards or a large colored band.
+On mobile, stack Home, Explore, Utilities and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
 
 ## Interaction and motion
 
