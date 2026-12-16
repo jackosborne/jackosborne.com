@@ -265,7 +265,7 @@ Use fluid spacing for large canvases:
 - New homepage compositions may be designed as four conceptual columns, but their Eleventy implementation should align to the 24-track grid rather than introducing a competing grid foundation.
 - Desktop page gutter at 1280px and above: `96px`.
 - Default/tablet page gutter: `32px`.
-- Mobile grid at 640px and below: two conceptual columns for the header; content and footer collapse to one column.
+- Mobile grid at 640px and below: the header uses two columns. Main content and footer navigation collapse to one column.
 - Use `.wrapper` as the shared 1320px width constraint. Header, main, and footer own the shared horizontal gutters: 32px by default and 96px from 1280px. The header switches from its stacked layout to its three-column layout at the same 1280px boundary; main top spacing changes from 96px to 128px there as well. This replaces the separate 1024px shell-spacing transition, avoiding an extra snap during resizing. Homepage component compositions retain their own 1024px breakpoint.
 - Use the shared grid rather than introducing page-specific maximum widths without a clear editorial need.
 
@@ -436,11 +436,18 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Keep the copyright concise: “© 2005–[current year] Jack Osborne. All rights reserved.” Place it in a separate full-width row aligned with Home, retaining the muted 14px treatment, a 24px gap below navigation, and 32px footer bottom padding at every viewport width.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Above 640px, size each of the four link groups to its content and distribute the remaining space evenly between groups. Keep the first three groups left-aligned and align the contact links to the right edge with Back to top. On mobile, left-align all four groups.
 
-The footer is separated by a single soft-gray hairline. It uses the same four-column grid for site, elsewhere, social, and back-to-top links. Muted text is the default; hover moves links to primary ink and adds an underline.
+- Home occupies the first column on its own.
+- Explore groups About and Blog.
+- Utilities groups RSS, Sitemap and Pattern Library.
+- Contact lists LinkedIn, Twitter and Email in that order.
 
-On mobile, footer groups stack in one column. Do not convert the footer into cards or a large colored band.
+At rest, only the current page uses primary ink. All other links, including Email, use muted ink. Hover brings links to primary ink and adds an underline.
+
+Place “© 2005–[current year] Jack Osborne” aligned with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Let the link wrap onto its own right-aligned line when space is limited. Keep both items muted at 14px, with 32px bottom padding at every width. Leave 72px below navigation on desktop and 48px on mobile.
+
+On mobile, stack Home, Explore, Utilities and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Do not convert the footer into cards or a large colored band.
 
 ## Interaction and motion
 
@@ -479,7 +486,7 @@ Cards may scale subtly as part of a scroll-linked effect, provided the motion re
 - Project gap tightens to 24px.
 - Three-phone rows simplify to the central phone. Savewise retains its shared browser-and-phone composition.
 - Topography is hidden.
-- Footer becomes one column.
+- Footer navigation becomes one column.
 
 ### Tablet: 641–1023px
 
