@@ -497,44 +497,8 @@ body#pattern .pattern-callout {
 }
 
 body#pattern .pattern-project-stage {
-  --home-card-space: clamp(var(--space-3), 5vw, var(--space-9));
-  --home-radius: var(--radius-card);
+  container-type: inline-size;
   width: 100%;
-}
-
-body#pattern .pattern-project-stage[data-pattern-project-stage="phone"] .laptop,
-body#pattern .pattern-project-stage[data-pattern-project-stage="laptop"] .phone {
-  display: none;
-}
-
-body#pattern .pattern-project-stage .work-card__mock {
-  background: var(--color-ink);
-  box-shadow: 0 12px 28px rgb(0 0 0 / 0.12);
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-body#pattern .pattern-project-stage .work-card__mock::after {
-  background: var(--color-canvas);
-  content: "";
-  display: block;
-  height: 100%;
-  width: 100%;
-}
-
-body#pattern .pattern-project-stage .work-card__mock.phone {
-  border-radius: 2rem;
-  padding: 0.4rem;
-}
-
-body#pattern .pattern-project-stage .work-card__mock.phone::after {
-  border-radius: 1.65rem;
-}
-
-body#pattern .pattern-project-stage .work-card__mock.laptop {
-  border: 0.45rem solid var(--color-ink);
-  border-bottom: 0;
-  border-radius: 0.75rem 0.75rem 0 0;
 }
 
 body#pattern .pattern-state-list {
@@ -723,16 +687,14 @@ body#pattern .pattern-motion-demo button:focus-visible span {
     padding-bottom: var(--space-1);
   }
 
-  body#pattern .pattern-component-stage,
-  body#pattern .pattern-project-stage {
+  body#pattern .pattern-component-stage {
     border-radius: var(--radius-card-mobile);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   body#pattern .pattern-button,
-  body#pattern .button-link,
-  body#pattern .pattern-project-stage .work-card__media {
+  body#pattern .button-link {
     transition: none;
   }
 }

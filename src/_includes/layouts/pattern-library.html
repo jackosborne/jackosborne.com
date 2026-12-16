@@ -341,24 +341,25 @@
       </article>
 
       <article class="pattern-specimen">
-        <header class="pattern-specimen__header"><h3>Project stage</h3><p>Imagery sits on a neutral gallery-like surface with generous inset space.</p></header>
+        <header class="pattern-specimen__header"><h3>Project stage</h3><p>Hover over a card or tab to it to reveal the project title. Select the card to open the case study.</p></header>
         <fieldset class="pattern-switcher" data-pattern-stage-switcher>
           <legend class="visually-hidden">Project stage composition</legend>
           <button type="button" aria-pressed="true" data-pattern-stage="phone">Phone</button>
           <button type="button" aria-pressed="false" data-pattern-stage="laptop">Laptop</button>
           <button type="button" aria-pressed="false" data-pattern-stage="split">Split stage</button>
         </fieldset>
-        <div class="pattern-project-stage work-card work-card--single-phone work-card--disabled" data-pattern-project-stage="phone" aria-label="Phone project stage example">
-          <div class="work-card__media" aria-hidden="true">
-            <div class="work-card__mock work-card__mock--placeholder laptop"></div>
-            <div class="work-card__mock work-card__mock--placeholder phone"></div>
-          </div>
+        <div class="pattern-project-stage" data-pattern-project-stage="phone">
+          {% include "partials/project-hypertrending.html" %}
         </div>
-        <div class="pattern-code" data-pattern-code>
+        <div class="pattern-project-stage" data-pattern-project-stage="laptop" hidden>
+          {% include "partials/project-website.html" %}
+        </div>
+        <div class="pattern-project-stage" data-pattern-project-stage="split" hidden>
+          {% include "partials/project-savewise.html" %}
+        </div>
+        <div class="pattern-code" data-pattern-code data-project-code hidden>
           <div class="pattern-code__bar"><span>HTML</span><button type="button" data-copy-code>Copy</button></div>
-          <pre><code>&lt;div class="work-card__stage single-phone"&gt;…&lt;/div&gt;
-&lt;div class="work-card__stage wide-browser"&gt;…&lt;/div&gt;
-&lt;div class="work-card__stage split-stage"&gt;…&lt;/div&gt;</code></pre>
+          <pre><code></code></pre>
         </div>
       </article>
     </section>

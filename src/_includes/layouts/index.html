@@ -24,15 +24,7 @@
         </div>
       </header>
       <div class="product__projects">
-        <a class="work-card work-card--split-stage " href="/work/freelance/savewise/" aria-label="View Savewise project">
-          <div class="work-card__media" aria-hidden="true">
-            <div class="work-card__composition">
-              <div class="work-card__mock laptop">{% cardImage "src/_/images/work/freelance/savewise/card/laptop.png", "", "(min-width: 1320px) 1176px, calc(100vw - 96px)", "wide" %}</div>
-              <div class="work-card__mock phone">{% cardImage "src/_/images/work/freelance/savewise/card/phone.png", "", "(min-width: 1320px) 300px, 30vw" %}</div>
-            </div>
-          </div>
-          <div class="work-card__text"><h3>Savewise</h3></div>
-        </a>
+        {% include "partials/project-savewise.html" %}
       </div>
     </section>
 
@@ -48,12 +40,7 @@
         </div>
       </header>
       <div class="product__projects">
-        <a class="work-card work-card--single-phone" href="/work/foursquare/labs/hypertrending/" aria-label="View Hypertrending project">
-          <div class="work-card__media" aria-hidden="true">
-            <div class="work-card__mock phone">{% cardImage "src/_/images/work/foursquare/labs/hypertrending/card/featured.png", "", "(min-width: 1320px) 370px, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div>
-          </div>
-          <div class="work-card__text"><h3>Hypertrending</h3></div>
-        </a>
+        {% include "partials/project-hypertrending.html" %}
       </div>
     </section>
 
@@ -73,7 +60,7 @@
         <a class="work-card work-card--single-phone work-card--half" href="/work/foursquare/swarm/search/" aria-label="View Search project"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock phone">{% cardImage "src/_/images/work/foursquare/swarm/search/card/featured.png", "", "(min-width: 1320px) 245px, (min-width: 1024px) 20vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div></div><div class="work-card__text"><h3>Search</h3></div></a>
         <a class="work-card work-card--single-phone work-card--half" href="/work/foursquare/swarm/venue-page/" aria-label="View Venue Page project"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock phone">{% cardImage "src/_/images/work/foursquare/swarm/venue-page/card/featured.png", "", "(min-width: 1320px) 245px, (min-width: 1024px) 20vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div></div><div class="work-card__text"><h3>Venue Page</h3></div></a>
         <a class="work-card work-card--device-row" href="/work/foursquare/swarm/pci-cards/" aria-label="View PCI Cards project"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock phone">{% cardImage "src/_/images/work/foursquare/swarm/pci-cards/card/01.png", "", "(min-width: 1320px) 245px, (min-width: 1024px) 25vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div><div class="work-card__mock phone">{% cardImage "src/_/images/work/foursquare/swarm/pci-cards/card/02.png", "", "(min-width: 1320px) 245px, (min-width: 1024px) 25vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div><div class="work-card__mock phone">{% cardImage "src/_/images/work/foursquare/swarm/pci-cards/card/03.png", "", "(min-width: 1320px) 245px, (min-width: 1024px) 25vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div></div><div class="work-card__text"><h3>PCI Cards</h3></div></a>
-        <a class="work-card work-card--wide-browser work-card--half" href="/work/foursquare/swarm/website/" aria-label="View Website project"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock laptop">{% cardImage "src/_/images/work/foursquare/swarm/website/card/featured.png", "", "(min-width: 1320px) 560px, (min-width: 1024px) 44vw, calc(100vw - 64px)", "wide" %}</div></div><div class="work-card__text"><h3>Website</h3></div></a>
+        {% include "partials/project-website.html" %}
         <a class="work-card work-card--single-phone work-card--half" href="/work/foursquare/swarm/apple-watch/" aria-label="View Apple Watch project"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock watch">{% cardImage "src/_/images/work/foursquare/swarm/apple-watch/card/featured.png", "", "(min-width: 1320px) 316px, (min-width: 1024px) 24vw, 50vw", "watch" %}</div></div><div class="work-card__text"><h3>Apple Watch</h3></div></a>
       </div>
     </section>

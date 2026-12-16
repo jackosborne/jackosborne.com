@@ -11,6 +11,7 @@ const sources = {
   shared: read("src/_/css/style.css"),
   pattern: read("src/_/css/pattern-library.css"),
   layout: read("src/_includes/layouts/pattern-library.html"),
+  homepage: read("src/_includes/layouts/index.html"),
   patternScript: read("src/_/js/pattern-library.js"),
 };
 
@@ -42,7 +43,8 @@ const required = [
   ["layout", "<table class=\"data-table\">"],
   ["layout", "<figure class=\"img"],
   ["layout", "{{ pageIntro("],
-  ["layout", "work-card--single-phone"],
+  ["layout", "data-project-code"],
+  ["patternScript", 'preview.querySelector(".work-card").outerHTML'],
   ["layout", "data-motion-status"],
   ["layout", "outline: var(--focus-ring-width) solid var(--color-focus);"],
   ["layout", "text-decoration-color: var(--color-link-visited);"],
@@ -57,11 +59,37 @@ required.push(
   ["patternScript", "applyColorTheme"],
 );
 
+for (const [stage, project, modifier] of [
+  ["phone", "hypertrending", "single-phone"],
+  ["laptop", "website", "wide-browser"],
+  ["split", "savewise", "split-stage"],
+]) {
+  const partial = `partials/project-${project}.html`;
+  const include = `{% include "${partial}" %}`;
+  sources[project] = read(`src/_includes/${partial}`);
+  required.push(
+    ["homepage", include],
+    ["layout", include],
+    ["layout", `data-pattern-project-stage="${stage}"`],
+    [project, `<a class="work-card work-card--${modifier}`],
+    [project, 'href="/work/'],
+    [project, 'aria-label="View '],
+    [project, 'class="work-card__media" aria-hidden="true"'],
+    [project, "{% cardImage "],
+    [project, 'class="work-card__text"><h3>'],
+  );
+}
+required.push(["savewise", 'class="work-card__composition"']);
+
 const missing = required.filter(([source, fragment]) =>
   !sources[source].includes(fragment),
 );
 
 const forbidden = [
+  ["layout", /work-card__stage/],
+  ...["hypertrending", "website", "savewise"].map((project) =>
+    [project, /work-card--disabled|work-card__mock--placeholder/],
+  ),
   ["pattern", /\.pattern-table\s*\{/],
   ["pattern", /\.pattern-figure\b/],
   ["pattern", /\.pattern-type-(?:hero|section|supporting|utility)\b/],

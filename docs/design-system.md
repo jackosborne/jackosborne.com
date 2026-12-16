@@ -418,7 +418,7 @@ Supported compositions:
 - `device-row`: three phones on desktop, simplified to the center phone on smaller screens.
 - `wide-browser`: complete browser or laptop artwork centered within equal stage padding.
 - `browser-preview`: cropped browser content filling the available stage.
-- `split-stage`: browser and phone share a horizontally centered `.work-card__composition` wrapper with a 1.65 aspect ratio. Position the group 16px (`--space-2`) above the stage center and limit its resting size so the browser clears the bottom-left label by at least 12px at full zoom. Anchor the 3:2 browser to the left at full group height (90.91% of the group width). The phone sits bottom-right at 85% of the group height. Size the complete group to fit the stage, preserving both images and their overlap across viewport sizes.
+- `split-stage`: browser and phone share a horizontally centered `.work-card__composition` wrapper with a 1.65 aspect ratio. Position the group 16px (`--space-2`) above the stage center and limit its resting size so the browser clears the bottom-left label by at least 12px when the label appears. Anchor the 3:2 browser to the left at full group height (90.91% of the group width). The phone sits bottom-right at 85% of the group height. Size the complete group to fit the stage, preserving both images and their overlap across viewport sizes.
 - `image-bleed`: artwork fills the stage without internal padding.
 - `half`: square desktop card paired with a sibling.
 
@@ -513,7 +513,7 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Use native links for navigable project cards and buttons only for in-page actions.
 - Every interactive project card needs a descriptive `aria-label` or equivalent accessible name.
 - Replace placeholder image alt text such as `alt="text"`. Decorative duplicate imagery should use empty alt text; meaningful project imagery should describe what the image communicates.
-- Maintain at least a 44px touch target for primary mobile actions. The current 40px Read More control should receive a larger invisible hit area or be increased to 44px before the system is considered final.
+- Maintain at least a 44px touch target for primary mobile actions. Read More has a minimum height of 44px.
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
@@ -569,13 +569,13 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Interior page introduction | `.page-intro` | `style.css`, `partials/page-intro.html` | Implemented; use the macro for the standard structure and its caller block for local additions. |
 | Homepage introduction | `.hero` | `home.css` | Implemented from the new homepage prototype. |
 | Neutral homepage action | `.hero__cta` | `home.css` | Implemented with a minimum 44px hit area and a subtle hover scale; keep it flat without a shadow. |
-| Topographic reveal | `.topography-trigger`, `.topography-map` | New homepage prototype | Deferred with the homepage imagery; do not generalize it into a site-wide pattern. |
+| Topographic reveal | `.topography-trigger`, `.topography-map` | `home.css` | Implemented for the homepage location text. Keep it specific to the homepage. |
 | Career/product group | `.product`, `.product__header` | `home.css` | Implemented; homepage-specific until another page demonstrates reuse. |
 | Homepage project grid | `.product__projects` | `home.css` | Implemented as a responsive one/two-column composition within the 1320px homepage container. |
-| Homepage project stage | `.work-card` | `home.css` | Implemented without imagery; distinct from existing case-study banners. |
-| Stage compositions | `.work-card--*` | `home.css` | Implemented structurally; retain only modifiers used by future artwork. |
-| Project label | `.work-card__text` | `home.css` | Implemented structurally but intentionally hidden while placeholder artwork is in use; linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, while remaining hidden at rest. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
-| Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline for unavailable work such as the Savewise case study; do not style it as an action or overlay it on project imagery. |
+| Homepage project stage | `.work-card` | `home.css` | Linked cards use responsive project imagery. The entire card scales to `0.99` on hover or keyboard focus. |
+| Stage compositions | `.work-card--*` | `home.css` | The pattern library shares the Hypertrending, Website and Savewise card templates with the homepage and displays the selected card’s rendered HTML. |
+| Project label | `.work-card__text` | `home.css` | Linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, while remaining hidden at rest. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
+| Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline when a case study is unavailable; do not style it as an action or overlay it on project imagery. |
 | Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
 | Blog supplement | `.post-details` | `style.css` | Always-visible editorial metadata with a divider, heading, and optional location, mood, and song rows. |
@@ -681,8 +681,8 @@ The public pattern library is the rendered reference for the implemented system;
 1. **Maintain the shared page shell.** Keep the 1320px `.wrapper` constraint and the common header/main/footer gutters synchronized.
 2. **Validate responsive boundaries.** Preserve justified legacy 540/768/1140 behaviors, prefer 640/1024 for new homepage composition, and keep only breakpoints caused by actual content failures.
 3. **Audit component adoption.** Continue moving calculated spacing and one-off values toward canonical tokens where that improves clarity without flattening content-specific systems.
-4. **Finalize project imagery and labeling.** Replace mock-device placeholders with final artwork, then confirm whether visible project titles should return on hover/focus or use a persistent treatment.
-5. **Complete interaction states.** Continue reviewing active and pressed feedback for touch as final homepage artwork is introduced.
+4. **Review new project imagery.** Check that each composition leaves room for the bottom-left label on hover and keyboard focus.
+5. **Complete interaction states.** Continue reviewing active and pressed feedback for touch when adding homepage projects.
 6. **Review image semantics.** All current generated images have `alt` attributes; confirm whether individual case-study screenshots are meaningful or decorative as their content is reviewed.
 7. **Improve animated-banner request sequencing.** Responsive banner sources are implemented, but absolutely positioned frames may all be considered visible by the browser despite native lazy-loading attributes. Measure initial transfer and consider explicitly requesting upcoming frames shortly before the animation needs them.
 8. **Validate typography cross-platform.** Review Helvetica Neue/system rendering on Windows and Android before choosing whether to introduce an open-source fallback such as Inter.

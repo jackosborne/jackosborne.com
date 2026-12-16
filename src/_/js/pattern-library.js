@@ -61,19 +61,18 @@
     applyColorTheme(theme);
   });
 
-  bindSwitcher("[data-pattern-stage-switcher]", "data-pattern-stage", (stage) => {
-    const preview = document.querySelector("[data-pattern-project-stage]");
-    const labels = { phone: "Single phone", laptop: "Wide laptop", split: "Split stage" };
-    const modifiers = {
-      phone: "work-card--single-phone",
-      laptop: "work-card--wide-browser",
-      split: "work-card--split-stage",
-    };
-    Object.values(modifiers).forEach((modifier) => preview.classList.remove(modifier));
-    preview.classList.add(modifiers[stage]);
-    preview.dataset.patternProjectStage = stage;
-    preview.setAttribute("aria-label", `${labels[stage]} project stage example`);
-  });
+  const projectCode = document.querySelector("[data-project-code]");
+  const showStage = (stage) => {
+    document.querySelectorAll("[data-pattern-project-stage]").forEach((preview) => {
+      preview.hidden = preview.dataset.patternProjectStage !== stage;
+      if (!preview.hidden) {
+        projectCode.querySelector("code").textContent = preview.querySelector(".work-card").outerHTML;
+        projectCode.hidden = false;
+      }
+    });
+  };
+  showStage("phone");
+  bindSwitcher("[data-pattern-stage-switcher]", "data-pattern-stage", showStage);
 
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motionStatus = document.querySelector("[data-motion-status]");
