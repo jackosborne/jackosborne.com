@@ -418,7 +418,7 @@ Supported compositions:
 - `device-row`: three phones on desktop, simplified to the center phone on smaller screens.
 - `wide-browser`: complete browser or laptop artwork centered within equal stage padding.
 - `browser-preview`: cropped browser content filling the available stage.
-- `split-stage`: browser and phone share a centered `.work-card__composition` wrapper with a 1.65 aspect ratio at every viewport width. The browser occupies 85.23% of the group width; the phone sits bottom-right at 85% of the group height. Scale the complete group to fit the padded stage, preserving overlap and both images without cropping. Mobile keeps both devices visible with the same relative sizes and overlap.
+- `split-stage`: browser and phone share a horizontally centered `.work-card__composition` wrapper with a 1.65 aspect ratio. Position the group 16px (`--space-2`) above the stage center and limit its resting size so the browser clears the bottom-left label by at least 12px at full zoom. Anchor the 3:2 browser to the left at full group height (90.91% of the group width). The phone sits bottom-right at 85% of the group height. Size the complete group to fit the stage, preserving both images and their overlap across viewport sizes.
 - `image-bleed`: artwork fills the stage without internal padding.
 - `half`: square desktop card paired with a sibling.
 

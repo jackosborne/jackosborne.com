@@ -234,11 +234,15 @@ body#home .product__description {
 }
 
 .work-card {
+  --stage-height: min(calc(100cqw * 5 / 4), calc(35vw + 316px), 888px, 82svh);
+  --label-inset: clamp(var(--space-3), 3vw, var(--space-4));
+  --label-height: var(--space-5);
+  --artwork-zoom: 1.04;
   position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
-  height: min(calc(100cqw * 5 / 4), calc(35vw + 316px), 888px, 82svh);
+  height: var(--stage-height);
   aspect-ratio: auto;
   color: var(--color-ink);
   background: var(--color-stage);
@@ -311,18 +315,27 @@ a.work-card:visited {
   aspect-ratio: 1;
 }
 
+.work-card--split-stage {
+  --composition-lift: var(--space-2);
+  --composition-label-gap: 12px;
+  --composition-bottom-clearance: calc(var(--label-inset) + var(--label-height) + var(--composition-label-gap));
+  /* Keep the browser above the label at the shared 1.04 zoom. */
+  --composition-height-limit: calc((var(--stage-height) - 2 * var(--composition-bottom-clearance)) / var(--artwork-zoom) + 2 * var(--composition-lift));
+}
+
 .work-card__composition {
   position: relative;
-  width: 100%;
+  top: calc(-1 * var(--composition-lift));
+  width: min(100%, max(0px, var(--composition-height-limit) * 1.65));
   aspect-ratio: 1.65;
 }
 
 .work-card__composition .work-card__mock.laptop {
   position: absolute;
-  inset: 0;
-  width: 85.23%;
+  inset: 0 auto 0 0;
+  width: auto;
   height: 100%;
-  aspect-ratio: auto;
+  aspect-ratio: 3 / 2;
 }
 
 .work-card__composition .work-card__mock.phone {
@@ -342,13 +355,13 @@ a.work-card:visited {
 
 .work-card__text {
   position: absolute;
-  bottom: clamp(var(--space-3), 3vw, var(--space-4));
-  left: clamp(var(--space-3), 3vw, var(--space-4));
+  bottom: var(--label-inset);
+  left: var(--label-inset);
   z-index: 1;
   display: flex;
   align-items: center;
   max-width: calc(100% - 48px);
-  min-height: 40px;
+  min-height: var(--label-height);
   padding: 0 14px;
   color: var(--color-ink);
   background: var(--color-white-glass);
@@ -361,7 +374,7 @@ a.work-card:visited {
 }
 
 .work-card:not(.work-card--disabled):focus-visible .work-card__media {
-  transform: scale(1.04);
+  transform: scale(var(--artwork-zoom));
 }
 
 @media (hover: hover) {
@@ -372,7 +385,7 @@ a.work-card:visited {
   }
 
   .work-card:not(.work-card--disabled):hover .work-card__media {
-    transform: scale(1.04);
+    transform: scale(var(--artwork-zoom));
   }
 
   .work-card:not(.work-card--disabled):hover .work-card__text {
@@ -453,13 +466,8 @@ body#home .work-card__text h3 {
   }
 
   .work-card__composition {
-    width: min(100%, calc((min(calc(100cqw * 5 / 4), calc(35vw + 316px), 888px, 82svh) - (2 * var(--home-card-space))) * 1.65));
+    width: min(100%, max(0px, min(var(--composition-height-limit), var(--stage-height) - 2 * var(--home-card-space)) * 1.65));
     aspect-ratio: 1.65;
-  }
-
-  .work-card--split-stage .work-card__mock.laptop {
-    width: 85.23%;
-    max-width: none;
   }
 
   .work-card--split-stage .work-card__mock.phone {
