@@ -521,18 +521,17 @@ footer[role="contentinfo"] > .wrapper {
 }
 
 /* Footer */
-.site-footer .grid,
-footer[role="contentinfo"] .grid {
+.site-footer-nav {
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: var(--layout-gap);
+  /* Reserve matching side gutters for Home and the empty right side. */
+  grid-template-columns: 1fr min(var(--reading-width), 100% - var(--space-16)) 1fr;
 }
 
-@media screen and (min-width: 641px) {
-  .footer-col:last-child {
-    text-align: right;
-  }
+.footer-groups {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: var(--layout-gap);
 }
 
 .footer-col ul.footer-links {
@@ -608,8 +607,8 @@ footer[role="contentinfo"] .copyright p {
     padding-bottom: var(--space-4);
   }
 
-  .site-footer .grid,
-  footer[role="contentinfo"] .grid {
+  .site-footer-nav,
+  .footer-groups {
     grid-template-columns: 1fr;
     row-gap: var(--space-3);
   }
@@ -1330,6 +1329,7 @@ ul#footnotes {
 
 /* Editorial reading width: let the outer rails yield before prose narrows. */
 .site-header__grid,
+.site-footer-nav,
 .grid.reading-layout {
   --reading-width: 40rem;
 }

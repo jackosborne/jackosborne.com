@@ -436,9 +436,9 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Above 640px, size each of the four link groups to its content and distribute the remaining space evenly between groups. Keep the first three groups left-aligned and align the contact links to the right edge with Back to top. On mobile, left-align all four groups.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, distribute Explore, Utilities and Contact with equal gaps across the centred 40rem reading column. Left-align the links within each group. Reserve at least 64px on each side as the column narrows, leaving the right side empty.
 
-- Home occupies the first column on its own.
+- Home stays at the outer left edge, aligned with the header and copyright.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
 - Contact lists LinkedIn, Twitter and Email in that order.
