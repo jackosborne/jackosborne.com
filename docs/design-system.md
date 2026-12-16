@@ -310,7 +310,7 @@ The header uses the same centered `40rem` reading column as editorial content, w
 
 The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `32ch`, and uses regular-weight display type.
 
-The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. It darkens and scales to `0.98` over 150ms on hover, using the shared expressive easing. Keep the control flat; it does not need elevation or a shadow.
+The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. On hover, the background darkens and the pill scales to `0.98`, both over 200ms with `ease-in-out`. Keep the control flat; it does not need elevation or a shadow.
 
 The hero’s bottom spacing uses the homepage section spacing (96px, increasing to 128px on desktop), followed by the product header’s existing inset; avoid adding a second decorative spacer. Mobile retains its 112px hero bottom spacing.
 
@@ -456,12 +456,12 @@ Motion should be calm and focused.
 ### Project hover and focus
 
 - Darken the neutral project stage by about 4%.
-- Scale media to `1.04` over 550ms using `cubic-bezier(.22, 1, .36, 1)`.
-- Hover-capable pointers and keyboard focus reveal the bottom-left project label with a 4px upward entrance. Touch cards retain native single-tap navigation and use background darkening plus a subtle 0.99 artwork scale while pressed; do not require a first tap to reveal a label.
+- On hover or keyboard focus, scale the entire card to `0.99` and transition its background color together over 300ms using `ease-in-out`. Keep artwork fixed relative to the card.
+- Hover-capable pointers and keyboard focus reveal the bottom-left project label with a 4px upward entrance. Touch cards retain native single-tap navigation and use background darkening plus a subtle 0.99 whole-card scale while pressed; do not require a first tap to reveal a label.
 - Keyboard focus uses a 3px dark outline with a 6px offset.
 - Disabled/coming-soon projects do not scale or reveal a project label; they may show a persistent muted status pill.
 
-Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress artwork zoom and pressed scaling, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
+Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress card scaling, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
 
 ### Scroll response
 
