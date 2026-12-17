@@ -1352,8 +1352,16 @@ ul#footnotes {
   min-width: 0;
 }
 
+.reading-layout .wide {
+  --media-width: min(60rem, 100cqw);
+}
+
 .reading-layout .breakout {
-  width: 100cqw;
+  --media-width: 100cqw;
+}
+
+.reading-layout :is(.wide, .breakout) {
+  width: var(--media-width);
   max-width: none;
-  margin-inline: calc((100% - 100cqw) / 2);
+  margin-inline: calc((100% - var(--media-width)) / 2);
 }

@@ -180,18 +180,22 @@ async function projectContentImages(content = "") {
       let profile = projectContentProfile(node);
       let ancestor = node.parent;
       let isBreakout = false;
+      let isWide = false;
       while (ancestor) {
         if (hasClass(ancestor, "breakout")) isBreakout = true;
+        if (hasClass(ancestor, "wide")) isWide = true;
         ancestor = ancestor.parent;
       }
-      if (isBreakout) {
+      if (isBreakout || isWide) {
         const columns = Number(Object.keys(projectContentImageProfiles).find(
           (key) => projectContentImageProfiles[key] === profile
         )) || 1;
         const gaps = (columns - 1) * 10;
         profile = {
           widths: columns === 1 ? [480, 960, 1440, 2160] : [320, 640, 960],
-          sizes: `(min-width: 1512px) ${(1320 - gaps) / columns}px, (min-width: 1280px) calc((100vw - ${192 + gaps}px) / ${columns}), calc((100vw - ${64 + gaps}px) / ${columns})`,
+          sizes: !isBreakout
+            ? `(min-width: 1024px) ${(960 - gaps) / columns}px, calc((100vw - ${64 + gaps}px) / ${columns})`
+            : `(min-width: 1512px) ${(1320 - gaps) / columns}px, (min-width: 1280px) calc((100vw - ${192 + gaps}px) / ${columns}), calc((100vw - ${64 + gaps}px) / ${columns})`,
         };
       }
       const html = await generateResponsiveImage(node.attribs.src, {
