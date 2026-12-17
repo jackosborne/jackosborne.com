@@ -1,0 +1,163 @@
+---
+permalink: /_/js/clyde.js
+eleventyExcludeFromCollections: true
+---
+const artwork = `{% include "partials/topography.svg" %}`;
+const delays = [0, 200, 235, 270, 305, 340, 392, 462, 532, 602, 672, 740];
+const duration = 3200;
+const radians = Math.PI / 180;
+const pitch = 8 * radians;
+
+// Invert the time component of a CSS cubic Bézier for the projected SVG.
+function ease(x, x1, y1, x2, y2) {
+  if (x <= 0 || x >= 1) return Math.max(0, Math.min(1, x));
+  const point = (t, a, b) => 3 * t * (1 - t) * ((1 - t) * a + t * b) + t ** 3;
+  let low = 0, high = 1;
+  for (let i = 0; i < 14; i++) {
+    const mid = (low + high) / 2;
+    if (point(mid, x1, x2) < x) low = mid;
+    else high = mid;
+  }
+  return point((low + high) / 2, y1, y2);
+}
+
+export function createTerrain(map) {
+  const template = document.createElement('template');
+  template.innerHTML = artwork;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx || typeof Path2D === 'undefined') return () => {};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const paths = Array.from(template.content.querySelectorAll('path'), el => ({
+    path: new Path2D(el.getAttribute('d')),
+    width: Number(el.getAttribute('stroke-width')),
+    lower: el.getAttribute('stroke').includes('lower'),
+    group: Number(el.dataset.group), opacity: Number(el.getAttribute('opacity')),
+    rise: 4.03 * (Number(el.dataset.height) - 5)
+  }));
+  const upper = ctx.createLinearGradient(0, 0, 9504, 0);
+  upper.addColorStop(0, 'rgba(70,70,75,.53)');
+  upper.addColorStop(1, '#46464b');
+  const lower = ctx.createLinearGradient(0, 0, 14400, 0);
+  lower.addColorStop(0, 'rgba(70,70,75,.47)');
+  lower.addColorStop(.4, 'transparent');
+  lower.addColorStop(.57, 'transparent');
+  lower.addColorStop(.9, '#46464b');
+  const fadeMask = ctx.createLinearGradient(0, 3041, 0, 4841);
+  fadeMask.addColorStop(0, 'white');
+  fadeMask.addColorStop(1, 'transparent');
+  canvas.style.opacity = 0;
+  map.append(canvas);
+
+  let projection;
+  function resize(ratio = devicePixelRatio) {
+    const { width, height } = canvas.getBoundingClientRect();
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    // Apply the slope before rasterising to keep thin strokes sharp.
+    const slope = Math.tan(2 * radians);
+    const terrain = (height - innerWidth * .01746) * ratio / 1.07;
+    const sx = canvas.width / 14400;
+    projection = [sx, slope * sx, 0, terrain * 1.48 / 6340, 0,
+      -terrain * .41 - canvas.width * slope / 2];
+    ctx.lineCap = ctx.lineJoin = 'round';
+  }
+  let active = false;
+  let frame, fade;
+
+  // Keep the final frame at display resolution even on slower Retina displays.
+  let motionRatio = devicePixelRatio;
+  let elapsed = 0;
+  function paint(ms) {
+    elapsed = ms;
+    const remaining = 1 - ease(ms / duration, .22, .61, .36, 1);
+    const angle = -2 * remaining * radians;
+    const tilt = pitch + .4 * remaining * radians;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const b = s * Math.sin(tilt);
+    const shear = -s / Math.sin(pitch);
+    const scale = c * Math.sin(tilt) / Math.sin(pitch);
+    const relief = Math.cos(tilt) / Math.cos(pitch);
+    const alpha = delays.map((delay, i) => ease((ms - delay) / (i ? 235 : 175), .25, .1, .25, 1));
+    // Soften the exposed edges of the crop only while the view turns.
+    canvas.style.setProperty('--edge', 6.4 * remaining + '%');
+    ctx.resetTransform();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(...projection);
+    for (const bank of [false, true]) {
+      ctx.save();
+      ctx.strokeStyle = bank ? lower : upper;
+      for (const { path, width, lower: isLower, group, opacity, rise } of paths) {
+        if (isLower !== bank || !alpha[group]) continue;
+        const y = 3380 - rise;
+        ctx.save();
+        ctx.transform(c, b, shear, scale, 7200 * (1 - c) - shear * y, 3380 - rise * relief - scale * y - 7200 * b);
+        ctx.globalAlpha = opacity * alpha[group];
+        ctx.lineWidth = width;
+        ctx.stroke(path);
+        ctx.restore();
+      }
+      ctx.restore();
+      if (!bank) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.fillStyle = fadeMask;
+        ctx.fillRect(0, 0, 14400, 6340);
+        ctx.restore();
+      }
+    }
+  }
+
+  function render(animate = !reduced.matches) {
+    cancelAnimationFrame(frame);
+    fade?.cancel();
+    if (active) resize(animate ? motionRatio : devicePixelRatio);
+    canvas.style.opacity = active ? 1 : 0;
+    if (!animate) {
+      if (active) paint(duration);
+      else canvas.width = 0;
+      return;
+    }
+    if (!active) {
+      fade = canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-out' });
+      fade.onfinish = () => { if (!active) canvas.width = 0; };
+      return;
+    }
+    const start = performance.now();
+    let previous = start, slowFrames = 0, samples = 0;
+    function tick(now) {
+      // Ignore isolated startup hitches. Reduce pixel work only when several
+      // frames in the same window miss the 60Hz budget.
+      if (motionRatio > 1.5 && now - start < duration - 500) {
+        if (now - previous > 25) slowFrames++;
+        if (++samples === 18) {
+          if (slowFrames >= 3) {
+            motionRatio = 1.5;
+            resize(motionRatio);
+          }
+          samples = slowFrames = 0;
+        }
+      }
+      previous = now;
+      if (now - start >= duration && motionRatio < devicePixelRatio) resize();
+      paint(now - start);
+      if (elapsed < duration) frame = requestAnimationFrame(tick);
+    }
+    paint(0);
+    frame = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => {
+    motionRatio = devicePixelRatio;
+    if (!active) return;
+    resize();
+    paint(elapsed);
+  });
+  // A preference change should settle the current state without replaying it.
+  reduced.addEventListener('change', () => render(false));
+  return visible => {
+    if (active === visible) return;
+    active = visible;
+    render();
+  };
+}

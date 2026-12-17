@@ -44,25 +44,45 @@ body#home main[role="main"] > .wrapper {
 }
 
 .hero .home-grid {
-  row-gap: var(--space-1);
+  row-gap: calc(var(--space-2) + var(--font-size-xs));
 }
 
 .topography-map {
+  --terrain-height: clamp(345px, 30vw, 409px);
   position: fixed;
   z-index: 0;
-  top: 0;
-  left: 50%;
-  /* 249.3vh is 60vh expressed at the SVG's 4018:967 aspect ratio. */
-  width: min(100vw, 249.3vh);
-  max-width: none;
-  height: auto;
+  inset: 0;
+  /* Keep the fade level with the header, independent of the terrain's skew. */
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 18%) 0,
+    rgb(0 0 0 / 26%) 48px,
+    rgb(0 0 0 / 72%) 96px,
+    black 168px
+  );
   pointer-events: none;
-  opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 900ms ease-out;
+  opacity: var(--home-topography-opacity);
+}
+
+.topography-map canvas {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  /* Include the 2deg slope at the right-hand edge. */
+  height: calc(var(--terrain-height) * 1.07 + 1.746vw);
+  left: 0;
+  mask-image: linear-gradient(to right, transparent, black var(--edge, 0%), black calc(100% - var(--edge, 0%)), transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .topography-map {
+    filter: invert(1) brightness(1.2);
+  }
 }
 
 .topography-coordinates {
+  position: absolute;
+  bottom: calc(100% + var(--space-3));
   grid-column: 1 / -1;
   justify-self: center;
   color: var(--color-ink-muted);
@@ -71,8 +91,6 @@ body#home main[role="main"] > .wrapper {
   line-height: 1;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 300ms ease-out 180ms, transform 300ms ease-out 180ms;
 }
 
 .hero .home-container {
@@ -80,15 +98,20 @@ body#home main[role="main"] > .wrapper {
   z-index: 1;
 }
 
-body#home:has(.topography-trigger:hover) > .topography-map,
-body#home:has(.topography-trigger:focus-visible) > .topography-map {
-  opacity: var(--home-topography-opacity);
+body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-coordinates {
+  opacity: 1;
 }
 
-body#home:has(.topography-trigger:hover) .topography-coordinates,
-body#home:has(.topography-trigger:focus-visible) .topography-coordinates {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .topography-coordinates {
+    transform: translateY(4px);
+    transition: opacity 250ms ease-out, transform 0s 250ms;
+  }
+
+  body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-coordinates {
+    transform: translateY(0);
+    transition: opacity 460ms ease-in-out, transform 460ms ease-out;
+  }
 }
 
 .hero h1 {
@@ -492,9 +515,15 @@ body:is(#home, #pattern) .work-card__text h3 {
   }
 }
 
+/* Keep one animation timeline so a later preference change cannot replay it. */
+body#home main[role="main"] {
+  animation: home-page-fade-up 0s var(--ease-expressive) both;
+}
+
 @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
   body#home main[role="main"] {
-    animation: home-page-fade-up 1000ms var(--ease-expressive) 160ms both;
+    animation-duration: 1000ms;
+    animation-delay: 160ms;
   }
 }
 
@@ -621,8 +650,6 @@ body:is(#home, #pattern) .work-card__text h3 {
 @media (prefers-reduced-motion: reduce) {
   .work-card,
   .work-card__text,
-  .topography-map,
-  .topography-coordinates,
   a.hero__cta {
     transition: none;
   }
@@ -631,7 +658,6 @@ body:is(#home, #pattern) .work-card__text h3 {
   .work-card:not(.work-card--disabled):focus-visible,
   .work-card:not(.work-card--disabled):active,
   .work-card__text,
-  .topography-coordinates,
   a.hero__cta:hover {
     transform: none;
   }

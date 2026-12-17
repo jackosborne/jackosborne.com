@@ -84,6 +84,12 @@ Author media as complete URLs, using existing image helpers or ordinary relative
 or root-relative paths; dynamically assembled JavaScript media paths need explicit
 support in the build step.
 
+The homepage loads the Greenock contours on desktop hover or keyboard focus.
+Eleventy embeds `src/_includes/partials/topography.svg` in the same-origin
+`/_/js/clyde.js` module at build time. The homepage uses the shared build hash
+to refresh the module. Keep the SVG outside the public images directory so
+the build does not also package a standalone copy for R2.
+
 - Case-study body images inside `.content-main.prose` are processed
   automatically. Opaque sources generate WebP with progressive JPEG fallback,
   while alpha-bearing sources retain transparency-safe WebP output. Candidate

@@ -10,6 +10,49 @@
   </div>
 </section>
 
+<script>
+  (() => {
+    const trigger = document.querySelector('.topography-trigger');
+    const desktop = matchMedia('(min-width: 641px)');
+    const map = document.querySelector('.topography-map');
+    let terrain;
+    let loading;
+
+    function updateMap() {
+      const active = desktop.matches && trigger.matches('.is-hovered, :focus-visible');
+      if (terrain) return terrain(active);
+      if (!active || loading) return;
+
+      loading = import('/_/js/clyde.js?hash={{ global.assetHash }}')
+        .then(({ createTerrain }) => {
+          terrain = createTerrain(map);
+          updateMap(); // The pointer may have left while the SVG was loading.
+        })
+        .catch(() => { loading = null; });
+    }
+
+    // Touch browsers can retain :hover after a tap.
+    trigger.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      trigger.classList.add('is-hovered');
+      updateMap();
+    });
+    trigger.addEventListener('pointerleave', () => {
+      trigger.classList.remove('is-hovered');
+      updateMap();
+    });
+    trigger.addEventListener('focus', updateMap);
+    trigger.addEventListener('blur', updateMap);
+
+    function updateViewport() {
+      trigger.tabIndex = desktop.matches ? 0 : -1;
+      updateMap();
+    }
+    desktop.addEventListener('change', updateViewport);
+    updateViewport();
+  })();
+</script>
+
 <div class="home-container">
   <section class="work-grid">
     <section class="product" aria-labelledby="product-savewise-title">

@@ -17,6 +17,14 @@ async function verify() {
   }
   const output = filesIn("_site");
   assert(!output.some((file) => MEDIA.test(file)), "Media remains in the Pages artifact");
+  // The terrain is delivered by a lazy Pages module, outside the R2 manifest.
+  const homepage = fs.readFileSync("_site/index.html", "utf8");
+  assert.match(homepage, /import\(["']\/_\/js\/clyde\.js\?hash=[\w-]+["']\)/,
+    "Missing versioned Clyde import on the homepage");
+  assert(!files["/_/images/home/topography.svg"], "Obsolete terrain SVG packaged for R2");
+  const terrain = fs.readFileSync("_site/_/js/clyde.js", "utf8");
+  const contours = fs.readFileSync("src/_includes/partials/topography.svg", "utf8").trim();
+  assert(contours && terrain.includes(contours), "Clyde module is missing its source artwork");
   let references = 0;
   for (const file of output.filter((file) => /\.(html|css|js|xml|json|webmanifest)$/i.test(file))) {
     const content = fs.readFileSync(file, "utf8");
