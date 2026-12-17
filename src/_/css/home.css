@@ -8,12 +8,12 @@ body#home {
   --home-section-space: var(--space-12);
   --home-section-space-lg: calc(16 * var(--space-1));
   --home-card-label-space: clamp(var(--space-3), 4vw, var(--space-7));
-  --home-topography-opacity: 0.28;
+  --home-topography-opacity: 0.2;
 }
 
 @media (prefers-color-scheme: dark) {
   body#home {
-    --home-topography-opacity: 0.4;
+    --home-topography-opacity: 0.35;
   }
 }
 
@@ -74,12 +74,6 @@ body#home main[role="main"] > .wrapper {
   mask-image: linear-gradient(to right, transparent, black var(--edge, 0%), black calc(100% - var(--edge, 0%)), transparent);
 }
 
-@media (prefers-color-scheme: dark) {
-  .topography-map {
-    filter: invert(1) brightness(1.2);
-  }
-}
-
 .topography-coordinates {
   position: absolute;
   bottom: calc(100% + var(--space-3));
@@ -122,8 +116,32 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
   text-align: center;
 }
 
-.topography-trigger {
-  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 12%, transparent);
+@media (min-width: 641px) {
+  .topography-trigger {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .topography-trigger::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% + 0.5em + 4px);
+    height: 2px;
+    background: radial-gradient(circle, currentColor 0.75px, transparent 0.75px) center / 3.5px 2px repeat-x;
+    opacity: var(--home-topography-opacity);
+    pointer-events: none;
+  }
+
+  .topography-trigger:is(.is-hovered, :focus-visible)::after {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+  .topography-trigger::after {
+    transition: opacity 175ms ease;
+  }
 }
 
 a.hero__cta,
@@ -590,10 +608,6 @@ body#home main[role="main"] {
 
   body#home a.hero__cta {
     justify-self: start;
-  }
-
-  .topography-trigger {
-    border-bottom: 0;
   }
 
   .topography-map,

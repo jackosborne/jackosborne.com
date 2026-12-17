@@ -320,6 +320,7 @@ On mobile, the hero becomes left-aligned and uses a 24px grid row gap between th
 
 “Greenock, Scotland” may reveal a fixed, viewport-width topographic map on hover or keyboard focus. Treat this as a signature moment, not a reusable tooltip pattern.
 
+- Above 640px, underline the location with 1.5px dots separated by 2px gaps. Fade them out over 175ms on hover or keyboard focus and restore them on exit. Change instantly under reduced motion.
 - Center the coordinates 24px above the headline without shifting the hero. Fade the whole line in immediately while raising it 4px over 460ms. Fade out in place over 250ms. Disable both effects for reduced motion.
 - The map is decorative and must remain hidden from assistive technology.
 - Load the optimised SVG on first desktop hover or keyboard focus. Keep it for subsequent reveals. At 640px and below, skip the request.
@@ -327,7 +328,7 @@ On mobile, the hero becomes left-aligned and uses a 24px grid row gap between th
 - Soften the distant contours behind the navigation with a vertical mask that returns to full strength 168px from the top of the viewport.
 - The SVG contains 18 elevation layers of smoothed contours in 12 animation groups. Give the two main ridges extra relief while keeping the shoreline fixed. Vary stroke width from 0.55 to 0.95 at the 1440px reference width and soften distant lines using median terrain depth. For the Long Turn entrance, rotate from 95° to 97° while lowering the view from 8.4° to 8° over 3.2s. Anchor the centre of the shoreline and use `cubic-bezier(0.22, 0.61, 0.36, 1)` for both movements. Hold the final view and freeze the camera on exit. With reduced motion, show the final composition immediately.
 - Reveal the 5m shoreline on both banks over 175ms. Begin the 13m contours at 200ms, then stagger the remaining individual elevations through 45m by 35ms. Reveal the higher layers in pairs starting at 392, 462, 532, 602, 672 and 740ms. Each group after the shoreline fades in over 235ms using CSS `ease`, finishing at 975ms. Fade out together over 350ms and disable transitions for reduced motion.
-- It sits behind content at low opacity: `0.28` in light mode so the denser contours do not compete with the hero, and `0.4` in dark mode.
+- The dots and map share `--color-ink` at 20% opacity in light mode and 35% in dark mode. The terrain retains its depth gradients and masks.
 - Disable the visual entirely on mobile, where hover is unavailable and the overlay would compete with content.
 - Do not add other background illustrations that dilute this single personal motif.
 

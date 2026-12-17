@@ -35,14 +35,20 @@ export function createTerrain(map) {
     group: Number(el.dataset.group), opacity: Number(el.getAttribute('opacity')),
     rise: 4.03 * (Number(el.dataset.height) - 5)
   }));
-  const upper = ctx.createLinearGradient(0, 0, 9504, 0);
-  upper.addColorStop(0, 'rgba(70,70,75,.53)');
-  upper.addColorStop(1, '#46464b');
-  const lower = ctx.createLinearGradient(0, 0, 14400, 0);
-  lower.addColorStop(0, 'rgba(70,70,75,.47)');
-  lower.addColorStop(.4, 'transparent');
-  lower.addColorStop(.57, 'transparent');
-  lower.addColorStop(.9, '#46464b');
+  // Resolve the page ink once per theme, preserving the SVG's depth gradients.
+  function bankGradient(id) {
+    const source = template.content.getElementById(id);
+    const gradient = ctx.createLinearGradient(0, 0, Number(source.getAttribute('x2')), 0);
+    const ink = getComputedStyle(map).color;
+    for (const stop of source.children) {
+      const opacity = Number(stop.getAttribute('stop-opacity') ?? 1);
+      gradient.addColorStop(Number(stop.getAttribute('offset')),
+        `color-mix(in srgb, ${ink} ${opacity * 100}%, transparent)`);
+    }
+    return gradient;
+  }
+  let upper = bankGradient('clyde-upper');
+  let lower = bankGradient('clyde-lower');
   const fadeMask = ctx.createLinearGradient(0, 3041, 0, 4841);
   fadeMask.addColorStop(0, 'white');
   fadeMask.addColorStop(1, 'transparent');
@@ -154,6 +160,11 @@ export function createTerrain(map) {
     paint(elapsed);
   });
   // A preference change should settle the current state without replaying it.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    upper = bankGradient('clyde-upper');
+    lower = bankGradient('clyde-lower');
+    if (active) paint(elapsed);
+  });
   reduced.addEventListener('change', () => render(false));
   return visible => {
     if (active === visible) return;

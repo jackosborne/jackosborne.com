@@ -2,14 +2,14 @@
   <desc>Greenock, Firth of Clyde. Derived from Mapzen Terrain Tiles. Contains OS data © Crown copyright and database right 2026.</desc>
   <defs>
     <linearGradient id="clyde-upper" gradientUnits="userSpaceOnUse" x2="9504">
-      <stop stop-color="#46464b" stop-opacity=".53"/>
-      <stop offset="1" stop-color="#46464b"/>
+      <stop stop-color="currentColor" stop-opacity=".53"/>
+      <stop offset="1" stop-color="currentColor"/>
     </linearGradient>
     <linearGradient id="clyde-lower" gradientUnits="userSpaceOnUse" x2="14400">
-      <stop stop-color="#46464b" stop-opacity=".47"/>
-      <stop offset=".4" stop-color="#46464b" stop-opacity="0"/>
-      <stop offset=".57" stop-color="#46464b" stop-opacity="0"/>
-      <stop offset=".9" stop-color="#46464b"/>
+      <stop stop-color="currentColor" stop-opacity=".47"/>
+      <stop offset=".4" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".57" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".9" stop-color="currentColor"/>
     </linearGradient>
     <linearGradient id="clyde-fade" gradientUnits="userSpaceOnUse" x2="0" y1="3041" y2="4841">
       <stop stop-color="white"/>
