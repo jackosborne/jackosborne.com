@@ -161,7 +161,7 @@ We began with the logged-out homepage, where search already gave people a direct
 
 A person considering a pair of Nike trainers should be able to understand how Savewise could help with that purchase, even if they had never used a shopping portal before. From there, we could introduce the different ways to use the product: through the website, browser extension, or iOS app.
 
-<figure class="img breakout">
+<figure class="img wide">
 <div class="multi col">
   <div class="multi row">
     <div class="media-surface">
@@ -310,7 +310,7 @@ On desktop, someone could add several portals to the same graph. Seeing their ra
 
 For the iOS app, we designed around a quicker check while someone was considering a purchase: what was the current offer, and how did it compare with previous rates? We kept the history view focused on one portal at a time, while the larger desktop view provided room to investigate several portals together.
 
-<figure class="img">
+<figure class="img wide">
   <div class="multi col">
     <div class="multi row">
       <div class="media-surface">
@@ -356,7 +356,7 @@ Without any cards to check, we showed the $10 portal return, left the card contr
 
 We also explored offers that depended on who was shopping. If a portal rate was only available to new members, we needed to make that condition visible before someone relied on the total.<sup><a href="#fn-4" id="fnref-4" class="footnote">4</a></sup>
 
-<figure class="img">
+<figure class="img wide">
   <div class="multi col">
     <div class="multi row">
       <div class="media-surface">
@@ -466,7 +466,7 @@ The browser extension brought Savewise to the retailer’s website. The challeng
 
 Expanding the extension showed how many offers it had found and gave the leading portal rate a fixed place at the top, with a button to compare it. Someone could switch between shopping portals and card offers, or scroll through the alternatives, without having to find their way back to the offer that caught their attention.
 
-<figure class="img breakout">
+<figure class="img wide">
   <div class="multi col">
     <div class="multi row">
       <div class="media-surface">
