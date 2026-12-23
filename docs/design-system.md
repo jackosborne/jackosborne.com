@@ -34,20 +34,17 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--font-size-utility` | `0.875rem` | — |
 | `--line-height-xs` | `1.45` | — |
 | `--line-height-base` | `1.5` | — |
+| `--line-height-relaxed` | `1.625` | — |
 | `--line-height-md` | `1.25` | — |
 | `--line-height-xl` | `1.1` | — |
 | `--line-height-display` | `0.98` | — |
 | `--font-weight-normal` | `400` | — |
 | `--font-weight-medium` | `500` | — |
 | `--font-weight-semibold` | `600` | — |
-| `--leading-snug` | `1.25` | — |
-| `--leading-normal` | `1.5` | — |
-| `--leading-relaxed` | `1.625` | — |
 | `--tracking-sm` | `0.01em` | — |
 | `--tracking-base` | `0` | — |
 | `--tracking-lg` | `-0.02em` | — |
 | `--tracking-xl` | `-0.025em` | — |
-| `--tracking-2xl` | `-0.035em` | — |
 | `--color-dark-ink` | `#ffffff` | — |
 | `--color-dark-ink-muted` | `#abb0bb` | — |
 | `--color-dark-stage` | `#3e4045` | — |
@@ -91,7 +88,6 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--space-9` | `72px` | — |
 | `--space-12` | `96px` | — |
 | `--space-16` | `128px` | — |
-| `--space-20` | `160px` | — |
 | `--spacing-unit` | `var(--space-1)` | — |
 | `--layout-gap` | `0.625rem` | — |
 | `--radius-xsmall` | `4px` | — |
@@ -101,6 +97,11 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--radius-pill` | `999px` | — |
 | `--ease-expressive` | `cubic-bezier(0.16, 1, 0.3, 1)` | — |
 | `--ease-media` | `cubic-bezier(0.22, 1, 0.36, 1)` | — |
+| `--duration-instant` | `120ms` | — |
+| `--duration-fast` | `180ms` | — |
+| `--duration-base` | `300ms` | — |
+| `--duration-slow` | `420ms` | — |
+| `--duration-entrance` | `1000ms` | — |
 | `--audio-blur` | `12px` | — |
 | `--audio-sat` | `1.35` | `1.2` |
 | `--audio-bright` | `1.05` | `0.95` |
@@ -458,6 +459,10 @@ On mobile, stack Home, Explore, Utilities and Contact in one column with 24px to
 ## Interaction and motion
 
 Motion should be calm and focused.
+
+### Durations
+
+Use the duration tokens rather than literal times: `--duration-instant` (120ms) for pressed feedback and tiny state changes, `--duration-fast` (180ms) for color, opacity and small movements, `--duration-base` (300ms) for card and panel transitions, `--duration-slow` (420ms) for larger movements and expressive reveals, and `--duration-entrance` (1000ms) only for the homepage entrance. Delays, linear progress indicators and looping spinners may keep literal values.
 
 ### Page entrance
 

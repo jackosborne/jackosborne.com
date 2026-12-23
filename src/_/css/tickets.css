@@ -47,7 +47,7 @@ body#tickets .ticket {
 --------------------------------------- */
 
 body#tickets .ticket-card {
-  transition: transform 0.25s ease;
+  transition: transform var(--duration-base) ease;
 }
 
 body#tickets .ticket-card:hover {
@@ -77,8 +77,8 @@ body#tickets .ticket-card__face {
   position: relative;
   width: 100%;
   transition:
-    opacity 0.28s ease,
-    transform 0.28s ease;
+    opacity var(--duration-base) ease,
+    transform var(--duration-base) ease;
 }
 
 body#tickets .ticket-card__face--front {
@@ -179,7 +179,7 @@ body#tickets .ticket-card__actions {
 
 body#tickets .ticket-card__band {
   color: var(--color-ink);
-  line-height: var(--leading-snug);
+  line-height: var(--line-height-md);
   letter-spacing: var(--tracking-base);
   font-weight: var(--font-weight-medium);
   margin-bottom: calc(0.5 * var(--spacing-unit));
@@ -188,7 +188,7 @@ body#tickets .ticket-card__band {
 body#tickets .ticket-card__meta-line {
   color: var(--color-ink-muted);
   font-size: var(--font-size-sm);
-  line-height: var(--leading-normal);
+  line-height: var(--line-height-base);
   letter-spacing: var(--tracking-base);
 }
 
@@ -210,7 +210,7 @@ body#tickets .ticket-card__story {
   margin-top: calc(1 * var(--spacing-unit));
   color: var(--color-ink);
   font-size: var(--font-size-sm);
-  line-height: var(--leading-normal);
+  line-height: var(--line-height-base);
   letter-spacing: var(--tracking-base);
 }
 
@@ -231,7 +231,7 @@ body#tickets .ticket-card__fact dt,
 body#tickets .ticket-card__fact dd {
   margin: 0;
   font-size: var(--font-size-sm);
-  line-height: var(--leading-normal);
+  line-height: var(--line-height-base);
   letter-spacing: var(--tracking-base);
 }
 
@@ -247,7 +247,7 @@ body#tickets .ticket-card__actions {
   margin-top: auto;
   padding-top: calc(2 * var(--spacing-unit));
   font-size: var(--font-size-sm);
-  line-height: var(--leading-normal);
+  line-height: var(--line-height-base);
 }
 
 body#tickets .ticket-card__actions a {

@@ -23,11 +23,11 @@
 
 .record-card.is-picked {
   z-index: 30;
-  animation: record-picked 420ms ease;
+  animation: record-picked var(--duration-slow) ease;
 }
 .records-grid.has-picked .record-card:not(.is-picked) {
   opacity: 0.4;
-  transition: opacity 220ms ease;
+  transition: opacity var(--duration-fast) ease;
 }
 
 .records-grid.has-picked .record-card.is-picked {
@@ -65,7 +65,7 @@
   overflow: hidden;
   background: #111;
   transform-origin: center bottom;
-  transition: transform 260ms ease;
+  transition: transform var(--duration-base) ease;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.04) inset,
     0 20px 40px rgba(0, 0, 0, 0.28);
@@ -96,7 +96,7 @@
   inset: 0;
   z-index: 1;
   transform: translateX(0);
-  transition: transform 320ms cubic-bezier(.22, .61, .36, 1);
+  transition: transform var(--duration-base) cubic-bezier(.22, .61, .36, 1);
   pointer-events: none;
 }
 
@@ -145,7 +145,7 @@
   mix-blend-mode: screen;
   pointer-events: none;
   opacity: 0.7;
-  transition: opacity 220ms ease;
+  transition: opacity var(--duration-fast) ease;
 }
 
 .record-card__vinyl--black { --vinyl-colour: #111111; }

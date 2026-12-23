@@ -34,20 +34,17 @@
   /* Typography: line height, weight, and tracking */
   --line-height-xs: 1.45;
   --line-height-base: 1.5;
+  --line-height-relaxed: 1.625;
   --line-height-md: 1.25;
   --line-height-xl: 1.1;
   --line-height-display: 0.98;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --leading-snug: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
   --tracking-sm: 0.01em;
   --tracking-base: 0;
   --tracking-lg: -0.02em;
   --tracking-xl: -0.025em;
-  --tracking-2xl: -0.035em;
 
   /* Fixed dark palette for intentionally dark viewing surfaces. */
   --color-dark-ink: #ffffff;
@@ -107,7 +104,6 @@
   --space-9: 72px;
   --space-12: 96px;
   --space-16: 128px;
-  --space-20: 160px;
   --spacing-unit: var(--space-1);
   --layout-gap: 0.625rem;
 
@@ -121,6 +117,11 @@
   /* Motion */
   --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-media: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-instant: 120ms;
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 420ms;
+  --duration-entrance: 1000ms;
 
   /* Specialized effects retained from the existing site */
   --audio-blur: 12px;

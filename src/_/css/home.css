@@ -99,12 +99,12 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
 @media (prefers-reduced-motion: no-preference) {
   .topography-coordinates {
     transform: translateY(4px);
-    transition: opacity 250ms ease-out, transform 0s 250ms;
+    transition: opacity var(--duration-base) ease-out, transform 0s var(--duration-base);
   }
 
   body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-coordinates {
     transform: translateY(0);
-    transition: opacity 460ms ease-in-out, transform 460ms ease-out;
+    transition: opacity var(--duration-slow) ease-in-out, transform var(--duration-slow) ease-out;
   }
 }
 
@@ -140,7 +140,7 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
 
 @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
   .topography-trigger::after {
-    transition: opacity 175ms ease;
+    transition: opacity var(--duration-fast) ease;
   }
 }
 
@@ -165,8 +165,8 @@ a.hero__cta:visited {
   line-height: 1;
   text-decoration: none;
   transition:
-    transform 200ms ease-in-out,
-    background-color 200ms ease-in-out;
+    transform var(--duration-fast) ease-in-out,
+    background-color var(--duration-fast) ease-in-out;
 }
 
 a.hero__cta:hover,
@@ -282,7 +282,7 @@ body#home .product__description {
   --stage-height: min(calc(100cqw * 5 / 4), calc(35vw + 316px), 888px, 82svh);
   --label-inset: clamp(var(--space-3), 3vw, var(--space-4));
   --label-height: var(--space-5);
-  transition: transform 300ms ease-in-out, background-color 300ms ease-in-out;
+  transition: transform var(--duration-base) ease-in-out, background-color var(--duration-base) ease-in-out;
   position: relative;
   display: grid;
   place-items: center;
@@ -408,7 +408,7 @@ a.work-card:visited {
   opacity: 0;
   pointer-events: none;
   transform: translateY(4px);
-  transition: opacity 180ms ease, transform 450ms cubic-bezier(.22, 1, .36, 1);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-slow) var(--ease-media);
   transition-delay: 80ms;
 }
 
@@ -540,7 +540,7 @@ body#home main[role="main"] {
 
 @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
   body#home main[role="main"] {
-    animation-duration: 1000ms;
+    animation-duration: var(--duration-entrance);
     animation-delay: 160ms;
   }
 }
@@ -657,7 +657,7 @@ body#home main[role="main"] {
 @media (hover: none) {
   .work-card:not(.work-card--disabled):active {
     transform: scale(.99);
-    transition-duration: 100ms;
+    transition-duration: var(--duration-instant);
   }
 }
 

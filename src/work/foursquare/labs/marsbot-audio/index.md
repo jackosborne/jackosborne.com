@@ -262,7 +262,7 @@ Exploration isn't just about what's ahead; it's also about where you've been. I 
       <div style="background: #00EBFC; display: flex; align-items: center; justify-content: center; width: 20%;"></div>
       <div style="background: #FFA500; display: flex; align-items: center; justify-content: center; width: 20%;"></div>
     </div>
-    <div class="container" style=" color: var(--color-ink-muted); display: flex; font-size: var(--font-size-sm); line-height: var(--leading-normal); letter-spacing: var(--tracking-sm); margin-top: 8px;">
+    <div class="container" style=" color: var(--color-ink-muted); display: flex; font-size: var(--font-size-sm); line-height: var(--line-height-base); letter-spacing: var(--tracking-sm); margin-top: 8px;">
       <div style="display: flex; align-items: center; justify-content: center; width: 40%;">Background</div>
       <div style="display: flex; align-items: center; justify-content: center; width: 20%;">Markers</div>
       <div style="display: flex; align-items: center; justify-content: center; width: 20%;">Beam</div>

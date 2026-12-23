@@ -39,7 +39,7 @@ body#pattern .pattern-index a {
   color: var(--color-ink-muted);
   display: inline-flex;
   text-decoration: none;
-  transition: color 180ms ease;
+  transition: color var(--duration-fast) ease;
 }
 
 body#pattern .pattern-index a.is-active {
@@ -165,7 +165,7 @@ body#pattern .pattern-code pre code {
   display: block;
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  line-height: var(--leading-relaxed);
+  line-height: var(--line-height-relaxed);
   min-width: max-content;
   white-space: pre;
 }
@@ -593,7 +593,7 @@ body#pattern .pattern-motion-demo button span {
   background: var(--color-ink);
   border-radius: 50%;
   height: var(--space-1);
-  transition: transform 420ms var(--ease-expressive);
+  transition: transform var(--duration-slow) var(--ease-expressive);
   width: var(--space-1);
 }
 
