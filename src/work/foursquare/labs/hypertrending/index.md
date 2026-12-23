@@ -113,24 +113,17 @@ Initially, each location was displayed as a small dot. However, as more categori
 <figure class="img">
  <div class="multi col bg padding">
  <div>
- <div style="display: flex; padding: calc(2 * var(--spacing-unit)) 0;">
- <div style="margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4);">
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 4px; width: 4px; background-color: #9446ED;"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 8px; width: 8px; background-color: #40C3F7;"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 16px; width: 16px; background-color: #8DED2D;"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 24px; width: 24px; background-color: #F9703E"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 32px; width: 32px; background-color: #F7C948"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: var(--spacing-unit); height: 32px; width: 2px; background-color: var(--color-divider)"></div>
- <div style="display: inline-block; vertical-align: middle; position: relative;">
- <style>
- @-webkit-keyframes pulsate {
- 0% {-webkit-transform: scale(0.1, 0.1); opacity: 0.0;}
- 50% {opacity: 1.0;}
- 100% {-webkit-transform: scale(1.2, 1.2); opacity: 0.0;}
- }
- </style>
- <div style="border: 2px solid var(--color-ink); -webkit-border-radius: 100%; height: 32px; width: 32px; position: absolute; left: -8px; top: -8px; -webkit-animation: pulsate 1.5s ease-out; -webkit-animation-iteration-count: infinite; opacity: 0.0;"></div>
- <div style="border-radius: 100%; height: 16px; width: 16px; background-color: var(--color-ink);"></div>
+ <div class="dot-legend">
+ <div class="dot-legend__row">
+ <div class="dot-legend__dot dot-legend__dot--1"></div>
+ <div class="dot-legend__dot dot-legend__dot--2"></div>
+ <div class="dot-legend__dot dot-legend__dot--3"></div>
+ <div class="dot-legend__dot dot-legend__dot--4"></div>
+ <div class="dot-legend__dot dot-legend__dot--5"></div>
+ <div class="dot-legend__divider"></div>
+ <div class="dot-legend__event">
+ <div class="dot-legend__pulse"></div>
+ <div class="dot-legend__dot dot-legend__dot--event"></div>
  </div>
  </div>
  </div>
@@ -375,7 +368,7 @@ Given the short timeline, we also had to consider how to house and market the ex
 
 To keep the experience lightweight and unobtrusive, we hid it behind a "shake to unlock" mechanic that could only be activated from the home screen of either app. This approach allowed us to introduce an element of surprise while keeping the feature discoverable for those most likely to engage with it. Dennis Crowley would formally announce the mechanic during his keynote speech.
 
-## One More Thing...
+## One More Thing…
 
 Earlier in this case study, I walked you through the thought process behind the slider mechanic—but I left out a key detail. I vividly remember the first time I encountered Apple's Time Machine<sup><a href="#fn-3" id="fnref-3" class="footnote">3</a></sup>. It was unlike anything I'd seen before, and to this day, it holds a surprising amount of my attention for a piece of software over fifteen years old.
 
