@@ -34,20 +34,17 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--font-size-utility` | `0.875rem` | — |
 | `--line-height-xs` | `1.45` | — |
 | `--line-height-base` | `1.5` | — |
+| `--line-height-relaxed` | `1.625` | — |
 | `--line-height-md` | `1.25` | — |
 | `--line-height-xl` | `1.1` | — |
 | `--line-height-display` | `0.98` | — |
 | `--font-weight-normal` | `400` | — |
 | `--font-weight-medium` | `500` | — |
 | `--font-weight-semibold` | `600` | — |
-| `--leading-snug` | `1.25` | — |
-| `--leading-normal` | `1.5` | — |
-| `--leading-relaxed` | `1.625` | — |
 | `--tracking-sm` | `0.01em` | — |
 | `--tracking-base` | `0` | — |
 | `--tracking-lg` | `-0.02em` | — |
 | `--tracking-xl` | `-0.025em` | — |
-| `--tracking-2xl` | `-0.035em` | — |
 | `--color-dark-ink` | `#ffffff` | — |
 | `--color-dark-ink-muted` | `#abb0bb` | — |
 | `--color-dark-stage` | `#3e4045` | — |
@@ -91,7 +88,6 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--space-9` | `72px` | — |
 | `--space-12` | `96px` | — |
 | `--space-16` | `128px` | — |
-| `--space-20` | `160px` | — |
 | `--spacing-unit` | `var(--space-1)` | — |
 | `--layout-gap` | `0.625rem` | — |
 | `--radius-xsmall` | `4px` | — |
@@ -101,6 +97,11 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--radius-pill` | `999px` | — |
 | `--ease-expressive` | `cubic-bezier(0.16, 1, 0.3, 1)` | — |
 | `--ease-media` | `cubic-bezier(0.22, 1, 0.36, 1)` | — |
+| `--duration-instant` | `120ms` | — |
+| `--duration-fast` | `180ms` | — |
+| `--duration-base` | `300ms` | — |
+| `--duration-slow` | `420ms` | — |
+| `--duration-entrance` | `1000ms` | — |
 | `--audio-blur` | `12px` | — |
 | `--audio-sat` | `1.35` | `1.2` |
 | `--audio-bright` | `1.05` | `0.95` |
@@ -239,7 +240,8 @@ Guidance:
 - Use regular weight for large display text; bold type would make the interface feel more promotional than editorial.
 - Use negative tracking only where it is already specified at display sizes.
 - Aim for 45–65 characters per line in reading copy. Product descriptions currently cap at `56ch`.
-- Preserve `text-wrap: pretty` as progressive enhancement.
+- Preserve `text-wrap: pretty` on body copy and `text-wrap: balance` on H1–H4 (including the homepage hero) and figure captions, as progressive enhancement.
+- Dates, years, timelines and timers use `font-variant-numeric: tabular-nums` so figures align and live counters do not shift width.
 - Interior pages use one compact intro lockup: a 14px muted eyebrow directly above the H1 with no layout gap, followed by an optional 18–20px muted description separated by 16px. Blog metadata is the mobile exception: below 768px, leave 12px (`calc(var(--space-1) * 1.5)`) between the date/reading time and title. About’s opening paragraph uses the same description role when no description appears in the header.
 - Long-form pages may use the introduction size for their first paragraph, but subsequent body copy returns to the 16px body role.
 - Dense, short-paragraph documents such as Work With Me use 20px medium-weight H2s so headings remain proportional to the surrounding copy.
@@ -368,7 +370,7 @@ Within the supplement, labels remain muted while unlinked output values use prim
 song: ["Robert Palmer - Simply Irresistible", "https://example.com/song"]
 ```
 
-Numbered section labels use an H5 followed by their associated H2 or list. On case studies, an H2 immediately following an H5 uses a single 16px top margin and drops its usual section `padding-top`, keeping the pair related without collapsing it into the tight page-introduction treatment. Lists and all other headings retain their standard spacing. The page-introduction eyebrow and H1 remain unchanged.
+Numbered section labels and other small eyebrows use `<p class="section-label">`, not a heading, followed by their associated H2 or list. A label is not part of the document outline, so it must never skip heading levels (the page-introduction product eyebrow, “Footnotes” and the Work With Me table of contents use it too). In Markdown, leave a blank line after the label so the following H2 is still parsed as Markdown. On case studies, an H2 immediately following a label uses a single 16px top margin and drops its usual section `padding-top`, keeping the pair related without collapsing it into the tight page-introduction treatment. Lists and all other headings retain their standard spacing. The page-introduction eyebrow and H1 remain unchanged.
 
 Standalone prose blockquotes use the larger `--font-size-md` editorial treatment. On case studies, direct article blockquotes use the shared introduction’s fluid 18–20px scale with 1.5 line height, a 2px muted-ink left rule, and a 24px text inset. Their text mixes 85% muted ink with 15% primary ink for readable secondary emphasis. Keep the rule aligned to the reading column, omit extra bottom margin on the final paragraph, and retain the normal prose flow around the quotation. Blockquotes inside a `.quotes` review or testimonial grid use the regular body size and line height so several cards can be read together without competing with the surrounding case-study hierarchy. Cards stretch to the tallest item in each grid row. Text starts at the top and optional persona illustrations anchor at the bottom, separated from the text by at least 24px. Vertically stacked cards retain their natural height. Quote cards own their internal padding; generic prose-list spacing, including the last-item reset, does not apply inside `.quotes`.
 
@@ -459,10 +461,15 @@ On mobile, stack Home, Explore, Utilities and Contact in one column with 24px to
 
 Motion should be calm and focused.
 
+### Durations
+
+Use the duration tokens rather than literal times: `--duration-instant` (120ms) for pressed feedback and tiny state changes, `--duration-fast` (180ms) for color, opacity and small movements, `--duration-base` (300ms) for card and panel transitions, `--duration-slow` (420ms) for larger movements and expressive reveals, and `--duration-entrance` (1000ms) only for the homepage entrance. Delays, linear progress indicators and looping spinners may keep literal values.
+
 ### Page entrance
 
-- Header: 560ms opacity fade.
-- Main content: 1000ms fade-and-rise from 24px with a very slight scale change.
+- The header never animates; it is present from first paint on every page.
+- Homepage only: main content uses a 1000ms (`--duration-entrance`) fade-and-rise from 24px with a very slight scale change, after a 160ms delay.
+- The entrance plays only for visitors arriving from outside the site. An inline script in the base layout adds `html.skip-entrance` before first paint when `document.referrer` is same-origin or the navigation is a reload or Back/Forward, and the homepage CSS then removes the animation. No cookies or storage are used.
 - Use the existing expressive ease: `cubic-bezier(.16, 1, .3, 1)`.
 - Run entrance motion only above 640px and only when reduced motion is not requested.
 
@@ -523,6 +530,9 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
+- Headings and any in-page link target (`:target`) keep a 32px `scroll-margin-top`, so anchored content never lands flush against the viewport edge.
+- Links and form controls use `touch-action: manipulation`, which removes double-tap zoom delay on touch devices without disabling pinch zoom.
+- The `theme-color` meta tags match `--color-canvas` in each theme (`#ffffff` light, `#24262a` dark). Update them together if the canvas changes.
 
 ## Do and don't
 
@@ -637,7 +647,8 @@ Narration, the records picker, and ticket-year filters use the same `floatingBar
 - Icon-only buttons need an accessible name and a minimum 44px touch target, including any invisible hit-area extension.
 - New controls require default, hover, active, focus-visible, and disabled states where applicable.
 - Shared disabled controls use the native `disabled` attribute (or `aria-disabled="true"` when native disabling is unavailable), retain their semantics, use a not-allowed cursor, and reduce to 45% opacity.
-- Ticket triggers are semantic button wrappers around ticket artwork, not a reusable visual button.
+- Ticket triggers are semantic button wrappers around the ticket artwork only, not a reusable visual button. The reverse-side details are a sibling of the trigger, connected with `aria-controls` and kept `inert` while closed, so the full-scan link is never nested inside the button or reachable when hidden. Closing details that contain focus returns focus to the trigger.
+- `.button-link` lifts on hover only for fine hover-capable pointers and settles to `scale(0.98)` immediately when pressed; reduced motion keeps the color change without movement.
 - Extra-wide ticket scans use the local `.ticket--wide` variant, which contains the full artwork inside a `3 / 2` surface so the card remains usable within the masonry archive and has sufficient depth for its reverse-side details.
 - Slider buttons are compact circular controls local to PechaKucha.
 - The blue floating-control gradient is a scoped exception, not permission to introduce blue throughout shared navigation or calls to action.
@@ -672,6 +683,8 @@ PechaKucha presentation mode uses a local black viewing surface and the same sli
 ### Pattern library maintenance
 
 The public pattern library is the rendered reference for the implemented system; it is not a parallel source of styling truth. `tokens.css`, shared component CSS, shared templates, and this document remain canonical.
+
+The page opens with a short “How this is built” section (`.pattern-built`): the stack, the token source and its sync check, the shared-partial contract, build-time images, the pre-ship checks and the no-tracking stance. Keep it factual, and update it when any of those change.
 
 - Render production HTML, macros, utilities, and component selectors whenever a specimen represents an implemented pattern. Do not recreate their visual rules with `.pattern-*` classes.
 - Keep `pattern-library.css` limited to specimen framing, labels, navigation, switchers, code presentation, and simulations of states that browsers cannot reliably force for documentation, such as visited or focus-visible.

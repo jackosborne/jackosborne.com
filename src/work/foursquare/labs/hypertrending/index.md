@@ -61,9 +61,9 @@ press:
 
 Ten years had passed since Foursquare first debuted at this same festival in March 2009, and over that decade, much had changed within Foursquare and across the industry. This was precisely why the company was invited to return to where it all began to celebrate this milestone and to demonstrate its ongoing commitment to location-based services and technologies.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Surveying Our Options
+## Surveying our options
 
 With the event less than a month away, we assembled our small Labs team and immediately started brainstorming new ways to showcase the company's capabilities.
 
@@ -71,9 +71,9 @@ One of Foursquare's original features was the ability for users to share their l
 
 As we discussed potential ideas, many centred around honouring this legacy feature through a fun, real-time heatmap. Although this concept had long interested us, it had been too much of a departure from our current app designs to implement in our existing experiences. However, with this new, time-gated venture, we felt the time might finally be right to bring the idea to life.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Laying the Foundations
+## Laying the foundations
 
 With a direction set, we scoped the project to visualise Foursquare's data through a real-time heatmap representing crowd density across Austin. We aimed to make exploring places more dynamic and engaging while providing users with an intuitive, at-a-glance view of where people were gathered.
 
@@ -81,9 +81,9 @@ Bringing this vision to life required selecting a mapping platform capable of su
 
 Given our small team and tight timeline, everyone took on roles beyond their usual scope, collaborating closely to bring the project to life. My initial focus would be on the mapping layer and investigating a heatmap system to communicate crowd density while ensuring the UI remained intuitive and easy to navigate.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Establishing a Framework
+## Establishing a framework
 
 While browsing Mapbox's collection of base maps, I found a theme that closely aligned with an initial idea I'd envisaged for our foundational layer. After tweaking a few colours and hiding some annotation labels, I got closer to what I wanted.
 
@@ -113,24 +113,17 @@ Initially, each location was displayed as a small dot. However, as more categori
 <figure class="img">
  <div class="multi col bg padding">
  <div>
- <div style="display: flex; padding: calc(2 * var(--spacing-unit)) 0;">
- <div style="margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4);">
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 4px; width: 4px; background-color: #9446ED;"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 8px; width: 8px; background-color: #40C3F7;"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 16px; width: 16px; background-color: #8DED2D;"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 24px; width: 24px; background-color: #F9703E"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: 100%; height: 32px; width: 32px; background-color: #F7C948"></div>
- <div style="display: inline-block; vertical-align: middle; border-radius: var(--spacing-unit); height: 32px; width: 2px; background-color: var(--color-divider)"></div>
- <div style="display: inline-block; vertical-align: middle; position: relative;">
- <style>
- @-webkit-keyframes pulsate {
- 0% {-webkit-transform: scale(0.1, 0.1); opacity: 0.0;}
- 50% {opacity: 1.0;}
- 100% {-webkit-transform: scale(1.2, 1.2); opacity: 0.0;}
- }
- </style>
- <div style="border: 2px solid var(--color-ink); -webkit-border-radius: 100%; height: 32px; width: 32px; position: absolute; left: -8px; top: -8px; -webkit-animation: pulsate 1.5s ease-out; -webkit-animation-iteration-count: infinite; opacity: 0.0;"></div>
- <div style="border-radius: 100%; height: 16px; width: 16px; background-color: var(--color-ink);"></div>
+ <div class="dot-legend">
+ <div class="dot-legend__row">
+ <div class="dot-legend__dot dot-legend__dot--1"></div>
+ <div class="dot-legend__dot dot-legend__dot--2"></div>
+ <div class="dot-legend__dot dot-legend__dot--3"></div>
+ <div class="dot-legend__dot dot-legend__dot--4"></div>
+ <div class="dot-legend__dot dot-legend__dot--5"></div>
+ <div class="dot-legend__divider"></div>
+ <div class="dot-legend__event">
+ <div class="dot-legend__pulse"></div>
+ <div class="dot-legend__dot dot-legend__dot--event"></div>
  </div>
  </div>
  </div>
@@ -144,7 +137,7 @@ Initially, each location was displayed as a small dot. However, as more categori
  </figcaption>
 </figure>
 
-## Accessing Venue Information
+## Accessing venue information
 
 Until this point, our design sprint had focused on the map and the data points displayed on it. However, without labels or additional context, these visualisations were purely decorative—users could see activity without knowing what each dot represented. To make the data truly useful, we needed a quick and accessible way to surface essential details.
 
@@ -188,7 +181,7 @@ To address this, I began sketching modals that would add value to each visualisa
  </figcaption>
 </figure>
 
-## Crafting a Navigation
+## Crafting a navigation
 
 One evening on the subway home, I was leaning against the back wall of a carriage, mindlessly browsing the iPhone Settings app, when I happened upon a UI slider.
 
@@ -235,9 +228,9 @@ The next day, I couldn't stop thinking about that tactile experience. It wasn't 
  </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 With most design elements in place, I created a prototype in Figma and tested it with members of the Labs team and other employees. Conducting these sessions face-to-face allowed me to observe users' immediate reactions, non-verbal cues, and overall engagement with the prototype first-hand.
 
@@ -309,7 +302,7 @@ Hypertrending
 </figcaption>
 </figure>
 
-## Design Revisions
+## Design revisions
 
 After reviewing feedback from our internal testers, it became clear that certain areas needed improvement and additional functionality to enhance the user experience further.
 
@@ -367,15 +360,15 @@ After reviewing feedback from our internal testers, it became clear that certain
  </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Defining an Entry Point
+## Defining an entry point
 
 Given the short timeline, we also had to consider how to house and market the experience. Asking users to download an entirely new app felt like too much friction, and we couldn't guarantee enough press or marketing to drive meaningful adoption. Instead, we decided to "control what we could control" by embedding the experience directly within City Guide and Swarm. While it would only be available to people in Downtown Austin, we wanted to ensure it didn't interfere with the day-to-day tasks of our flagship apps.
 
 To keep the experience lightweight and unobtrusive, we hid it behind a "shake to unlock" mechanic that could only be activated from the home screen of either app. This approach allowed us to introduce an element of surprise while keeping the feature discoverable for those most likely to engage with it. Dennis Crowley would formally announce the mechanic during his keynote speech.
 
-## One More Thing...
+## One more thing…
 
 Earlier in this case study, I walked you through the thought process behind the slider mechanic—but I left out a key detail. I vividly remember the first time I encountered Apple's Time Machine<sup><a href="#fn-3" id="fnref-3" class="footnote">3</a></sup>. It was unlike anything I'd seen before, and to this day, it holds a surprising amount of my attention for a piece of software over fifteen years old.
 
@@ -423,7 +416,7 @@ Up-to-date data is essential, but old data holds value too. Foursquare, an app t
 
 Because at its core, what is Foursquare, if not a social network?
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

@@ -103,9 +103,9 @@ year: 2017
 
 As part of Foursquare's mission to maintain one of the most comprehensive and accurate venue databases, we set out to bring the editing experience from desktop to mobile. This wasn't just about shrinking the interface for smaller screens—it was about rethinking the experience to make it seamless, intuitive, and built for our modern users. Whether someone noticed a missing detail or an incorrect address, the goal was to make contributing to the platform easier than ever, right from their phone.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 While the existing desktop app offered robust tools for maintaining and creating venue data, it was built when desktop usage still outpaced mobile. For our dedicated Superuser community<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup>, this system was the backbone of their contributions to the platform. However, the lack of a mobile-friendly solution increased friction as mobile usage grew.
 
@@ -144,9 +144,9 @@ These screenshots of the desktop interface highlight the complexity of the exist
   </figcaption>
 </figure>
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 Understanding the challenges of the existing system meant going straight to the people who used it most: our Superuser (SU) community. We organised a series of interviews, both online and in person, to learn about their challenges.
 
@@ -209,7 +209,7 @@ I don't always need all the options the desktop interface has. Sometimes, I just
 
 While this feedback highlighted key pain points, we also examined behavioural data to understand how people used the add/edit tools. This allowed us to measure the scope of the challenges and refine our approach accordingly.
 
-## Measuring Engagement and Defining Key Metrics
+## Measuring engagement and defining key metrics
 
 Beyond understanding user frustrations through direct research, we also analysed engagement data to quantify how people interacted with the existing flow. As we set out to design a new mobile-first experience, it became clear that the workflows for adding and editing venues needed to be distinct, and the data revealed essential patterns.
 
@@ -235,9 +235,9 @@ In contrast, venue editing behaviour was different. Users focused their updates 
 
 <!--</div>-->
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Venue Editing for Scannability and Usability
+## Venue editing for scannability and usability
 
 Designing the Edit Flow required balancing scannability, accessibility, and structured input. Users needed to see all available venue attributes upfront for quick reference, but that didn't mean they should be able to edit everything inline.
 
@@ -290,7 +290,7 @@ This approach ensured users could quickly scan all available attributes while pr
   </figcaption>
 </figure>
 
-## Toggle on to Edit
+## Toggle on to edit
 
 While we structured the interface to promote scannability, we also needed to ensure efficiency for users making multiple edits in one session.
 
@@ -337,7 +337,7 @@ This led us to investigate section-level toggles. Instead of forcing users to en
   </figcaption>
 </figure>
 
-## The Add Flow: Expanding on the System
+## The add flow: expanding on the system
 
 With the Edit Flow designed to handle structured batch edits, the next challenge was different: how could we adapt these same principles to venue creation?
 
@@ -393,7 +393,7 @@ Splitting the flow into individual steps wasn't just a psychological trick; it a
 - **Focused Inputs & Validation**: A step-by-step flow allowed for better error prevention and cleaner data entry.
 - **Higher Completion Rates**: We minimised abandonment and increased completion rates by structuring the process in smaller chunks.
 
-## Identifying An Entry Point
+## Identifying an entry point
 
 A well-designed page is only valuable if users can easily find and access it, and without intuitive entry points, even the best UX design remains underutilised. When we evaluated the paths leading into these flows, we realised that similar to how the Add and Edit flows served two distinct user needs, their entry points also needed to reflect different intent.
 
@@ -456,9 +456,9 @@ Integrating the Add Venue CTA within search could ensure that users had exhauste
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 From early concept sketches to live beta testing, we worked with the Superuser community to refine every aspect of the experience. This wasn't just about usability; it was about creating a new system that enhanced their existing workflows rather than disrupting them. We embedded their feedback into every stage of design and development.
 
@@ -468,7 +468,7 @@ As we progressed into pre-build testing, we introduced low-fidelity clickable pr
 
 The final phase, live beta testing, brought these concepts into a real-world environment through internal app releases. Observing Superusers interact with live data revealed edge cases that slipped through, allowing us to refine the experience before launching further.
 
-## Design Revisions
+## Design revisions
 
 <!--<div style="overflow-x:auto;">-->
 
@@ -484,15 +484,15 @@ The final phase, live beta testing, brought these concepts into a real-world env
 
 <!--</div>-->
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 One thing was abundantly clear throughout the design and development of the Add and Edit Flows: no group would rely on these tools more than Foursquare's Superusers. Unlike other features built for the broader user base, this project had a specific audience in mind, making Superusers an integral part of our testing and iteration process. They weren't just testers but co-creators, shaping everything from content hierarchy to error handling to ensure the system fit seamlessly into their workflows.
 
 This project was one of the most profoundly collaborative design efforts we had done with Superusers, and their expertise shaped the product from concept to final implementation. We hope that this project will offer a solid base and that it is something that we will continue to build on top of into the next decade.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

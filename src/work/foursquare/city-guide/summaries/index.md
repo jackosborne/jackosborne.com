@@ -49,17 +49,17 @@ year: 2017
 
 Great tips could sell an experience but often lacked impact without photos. A must-try dish or a hidden gem was only as strong as a user's ability to visualise it. At the same time, the way people consumed content was shifting—quicker, more visual, less effort. This feature aimed to combine those two ideas, using machine learning to match popular tips with venue photos and reformatting them into an easy-to-digest, highly visual experience.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Identifying the Opportunity
+## Identifying the opportunity
 
 This feature wasn't born from a roadmap; it started at Hack Week. The idea stemmed from a simple observation: City Guide had an incredible wealth of user-generated insights, but much wasn't reaching its full potential. Tips were packed with valuable recommendations, yet without images, they often failed to capture attention. Meanwhile, photos showcased a venue's atmosphere but lacked the context that made them valuable.
 
 Some of the app's best content was overlooked—not because it was outdated, but because users assumed it was. A must-try dish, a signature drink, or a hidden gem didn't expire just because time had passed. The challenge wasn't about creating new content but unlocking what was already there in a timely, effortless, and engaging format.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Turning Excitement into Action
+## Turning excitement into action
 
 With excitement building internally, the next step was to define what this feature would look like in its first iteration. The response from early internal demos was overwhelmingly positive, with designers, engineers, and product teams quickly seeing the potential of surfacing venue content in a more structured, visual way.
 
@@ -71,9 +71,9 @@ Beyond internal enthusiasm, there were strong signals that this solved a real pr
 - **Repackaging, Not Reinventing**: Great content already existed—our job was to reformat it fresh and relevantly.
 - **Enhance, Don't Overcomplicate**: The experience should integrate smoothly into venue pages without overwhelming the user.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## A High-Density Exploration
+## A high-density exploration
 
 One of the first ideas I explored was a dynamic grid layout designed to provide high-density discovery at a glance while allowing users to tap into highlights for a full-screen takeover experience.
 
@@ -120,7 +120,7 @@ This format prioritised scannability, giving users an overview of multiple venue
 
 While the grid allowed for quick discovery, it lacked a clear narrative structure—users had to manually choose what to engage with rather than being guided through a story. This led me to explore a more fluid consumption model.
 
-## A Scroll-Based Narrative
+## A scroll-based narrative
 
 The following exploration moved away from manual selection into a structured storytelling experience. Inspired by the intuitive consumption of platforms like TikTok and vertical carousels, this design allowed users to scroll through venue highlights effortlessly, with each section snapping into place.
 
@@ -167,7 +167,7 @@ This format created a smooth, immersive way to consume content, with each highli
 
 While this approach encouraged engagement, it didn't fully capture discovery's effortless, lightweight nature. The next iteration shifted towards a swipe-based model, making it easier to move through highlights quickly while still keeping the interaction simple and intuitive. Instead of progressing in a linear flow, users could advance at their own pace—one card at a time—while maintaining the focus and clarity of a structured experience.
 
-## A Card-Story Hybrid
+## A card-story hybrid
 
 Building on the need for an intuitive, frictionless way to engage with highlights, the final exploration blended the effortless navigation of Instagram Stories with the lightweight interactivity of Tinder's swipeable cards. Instead of progressing through a continuous vertical feed, this model distilled each highlight into its focused moment—allowing users to move at their own pace without feeling locked into a structured sequence.
 
@@ -212,9 +212,9 @@ This format made discovery feel instant and effortless. Users could quickly expl
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Early prototypes were embedded into internal app builds, allowing teams across design, engineering, and product to test the feature in real-world conditions. This wasn't just about identifying bugs but observing how people engaged with the swiping experience, whether interactions felt intuitive, and whether the feature surfaced high-quality, meaningful insights.
 
@@ -222,7 +222,7 @@ Internal testing was fast and iterative. Feedback loops were short, and frequent
 
 Superusers helped validate what we had learned while surfacing new insights about content relevance and engagement patterns. Were the most essential tips consistently being surfaced? Did the feature highlight what mattered about a venue? This feedback helped us refine how we paired tips with photos, ensuring that what users saw was high-value and contextually relevant. With these continued adjustments, we moved into a staged rollout, gradually expanding access while monitoring user behaviour and qualitative feedback.
 
-## Design Revisions
+## Design revisions
 
 We identified several areas where improvements were needed throughout internal and external testing. The table below outlines key issues, the initial design, the feedback received, and the changes implemented to refine the final experience.
 
@@ -266,7 +266,7 @@ We identified several areas where improvements were needed throughout internal a
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for improvement
 
@@ -283,7 +283,7 @@ While this feature successfully introduced a more visual and digestible way to e
 - **Segmented Content Views**: Introduce a toggle, allowing users to switch between "Top Highlights" (general venue insights) and "Your Highlights" (content tailored to their taste preferences)
 - **One-Tap Taste Saving**: Users could tap a Taste within a highlight to instantly add it to their profile, turning passive exploration into active personalisation.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

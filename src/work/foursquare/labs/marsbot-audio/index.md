@@ -57,9 +57,9 @@ year: 2021
     <figcaption>Liz Danzico, <cite>Adding By Leaving Out: The Power Of The Pause.</cite></figcaption>
 </figure>
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Seeing Without Screens
+## Seeing without screens
 
 At the heart of all Foursquare consumer projects is the same ambition: to encourage people to get out and explore the world around them. For over a decade, we helped people "live like a local" by surfacing bite-sized recommendations at places to help them feel more confident in unfamiliar surroundings. But until now, our products always asked users to look down—to tap, scroll, or search. Everything came through the screen.
 
@@ -67,9 +67,9 @@ As that content grew, it was easy to imagine layering more structure on top: cur
 
 With Marsbot Audio, we wanted to try something different. Could we create an experience where people could benefit from their phones without needing to take them out?
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Rewriting the Rulebook
+## Rewriting the rulebook
 
 After a decade of building tools to help people navigate the world, this new venture asked us to imagine what discovery might sound like instead. To guide our thinking, the Labs team gathered around a shared set of principles that pushed us to explore how software could step back instead of getting in the way:
 
@@ -79,7 +79,7 @@ After a decade of building tools to help people navigate the world, this new ven
 - <strong>Apps for AirPods</strong>: While we have apps for our phones, watches, TVs and cars, we have yet to see apps explicitly designed for AirPods. We asked ourselves, "What value would an app have to provide to convince someone to leave one AirPod in all day, even if they weren't actively listening to anything?"
 - <strong>Software That Makes Cities Easier to Use</strong>: This was Foursquare's original mission when the company started over a decade ago. We dreamed big about maps that would be personalised, technology that would facilitate serendipity and software that would encourage and reward you for exploration.
 
-## The Competition
+## The competition
 
 As we were delving into a new product area for the company, we recognised the importance of researching existing solutions in the market. By analysing newer and established startups, we aimed to identify potential gaps and create a more compelling value proposition for our product.
 
@@ -120,9 +120,9 @@ Early in the process, it became clear that several apps shared recurring user pa
 
 <!--</div>-->
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Shifting Your Perspective
+## Shifting your perspective
 
 From the beginning, we knew that most interactions with the app would happen aurally. Users would be listening—not tapping, typing, or swiping—but even in an audio-first experience, some visual interface was necessary to request permissions, handle setup, and give users a sense of where they stood.
 
@@ -206,7 +206,7 @@ Fast forward a few days later, when I noticed the two massive columns of light e
   </figcaption>
 </figure>
 
-## Step Into the Light
+## Step into the light
 
 The horizon supplied a constraint, the dots offered scale, and the light beams signalled presence—suggesting that something awaited ahead. However, the real magic came from what would happen next.
 
@@ -262,7 +262,7 @@ Exploration isn't just about what's ahead; it's also about where you've been. I 
       <div style="background: #00EBFC; display: flex; align-items: center; justify-content: center; width: 20%;"></div>
       <div style="background: #FFA500; display: flex; align-items: center; justify-content: center; width: 20%;"></div>
     </div>
-    <div class="container" style=" color: var(--color-ink-muted); display: flex; font-size: var(--font-size-sm); line-height: var(--leading-normal); letter-spacing: var(--tracking-sm); margin-top: 8px;">
+    <div class="container" style=" color: var(--color-ink-muted); display: flex; font-size: var(--font-size-sm); line-height: var(--line-height-base); letter-spacing: var(--tracking-sm); margin-top: 8px;">
       <div style="display: flex; align-items: center; justify-content: center; width: 40%;">Background</div>
       <div style="display: flex; align-items: center; justify-content: center; width: 20%;">Markers</div>
       <div style="display: flex; align-items: center; justify-content: center; width: 20%;">Beam</div>
@@ -278,7 +278,7 @@ Marsbot Audio
 </figcaption>
 </figure>
 
-## A Sense of Direction
+## A sense of direction
 
 Occasionally, we witnessed users open the app mid-walk—not often, but enough. Sometimes, they'd notice they were close to something and wish to take a detour to experience it. However, when that happened, they needed a way to orient themselves—just enough to understand which direction to move in.
 
@@ -325,7 +325,7 @@ Directional Aid Explorations
 
 A minimal, horizontal strip that sat at the bottom of the screen. As you rotated the phone, it shifted with you—subtle, responsive, and easy to overlook. Its behaviour borrowed loosely from an old radio tuner: less about precision, more about feel. It wasn't designed to pull you in. To help you keep moving. A small reassurance that you were still facing the right way.
 
-## Make the Invisible Visible
+## Make the invisible visible
 
 Throughout the design of this project, I was chasing the idea of a design you ultimately don't need but offers delight when you do, and I wanted to continue that through via the logo and wordmark of the product. At some point during my sketching process, I had the idea of melding the M and A together so that you would only notice the other letterform when you were looking for it. Like the product itself, the logo wasn't meant to shout. It rewarded attention—but didn't demand it.
 
@@ -352,23 +352,23 @@ Throughout the design of this project, I was chasing the idea of a design you ul
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Unlike previous Foursquare features, which often went through rounds of external testing with trusted users or cohorts, Marsbot Audio remained internal for most of its lifecycle. Built within a small Foursquare Labs team, the app was quietly tested in-house by the designers, engineers and curious colleagues who opted in when we shared early builds.
 
 We didn't run formal user testing or release open betas. This phase was focused on dogfooding: walking with it, tweaking it, and exploring how the experience felt in real space. A few early glimpses of the app were shared in talks—like one Dennis Crowley gave at the Interactive Telecommunications Program (ITP) at NYU—but otherwise, this remained a quiet, internal project.
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Built to Be Picked Up Again
+## Built to be picked up again
 
 Unfortunately, Marsbot Audio was never publicly released. Before we reached that stage, a broader company restructuring shifted priorities across teams, including Foursquare Labs. Resources were reallocated, and the project and several others were placed on hold.
 
 This wasn't a reflection of the product's value but a matter of timing. Many of us who worked on it remain close to the concept, and should the right moment come, the foundation is there to bring it to life.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

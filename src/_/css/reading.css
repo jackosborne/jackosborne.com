@@ -36,7 +36,7 @@ body#reading [role="main"] .book-scene {
 body#reading [role="main"] .book {
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 350ms var(--ease-expressive);
+  transition: transform var(--duration-base) var(--ease-expressive);
   width: 100%;
   z-index: 1;
 }
@@ -100,8 +100,8 @@ body#reading [role="main"] .book-ground {
   position: absolute;
   transform: translateX(0) scaleX(0.78);
   transition:
-    opacity 350ms var(--ease-expressive),
-    transform 350ms var(--ease-expressive);
+    opacity var(--duration-base) var(--ease-expressive),
+    transform var(--duration-base) var(--ease-expressive);
   width: 84%;
   z-index: 0;
 }

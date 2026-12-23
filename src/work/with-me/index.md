@@ -10,7 +10,8 @@ I started my career doing front-end design and development, which gave me a grou
 
 This README<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> is for two audiences: my future team, and those considering working with me. For teammates, it’s a guide to how I show up day to day. For employers, it’s a window into how I think about leadership, design, and impact. These views are entirely my own and not representative of my employer.
 
-##### <span class="mono">00</span>&mdash;Table of contents
+<p class="section-label"><span class="mono">00</span>&mdash;Table of contents</p>
+
 - [Guiding Principles](#guiding-principles)
 - [Feedback & Communication](#feedback--communication)
 - [Decision Making](#decision-making)
@@ -21,7 +22,8 @@ This README<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> is for
 
 <div id="guiding-principles" class="">
 
-##### <span class="mono">01</span>&mdash;Guiding Principles
+<p class="section-label"><span class="mono">01</span>&mdash;Guiding Principles</p>
+
 ## Great design is a team sport
 The best teams I’ve ever been part of felt like families. Not the kind where everyone agrees all the time, but the kind where you are in the trenches together, celebrating wins, carrying each other through the losses, and raising the standard for everyone around you. The truth is, a rising tide really does lift all boats.
 
@@ -57,7 +59,8 @@ Leadership is about shining the spotlight on others. When the people around me r
 
 <div id="feedback--communication" class="">
 
-##### <span class="mono">02</span>&mdash;Feedback & Communication
+<p class="section-label"><span class="mono">02</span>&mdash;Feedback & Communication</p>
+
 ## Say what you mean, and mean it kindly
 Feedback is an act of generosity. Clarity is kindness, and the best way to help someone grow is to be honest without being harsh. I try to cultivate the mantra of "assume good intent."
 
@@ -76,7 +79,8 @@ I also believe good ideas deserve a record. That’s why I lean on writing, stru
 
 <div id="decision-making" class="">
 
-##### <span class="mono">03</span>&mdash;Decision Making
+<p class="section-label"><span class="mono">03</span>&mdash;Decision Making</p>
+
 ## Make the call, own the outcome
 Day to day, I expect the team to own their calls. Move quickly, use judgement, don’t get stuck waiting for perfect information. If something drifts a little, that’s okay; it is all part of the process. A good decision will leave something better than you found it.
 
@@ -98,7 +102,8 @@ I’ve changed my mind plenty of times when new information surfaced. Our first 
 
 <div id="working-style" class="">
 
-##### <span class="mono">04</span>&mdash;Working Style
+<p class="section-label"><span class="mono">04</span>&mdash;Working Style</p>
+
 ## Find your rhythm, protect your focus
 I’m not a morning person. I’ve made peace with it. My best ideas come after noon, and I can happily work into the night. That’s my rhythm.
 
@@ -116,7 +121,8 @@ What energises me most is watching people flourish when you give them freedom an
 
 <div id="team-rituals" class="">
 
-##### <span class="mono">05</span>&mdash;Team Rituals
+<p class="section-label"><span class="mono">05</span>&mdash;Team Rituals</p>
+
 ## A little structure, a lot of care
 When someone new joins the team, we kick off with a <a href="/about/pechakucha/" title="My PechaKucha deck">PechaKucha session: 20 slides, 20 seconds each</a>. It is quick, funny, and human. You don’t need to connect on everything, just one thing. I've found that that's normally enough to start building trust.
 
@@ -138,7 +144,8 @@ I believe in the little touches: humour, curiosity and showing up for someone el
 
 <div id="strengths--growth-areas" class="">
 
-##### <span class="mono">06</span>&mdash;Strengths & Growth Areas
+<p class="section-label"><span class="mono">06</span>&mdash;Strengths & Growth Areas</p>
+
 ## Showing up, sleeves rolled up
 I’m a work in progress. I used to wrestle with time management; I still do. I’ve learnt to treat time as a resource, not an infinite well.
 
@@ -161,7 +168,8 @@ Cheers,
 
 
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
+
 <ol id="footnotes">
   <li id="fn-1">
     I first saw the idea for this README on <a href="https://www.kimbost.com/" target="_blank" rel="noopener noreferrer">Kim Bost’s</a> site and wanted to create my own version. Thanks to Kim for the inspiration.

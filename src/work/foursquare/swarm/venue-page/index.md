@@ -62,9 +62,9 @@ year: 2018
 
 In 2014, splitting the original Foursquare app into City Guide and Swarm allowed the company to separate functionality between personalised local recommendations and social check-ins. While this provided a more focused experience in each app, the product team received recurring feedback after the split: users were frustrated with the transition between the two apps and wanted a more efficient way to gather venue details within Swarm before navigating to City Guide.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 Before we dive in, it's important to note that Swarm did have a venue page, of sorts, at launch. As shown below, users could access specific details about a venue, including its address, the total and unique number of visitors, and a row showing if any friends had previously checked in. Additionally, information about the current Mayor<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> was displayed at the bottom of the modal, along with a City Guide button that allowed users to browse a more comprehensive listing.
 
@@ -99,9 +99,9 @@ Before we dive in, it's important to note that Swarm did have a venue page, of s
 
 Unfortunately, many users were unaware of the additional information available in Swarm, as the venue name on the check-in detail (second screen) didn't appear to be interactive, leading to missed engagement opportunities. When users did access the page, they expressed dissatisfaction, feeling that the information provided was inadequate and didn't give them enough to form a clear opinion about the venue.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 Whether you were a seasoned Foursquare veteran or a recent sign-up, the call for more information echoed loudly through app store reviews. Users exploring competitor apps highlighted a clear opportunity: Swarm needed to offer more venue details to remain relevant and competitive. This feedback challenged us to reconsider a foundational question: could Swarm evolve while still honouring the purpose behind the app split?
 
@@ -158,9 +158,9 @@ However, this wasn't simply about adding more information but rethinking how ven
 
 To guide this initiative, I facilitated a series of workshops to address a key challenge: how could we add meaningful venue details to Swarm without duplicating City Guide's functionality? By aligning stakeholders on this goal, we crafted user stories that focused on simplifying the venue discovery process while reinforcing Swarm's social-first identity<sup><a href="#fn-2" id="fnref-2" class="footnote">2</a></sup>. Through competitor analysis, I identified design patterns that balanced rich information with social interactivity. These findings helped shape early creative explorations, where mood boards and content blocks helped visualise how Swarm could uniquely present venue details without compromising its playful, social tone.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Identifying an Entry Point
+## Identifying an entry point
 
 We explored several approaches to presenting venue information, each reflecting different priorities. One idea centred around an interactive bottom sheet that revealed more content as users pulled it up, offering a modern, more engaging experience. Another approach involved a static area, which displayed all relevant details upfront for simplicity and clarity. A third offered a simple modular card that would provide an entry point into a new view to reduce cognitive load on an already busy check-in detail.
 
@@ -252,7 +252,7 @@ Designed to support Swarm's core purpose as a lifelog, the mini venue card suppo
 
 This dual-mode approach ensured that venue interactions felt dynamic and meaningful, whether users explored new places or reflected on their experiences.
 
-## Content as a Framework
+## Content as a framework
 
 Recognising the growing demand for richer venue information, we decided it was imperative to move beyond the limitations of our existing modal-based venue page and transition to a more expansive view. To maintain focus, we streamlined the venue details to highlight social features like tips, ratings and saves. For those seeking more in-depth information, we would continue to lean on City Guide, which enabled users to explore comprehensive content without disrupting Swarm's social flow.
 
@@ -343,7 +343,7 @@ These actions reflected our goal to narrow the gap between Swarm and City Guide 
 
 Beneath the action bar, I introduced a face pile—a powerful, wordless signal highlighting friends who had checked in at the venue, enhancing Swarm's social capabilities. The face pile could also be a visual separator before transitioning into our next text-heavy block. If no friends had checked in, the face pile wouldn't render, ensuring a clean, streamlined layout.
 
-## Fast Facts, Faster Decisions
+## Fast facts, faster decisions
 
 The venue information section was designed to highlight the most critical details users need—operating hours, contact information, a website, a map, and a complete address—all in one place. We aimed to present enough information to support decision-making while avoiding unnecessary complexity. Insights from competitor analysis revealed that showcasing key venue details earlier in the user journey significantly improved usability, reinforcing our decision to prioritise this content upfront.
 
@@ -390,7 +390,7 @@ I iterated through multiple sketches and mockups to streamline the layout, explo
 
 This concise, interactive approach aligned with Swarm's focus on spontaneous, social decision-making, contrasting with City Guide's more detailed and comprehensive venue pages.
 
-## Showcasing Social Content
+## Showcasing social content
 
 As with most social networks, actual value emerges from cultivating a robust friend graph, and this section celebrates those connections by featuring tips from both you and your friends. Each tip includes the user's avatar, name, venue rating, and a short, tweet-length passage of text. Users can upvote a tip to show their agreement or appreciation, and the most recent upvote is displayed to highlight ongoing engagement.
 
@@ -440,9 +440,9 @@ Above the tips, a set of pills highlights key themes or popular topics related t
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 From the beginning, I prioritised low-to-medium fidelity designs, opting for black-and-white layouts that allowed for rapid iterations and unbiased feedback during internal reviews. This approach kept the focus on functionality and usability rather than aesthetics.
 
@@ -450,7 +450,7 @@ To gather diverse perspectives, we established a steady feedback loop, sharing w
 
 Combining these insights with internal feedback gave us a comprehensive understanding of user needs. This iterative process ensured the design was continuously refined, aligning with user expectations and delivering an intuitive and impactful feature at launch.
 
-## Design Revisions
+## Design revisions
 
 <!--<div style="overflow-x:auto;">-->
 
@@ -506,15 +506,15 @@ Combining these insights with internal feedback gave us a comprehensive understa
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 Foursquare's belief that 'the places you go are the best indicator of who you are' highlights the power of location in shaping connections and inspiring exploration. Seeing a friend check in at an unfamiliar venue often sparks curiosity and encourages discovery.
 
 With the reintroduction of the venue page, we've streamlined access to key information, including photos, tips, and ratings from friends, making it easier than ever to decide whether to visit a place. While this enhancement simplifies decision-making, there remains an opportunity to improve the Swarm experience by introducing new features that enhance venue discovery—a core action for our users.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

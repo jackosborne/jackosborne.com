@@ -46,9 +46,9 @@ press:
 
 While these separate views allowed users to explore their check‐in history, online friends, and offline contacts, their lack of cohesion resulted in confusion and inefficiency. Users frequently ended up on the wrong search screen or couldn't find the information they needed, which highlighted the need for a cohesive redesign—one that could bring these elements together into a single, intuitive hub.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 The screenshots below illustrate the three distinct search flows in Swarm 4.0. They showcase the fragmented user experience and underline the need for a more cohesive design.
 
@@ -85,9 +85,9 @@ Of the three types of searches available, users were primarily looking to search
 
 However, despite the importance of this functionality, the history search was buried within the profile tab, making it challenging to discover. This led to confusion, with users frequently getting lost or realising their desired action was impossible because they were on the wrong search screen.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 We conducted surveys and user interviews to ensure a more comprehensive understanding of our users' needs. The findings validated our initial assumptions and revealed new opportunities to improve Swarm's search functionality and align more closely with competitors.
 
@@ -144,9 +144,9 @@ Chaining searches, such as combining pizza, Soho, and a friend's name, was a top
 
 Consolidating everything into one interface was critical to simplifying navigation and unlocking new ways for users to explore their data. For example, chaining searches wasn't possible with the existing separate screens, and these findings reinforced the need for a unified experience.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Identifying an Entry Point
+## Identifying an entry point
 
 Creating a unified entry point for search was essential to simplify and enhance the user experience. We wanted the search to feel as central to the app as checking in, and with Swarm functioning as a lifelog, centralising search aligned perfectly with its core purpose. Prioritising discoverability, usability, and functionality equally ensured search would become a seamless part of the experience.
 
@@ -202,7 +202,7 @@ Ultimately, the decision to place the search in the header preserved the balance
   </figcaption>
 </figure>
 
-## Landing Page Experiences
+## Landing page experiences
 
 Swarm's value becomes apparent when users build up their activity. With a search landing page, we needed to ensure it was designed to balance functionality and immediate value for new and returning users.
 
@@ -260,7 +260,7 @@ If you were a new user, we would be able to highlight popular, busy, or trending
   </figcaption>
 </figure>
 
-## Searching for Results
+## Searching for results
 
 After arriving on the landing page, users could access the entire search experience by clicking on the search bar again. This action would bring up the keyboard, enabling them to start typing immediately. We envisaged that the user's results would dynamically update with each keystroke, refining their query in real-time.
 
@@ -318,7 +318,7 @@ To determine the best way to organise search results, we explored multiple appro
 
 Ultimately, the contextual grouping approach proved the most effective. By prioritising places, locations, categories, and friends, we created a clean, scannable interface that balanced familiarity<sup><a href="#fn-4" id="fnref-4" class="footnote">4</a></sup> with functionality. Instead of fragmenting results by specific criteria, we focused on intuitive groupings, dynamically refining results with each keystroke.
 
-## Diving Deeper into Search
+## Diving deeper into search
 
 As users typed, the landing page dynamically displayed real‐time search results. From these grouped results, users could select a specific item to open a dedicated view or tap the 'See All' escape hatch to explore a broader set of results within that category. This dual approach supported focused actions and exploratory browsing, offering flexibility for different user needs.
 
@@ -361,7 +361,7 @@ The navigation is updated dynamically within detailed views, replacing the close
   </figcaption>
 </figure>
 
-## Searching through Time
+## Searching through time
 
 Users frequently requested the ability to filter by cross sections of time, seeking greater control to find specific check‐ins or relive essential moments from the past. However, Swarm's existing APIs did not support time‐based queries, and re‐architecting them for a date‐first search model was beyond the scope of this release. We introduced time filtering as a secondary layer in the deeper search views to address user needs within these constraints.
 
@@ -431,15 +431,15 @@ Users accessed a tertiary view featuring a time-filtering bar below the primary 
 
 Placing the time filter in the tertiary view allowed us to deliver this functionality without overhauling the core APIs. We minimised server costs and maintained performance by retrofitting the feature to work within existing queries. We ensured users could benefit from time filtering without delaying the release or disrupting overall functionality.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Before building a functional prototype for testing, we printed out all the accompanying screens that had been designed. This allowed us to gather internal feedback on the new direction's usability, usefulness, and satisfaction.
 
 At this stage, we followed a proven method we had successfully employed in earlier Swarm projects. We created a functional prototype with weekly builds for internal testing and biweekly releases for our Superusers, a select group of highly engaged users. To facilitate their feedback, we established a dedicated Slack channel where they could share images and screen recordings, enabling us to gather valuable insights and promptly address any issues.
 
-## Design Revisions
+## Design revisions
 
 As the weeks passed, we conducted A/B testing to compare the performance and engagement of the new search feature with the old one. The results showed a significant improvement in speed, accuracy, and discoverability. However, a few pieces of feedback stood out:
 
@@ -482,9 +482,9 @@ As the weeks passed, we conducted A/B testing to compare the performance and eng
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 While we created a more intuitive and engaging user feature, some areas were deprioritised due to time constraints.
 
@@ -492,7 +492,7 @@ One such feature was a 'selected pills' functionality, where users could type it
 
 Another feature we envisaged was a chronological list of all check‐ins from a single day, designed to help users relive their activities in sequence. This functionality would go beyond simply displaying individual check‐ins; it would allow users to search for one specific check‐in and view the surrounding check‐ins from the same day. For example, if a user couldn't remember the name of a place they visited but recalled another venue they went to that day, this feature would make it easier to piece together their memories.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

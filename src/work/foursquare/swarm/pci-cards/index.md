@@ -53,9 +53,9 @@ press:
 
 Despite their initial success, users were now finding the Post Check-in Insight (PCI) cards predictable and less engaging. Anticipating specific insights reduced the element of surprise, leading to diminished excitement and engagement. Our goal with the release of Swarm 5.0 was to reintroduce that excitement by revitalising the PCI cards.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 While the PCI cards initially sparked enthusiasm, user feedback revealed several issues. The predictability of the cards diminished their appeal, as users could easily anticipate the insights, making the experience feel stale. The repetitive nature of the information and its occasional lack of relevance further contributed to user disengagement. Additionally, the old card design did not align with our updated design language, resulting in visual inconsistency across the app.
 
@@ -90,17 +90,17 @@ Addressing these issues was essential to sustaining user interest and ensuring t
   </figcaption>
 </figure>
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Surveying the Possibilities
+## Surveying the possibilities
 
 We carefully examined data from the existing PCI cards to gain insights into user engagement, and our analysis revealed that some cards experienced a noticeable drop<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> in interaction.
 
 Currently, the PCI cards function as a one-way channel, where the app delivers information to users without input. We wanted to explore allowing users to contribute their content to boost engagement. Shifting to a more interactive model could enhance their relevance and appeal. Our objective was to create a system that involved users in content creation and ensured the quality and accuracy of their contributions.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## New Locations
+## New locations
 
 To boost user engagement, we adopted a location-driven strategy for introducing PCI Cards across key screens in the app, focusing on high-traffic areas to tailor content based on user behaviour. This approach would allow us to test with a select group of users before a wider rollout, ensuring each prompt maximises impact and aligns with the user and company'scompany's needs.
 
@@ -111,7 +111,7 @@ To boost user engagement, we adopted a location-driven strategy for introducing 
 
 By aligning card content with user activity in specific views, we should deliver relevant, engaging prompts that foster interaction and create a cohesive experience.
 
-## New Concepts
+## New concepts
 
 The ideation phase presented some challenges as we sought to balance engaging, playful elements with essential functional needs while incorporating our new idea of user-generated content. To achieve this, we pulled together a small team with varying levels of experience and usage of the app to foster a wide range of ideas to enhance the user experience.
 
@@ -176,7 +176,7 @@ Structured brainstorming sessions enabled us to explore various trivia ideas and
   </figcaption>
 </figure>
 
-## New Aesthetics
+## New aesthetics
 
 Content freshness wasn't the only challenge we encountered. The visual design of the cards also elicited varied reactions from users. Earlier app versions focused heavily on gamification and included graphical elements such as Foursquare's mascot, Marsbot, and other characters that some users found less appealing.
 
@@ -232,9 +232,9 @@ As Swarm moved towards a new visual direction, we aimed to simplify the design w
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 While we weren't introducing a new feature, our confidence in building upon the existing PCI cards stemmed from their tried-and-tested foundation. However, we leaned heavily on data-driven insights and iterative testing to ensure the redesign resonated with users.
 
@@ -242,13 +242,13 @@ We conducted A/B testing to compare different designs and content variations. Th
 
 User feedback played a crucial role in shaping the final design. For instance, one user commented, "The challenges are so cool—they make me want to get out and do something so I can answer more questions about myself!" This feedback validated our approach and highlighted the success of the new design. By simplifying the visual language and focusing on user preferences, we addressed past issues and created PCI cards that better suited our audience's needs and expectations.
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 Despite the positive reception, there is always room for further refinement. Ongoing user feedback has highlighted a few areas for potential improvements, such as fine-tuning the balance between interactive and informational content. Additionally, some performance metrics did not fully meet expectations, indicating room to optimise certain aspects of the cards. Exploring new features or functionalities, such as expanded trivia options or personalised content, would enhance the user experience.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

@@ -68,7 +68,8 @@ press:
 
 My initial remit covered the web experience<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> and later expanded to include onboarding, the browser extension, and Savewise’s first native iOS experience. Working directly with the founder, I explored how we could support people who knew the rewards landscape inside out, as well as those discovering those opportunities for the first time.
 
-##### <span class="mono">01</span>—Discover
+<p class="section-label"><span class="mono">01</span>—Discover</p>
+
 ## Setting up at Savewise
 The founder had been building Savewise from scratch for 18 months before I joined. It already had paying customers and reflected his deep knowledge of rewards. Still, he was running the company alone, balancing product development with marketing, customer feedback, and efforts to build traction. I joined him to look across the experience and work out where design could help next. The founder set the product priorities, and I developed the design explorations, bringing proposals back for us to review and refine together.
 
@@ -98,7 +99,8 @@ We needed to show newcomers how Savewise could help with a purchase, from unders
 
 We focused on three connected parts of that journey. The homepage could explain the value of Savewise while keeping search prominent; onboarding could introduce that value to people arriving directly at sign-up and give them a useful starting point on their dashboard. The merchant page was where those preparations led: the core experience for comparing offers and deciding how to use them.
 
-##### <span class="mono">02</span>—Define
+<p class="section-label"><span class="mono">02</span>—Define</p>
+
 ## Making sense of rewards
 I shared much of the newcomers' starting point. The rewards landscape was new to me, and I needed to understand both Savewise and the services it brought together. Take something as familiar as buying a pair of trainers from Nike. If the price on the website was $100, how much could you earn back on that purchase?
 
@@ -155,7 +157,8 @@ You could go straight to Nike, pay with your usual card and earn $1 in points wi
 
 Working through purchases like this with the founder helped me see where Savewise could make a difference. How could we bring those offers together, help someone decide whether the extra return was worth the effort and show them what to do next?
 
-##### <span class="mono">03</span>—Ideate
+<p class="section-label"><span class="mono">03</span>—Ideate</p>
+
 ## Making the value visible
 We began with the logged-out homepage, where search already gave people a direct route to a store’s offers. We kept it prominent and developed the explanation around it, showing what Savewise could help someone do and how to get started.
 
@@ -488,7 +491,8 @@ Expanding the extension showed how many offers it had found and gave the leading
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>—Test
+<p class="section-label"><span class="mono">04</span>—Test</p>
+
 ## Learning throughout the work
 We’d spent time working out how to explain Savewise on the homepage. Looking at how people used the site, I was struck by how quickly they moved past those explanations, heading straight for search or picking out a familiar retailer’s logo.
 
@@ -518,7 +522,8 @@ The question we still had was whether people who skipped the initial guidance wo
 
 On iOS, we started by sharing Figma prototypes and recordings for feedback. As the engineer turned the designs into working screens, we moved to small TestFlight releases so people could try the app on their own devices.
 
-##### <span class="mono">05</span>—Release
+<p class="section-label"><span class="mono">05</span>—Release</p>
+
 ## Bringing the work into the product
 Savewise’s first iOS app is now available to everyone. On the web, the founder is rolling out the redesign feature by feature, integrating the work into the existing application as he goes. Usage and sign-ups have both grown substantially since the redesign began rolling out.
 
@@ -528,7 +533,7 @@ As the web product evolved, we reduced its reliance on overlapping packages. The
 
 When we started, the founder and I were looking at how to improve a website. The interactions we designed for iOS are now the starting point for Savewise’s Android app, which another developer is building.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

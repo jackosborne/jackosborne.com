@@ -6,8 +6,9 @@ const selectionStatus = document.querySelector("[data-record-status]");
 const clearButton = document.querySelector("[data-clear-record]");
 
 let lastPickedIndex = -1;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function pickRandomRecord() {
+function pickRandomRecord(event) {
   if (!cards.length || !pickButton) return;
 
   cards.forEach(card => card.classList.remove("is-picked"));
@@ -45,8 +46,10 @@ function pickRandomRecord() {
     clearButton.hidden = false;
   }
 
+  // Keyboard activation (detail 0) and reduced motion jump straight to the record.
+  const smooth = !reducedMotion.matches && event?.detail > 0;
   selectedCard.scrollIntoView({
-    behavior: "smooth",
+    behavior: smooth ? "smooth" : "auto",
     block: "center",
     inline: "nearest",
   });

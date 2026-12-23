@@ -46,9 +46,9 @@ year: 2018
 
 In transforming the website, we envisioned it as a natural extension of the Swarm mobile app, providing a dedicated space for users to interact with their data in new ways. This reimagined platform would enrich their engagement by offering a seamless, unified web experience that enhances the Swarm ecosystem.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 The original Swarm website primarily functioned as a basic redirect and a repository for legal documentation, meaning it failed to deliver the Swarm experience available on the mobile app.
 
@@ -73,9 +73,9 @@ We aimed to extend key features from the mobile app to the web, improving access
   </figcaption>
 </figure>
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Assumptions and Risks
+## Assumptions and risks
 
 We assessed which features could seamlessly transition to a desktop environment from a backend perspective. This initial evaluation was crucial in identifying elements that could be effectively adapted to the desktop's technical architecture, ensuring a smooth transition before considering how they could fully leverage the desktop interface's enhanced capabilities and more significant screen real estate.
 
@@ -114,9 +114,9 @@ With a clearer understanding of what could be effectively adapted, we turned to 
 
 This combination of quantitative data and qualitative feedback helped mitigate feature adaptation risks and user acceptance risks. It gave us the confidence to prioritise the most impactful features first, ensuring the desktop experience remained intuitive and engaging for our diverse user base.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Establishing a Baseline
+## Establishing a baseline
 
 As we built out our desktop offering, some aspects of the mobile app emerged as guiding stars, encapsulating the essence of the Swarm experience. Below is a curated selection of mobile app screens that inspired us.
 
@@ -247,23 +247,23 @@ We debated different approaches, from visual storytelling elements to personalis
 
 From this, we distilled the most impactful ideas and began translating them into the final design, always keeping our users' experiences and expectations at the forefront.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Since most users would continue engaging primarily with the mobile app, the website was designed as an additional layer, offering a new way to consume familiar content. Given that much of this content was available on mobile, we were confident in the website's rollout, informed by existing user patterns.
 
 Rather than making a formal announcement, we opted for a quiet launch, allowing users to discover the site organically. This approach enabled us to observe user interactions without external influence. We used analytics tools to track behaviour and engagement, alongside on-site surveys to capture user feedback. These real-world insights guided future iterations, ensuring a seamless user experience.
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 While the website successfully introduced a new interaction layer, some planned features didn't make the final release due to time and resource constraints. For instance, the ability to view saved or visited places—a key part of the mobile app experience—was omitted from the initial launch. Reintroducing this feature in future updates will be essential for maintaining platform consistency and enhancing the website's overall utility.
 
 Additionally, we assumed that users familiar with the mobile app would intuitively navigate the website, leading us to hold back on extensive educational elements. However, some users may have required more guidance. We will introduce contextual support, such as subtle tooltips or onboarding prompts, to ensure a smooth and intuitive experience as users explore the site's features.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

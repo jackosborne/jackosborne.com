@@ -92,9 +92,9 @@ press:
 
 As user behaviour shifted and personalisation became increasingly important, it became clear that filters needed to evolve to offer deeper and more intuitive refinement. This update allows users to find exactly what they are looking for and keeps the joy of exploration central to the experience.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 The screenshots below show that basic filtering functionality was available to users in the previous design. On the main search results view (left screenshot), users could quickly filter results by venues they had saved or liked using dedicated buttons, providing a simple way to personalise their searches. An additional button labelled "Filters" allowed users to access more advanced filtering options, and clicking this button launched a small modal overlay on top of the search results, where users could refine their search by applying up to seven different filters.
 
@@ -129,9 +129,9 @@ The screenshots below show that basic filtering functionality was available to u
 
 The second and third screenshots above illustrate the default state of the filters (before any selections were made) and the modal with filters selected but not yet applied. Users needed to confirm their choices by clicking "Apply" in the top-right corner of the modal for changes to take effect.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 Foursquare City Guide has always been about helping people uncover the best local experiences. Still, loyal and new users voiced a shared frustration over time: the filtering system felt limited. App Store reviews highlighted the need for more flexibility and relevance, with users wanting tools to narrow their searches more meaningfully.
 
@@ -189,9 +189,9 @@ Our goal is not simply to add more filters but to create a system that elevates 
 
 By reimagining the filtering experience, we can deliver a tool that balances depth and simplicity, offering users more control over their searches without sacrificing the app's hallmark sense of exploration.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Filter Bar Exploration
+## Filter bar exploration
 
 The filter bar, positioned directly below the search bar—which housed a back arrow, search input, and map button—included three key buttons: Saved, Liked, and Filters for advanced options. While the buttons aligned neatly with the bar above, the design left significant unused white space on either side, wasting prime screen real estate.
 
@@ -212,7 +212,7 @@ The filter bar, positioned directly below the search bar—which housed a back a
   </figcaption>
 </figure>
 
-## Reimagining the Layout
+## Reimagining the layout
 
 This inefficiency prompted us to rethink how the filter bar could use the available space better. Our first step was to align the buttons to the left, freeing up room on the right for additional functionality. From there, we began exploring which additional filters would provide the most value to users and how to fit them into the limited space.
 
@@ -335,7 +335,7 @@ The Price filter required additional consideration due to its four segments—$ 
   </figcaption>
 </figure>
 
-## Exploring New Ways to Filter
+## Exploring new ways to filter
 
 In our previous iteration, clicking the Filters button launched a modal displaying seven additional options for refining search results. While this modal worked well for its limited scope, it quickly became clear that the design would not scale to support the expanded functionality we envisioned for the next iteration.
 
@@ -358,7 +358,7 @@ To kick off this evolution, we began with a team brainstorming session to explor
 
 Every idea was documented and grouped into relevant categories to identify recurring themes and patterns. This process helped us prioritise filters that would provide the most value to users while defining the scope of the next iteration. While not all 47 filters would make it into the final design, the brainstorming session was instrumental in shaping the direction of the new filtering system and laying the groundwork for a more scalable solution.
 
-## Evolution of the Modal
+## Evolution of the modal
 
 As we began to explore how these expanded filtering options could work, it became clear that the modal was no longer the right solution. At the time, modals were starting to age out as a preferred mobile UI pattern, and in addition to their aesthetic limitations, modals also presented practical usability challenges. Scrolling content within a modal on mobile devices could be cumbersome<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup>, as users risked accidentally tapping outside the modal and closing the entire experience.
 
@@ -397,7 +397,7 @@ This realisation led us to explore a new design paradigm: a dedicated content ar
 
 We explored a three-quarter vertical height for the content area to balance increased space for options with the need to maintain a connection to the filter bar. This approach allowed us to expose more filters upfront while reducing the need for excessive scrolling. Keeping the filter bar visible above also gave users a clear visual indicator of how many filters they had applied in real-time.
 
-## Grouping and Organising Filters
+## Grouping and organising filters
 
 While the new content area provided more space, we still had to think critically about how to group and display the filters. The goal was to make the system more intuitive by ensuring filters were easy to scan, logically organised, and visually apparent. To achieve this, we explored several iterations of grouping content, focusing on three key considerations:
 
@@ -431,7 +431,7 @@ While the new content area provided more space, we still had to think critically
 
 We experimented with different ways of structuring filter groups through sketches and wireframes, testing layouts, and prioritising usability and readability. This process allowed us to refine the design until we arrived at a cohesive, functional, and scalable solution.
 
-## Inline Suggestions for Smarter Search
+## Inline suggestions for smarter search
 
 Starting a search can often feel overwhelming, especially when users aren't sure what they're looking for<sup><a href="#fn-2" id="fnref-2" class="footnote">2</a></sup>. This can be particularly true for broad terms like lunch or dinner. While the filter bar and sheet offered general refinements, we wanted the app to continue to guide users towards more specific results without requiring extra effort on their part.
 
@@ -466,9 +466,9 @@ The idea behind Just Show Me was to introduce an inline category filter to provi
 
 By dynamically funnelling users into specific paths, Just Show Me could simplify their decision-making and transform broad, ambiguous searches into more focused and actionable ones. The feature would inspire users who weren't sure what they wanted while making the search process intuitive and approachable.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 We started with low-fidelity prototypes to focus solely on functionality, using black-and-white wireframes to test the core interactions. These prototypes were shared internally with employees, who provided quick and actionable feedback during team reviews. This process helped us refine the design early on and address usability challenges before progressing to more polished iterations.
 
@@ -476,7 +476,7 @@ Once the core functionality was solidified, we expanded testing to include our S
 
 This feedback loop, starting with internal reviews and expanding to external input, allowed us to iterate quickly and ensure the feature struck the right balance between guiding users and maintaining a seamless search experience.
 
-## Design Revisions
+## Design revisions
 
 <!--<div style="overflow-x:auto;">-->
 
@@ -525,15 +525,15 @@ This feedback loop, starting with internal reviews and expanding to external inp
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 One potential improvement could involve accommodating recently used filters directly on the filter sheet. By surfacing filters users frequently interact with, the experience would become faster and more intuitive, especially for repeat searches. This section could dynamically populate with the last 2–3 filters applied, saving users time by eliminating the need to scroll or search through the complete list again.
 
 Another opportunity could be providing more context within the Just Show Me feature for ambiguous searches. Inline suggestions could include subtle explanations for why specific categories are recommended. For example, if Mexican food appears as a suggestion under lunch, a small line of text such as "Popular in your area" or "Based on your search history" could provide additional transparency and confidence.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

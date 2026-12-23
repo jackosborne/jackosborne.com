@@ -53,9 +53,9 @@ When the original Foursquare app was split into City Guide and Swarm, the idea w
 
 Over time, it became clear that this separation disrupted the flow for users who wanted a unified way to save and revisit places. As part of our broader effort to reintegrate key features like venue pages back into Swarm, we saw an opportunity to bring saved places back, making the app a more complete tool for personal exploration and reflection.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 The concept of 'saving' content draws inspiration from various sources, but within Swarm, our primary focus was fostering social discovery. However, the inability to save places directly in Swarm created a disconnect between discovering venues and revisiting them later. This gap became a significant challenge, as users actively engaged socially in the app but lacked a seamless way to share those places with others.
 
@@ -100,9 +100,9 @@ When users wanted to save a venue after seeing a friend's check-in on Swarm, the
 
 While there were ways to shorten this flow, many users still felt the hand-off between apps took too long. This feedback made us question whether we could bring the same functionality directly into Swarm while preserving reasons for users to engage with our sister app, City Guide.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 User reviews from the app stores, along with insights from our community of Superusers<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup>, played a pivotal role in defining this new feature. This feedback highlighted clear opportunities for improvement and underscored the need for a redesign that prioritised a seamless and intuitive experience for saving and sharing places.
 
@@ -157,9 +157,9 @@ Now, the whole saving process is a mess.
 
 I comprehensively analysed similar products to understand the competitive landscape better. Drawing from the latest industry trends, I curated mood boards to inform early visual directions and mapped out user flows to identify potential pain points. These exercises inspired fresh ideas and revealed overlooked opportunities, deepening our understanding of user needs and refining their journeys.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Saving Venues
+## Saving venues
 
 Striking the right balance between usability and visibility was critical in deciding where to place the save button within our existing UI. Three options stood out: embedding it in the check-in feed cell, housing it within the check-in detail, or placing it in our venue page modal.
 
@@ -215,7 +215,7 @@ We then turned to the modal, giving a subtle visual refresh during a two-week ex
   </figcaption>
 </figure>
 
-## Housing the Experience
+## Housing the experience
 
 Adopting a simplified perspective, Swarm operates as a two-tab app, with the user's profile accessible from the top-left corner of the navbar in both views. This streamlined design offers a clean user experience but inherently limits the available real estate for additional features. As a result, the placement options for this new functionality were somewhat constrained, requiring careful consideration to avoid disrupting the app's balance and usability.
 
@@ -250,7 +250,7 @@ As a result, the user's profile emerged as a natural and prominent choice for th
   </figcaption>
 </figure>
 
-## Exploring Bottom Sheets
+## Exploring bottom sheets
 
 A few months before this project began, Android and iOS introduced bottom sheets, shifting interaction patterns from top-heavy to bottom-heavy layouts. These sheets quickly gained traction across apps, signalling their growing popularity and setting new industry trends. By allowing information to be presented seamlessly without disrupting the user's flow, they offered a promising solution to Foursquare's longstanding dilemma: "Do users prefer to browse via a list or a map?"<sup><a href="#fn-4" id="fnref-4" class="footnote">4</a></sup>.
 
@@ -341,7 +341,7 @@ Insights from testing sessions reaffirmed that the map should be our compelling 
 
 By allowing the map to occupy 70% of the vertical space on the page load, we signalled that the bottom sheet operated independently from the map and could be swiped upward. This design allowed users to explore the map while seamlessly transitioning to a full-page list view when the sheet was swiped up entirely. The dual interaction—map first, followed by the bottom sheet—reinforced the flexibility of navigating between map-based and list-based information without feeling disconnected.
 
-## Balancing Interactions
+## Balancing interactions
 
 To reinforce the map as a compelling visual centrepiece, we needed to ensure that the bottom sheet adapted dynamically to user interactions. Whenever users engaged with the map, the bottom sheet would collapse, allowing the map to take over the entire screen and remain the focal point.
 
@@ -383,15 +383,15 @@ The bottom sheet would stay in its collapsed state until a map pin was selected.
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Creating the Saved Places feature was an iterative process shaped by feedback from our team and the Foursquare community. Early on, I used low-fidelity black-and-white prototypes to focus on functionality and make quick changes. This helped us test ideas and refine the feature before moving to more polished designs.
 
 As we progressed, we shared weekly builds with employees for internal feedback and bi-weekly builds with our Superuser community. Superusers shared screenshots and recordings through Slack, helping us spot usability issues and uncover new ideas. This combination of internal and external feedback gave us a well-rounded view of users' needs. It allowed us to improve the feature step by step and ensure it fits seamlessly into the app before launching.
 
-## Design Revisions
+## Design revisions
 
 <!--<div style="overflow-x:auto;">-->
 
@@ -439,9 +439,9 @@ As we progressed, we shared weekly builds with employees for internal feedback a
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room For Improvement
+## Room for improvement
 
 As we reflect on the recent launch of our new feature, we recognise that there are areas for improvement to enhance the overall user experience. One notable limitation is the inability to create separate lists directly; users must rely on the City Guide for this functionality.
 
@@ -449,7 +449,7 @@ Furthermore, we have noted occasional slowness in page interactions, and we unde
 
 Finally, we recognise the need for more diverse sorting options in list and map views, which would provide users with greater flexibility in organising and accessing their saved content.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

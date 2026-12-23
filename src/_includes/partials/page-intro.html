@@ -1,8 +1,8 @@
-{% macro pageIntro(title, eyebrow = "", description = "", className = "", eyebrowClass = "") %}
+{% macro pageIntro(title, eyebrow = "", description = "", className = "", eyebrowClass = "", titleRole = "") %}
 <header class="page-intro reading-layout{% if className %} {{ className }}{% endif %} grid">
   <div class="page-intro__inner row-start-7 row-end-19">
     {% if eyebrow %}<p class="page-intro__eyebrow{% if eyebrowClass %} {{ eyebrowClass }}{% endif %}">{{ eyebrow }}</p>{% endif %}
-    <h1>{{ title }}</h1>
+    <h1{% if titleRole %} role="{{ titleRole }}"{% endif %}>{{ title }}</h1>
     {% if description %}<p class="page-intro__description">{{ description }}</p>{% endif %}
     {% if caller %}{{ caller() }}{% endif %}
   </div>
