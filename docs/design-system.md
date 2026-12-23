@@ -444,6 +444,8 @@ The About page uses the same shell but shifts to a more editorial typographic co
 
 On mobile, all About content becomes a single reading column. The visual system remains quiet so personality comes from the writing.
 
+The opening paragraph carries over the homepage's two-tone treatment: the role clause (`.bio__role`) in `--color-ink`, the rest of the lead in `--color-ink-muted`. Body paragraphs stay plain ink with no bold phrases; emphasis comes from the lead, not from scattered bolding.
+
 ### Footer
 
 Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, distribute Explore, Utilities and Contact with equal gaps across the centred 40rem reading column. Left-align the links within each group. Reserve at least 64px on each side as the column narrows, leaving the right side empty.

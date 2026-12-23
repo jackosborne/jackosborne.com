@@ -11,7 +11,7 @@ featured:
 ---
 
 <p>
-      I’m a Scottish product designer and design leader based in Brooklyn, with more than fifteen years of experience. I work across early product exploration, consumer experiences, and design teams—moving between hands-on craft and leadership depending on what the work needs.
+      <span class="bio__role">I’m a Scottish product designer and design leader based in Brooklyn</span>, with more than fifteen years of experience. I work across early product exploration, consumer experiences, and design teams—moving between hands-on craft and leadership depending on what the work needs.
     </p>
     <figure class="img photo wide">
       <div class="box animate">
@@ -21,10 +21,10 @@ featured:
       <figcaption>The Royal Mile, Edinburgh, Scotland.</figcaption>
     </figure>
   <p>
-      Most recently, I served as a <strong>Design Manager</strong> at <strong>Foursquare</strong>, where I helped lead, mentor, and grow the design team. Before that, I worked on Foursquare's <span class="mono">0→1</span> team, <strong>Labs</strong>, where I developed software that showcased how location could enhance a user's experience, making their everyday lives easier. Before joining the Labs team, I spent six years working on Foursquare's consumer applications, <strong>City Guide</strong> and <strong>Swarm</strong>.
+      Most recently, I served as a Design Manager at Foursquare, where I helped lead, mentor, and grow the design team. Before that, I worked on Foursquare's <span class="mono">0→1</span> team, Labs, where I developed software that showcased how location could enhance a user's experience, making their everyday lives easier. Before joining the Labs team, I spent six years working on Foursquare's consumer applications, City Guide and Swarm.
     </p>
     <p>
-      At the beginning of my career, I spent five years at some of <strong>Scotland's most respected creative agencies</strong>. My work included a variety of clients, from <strong>national charities</strong> to some of <strong>the country's largest property and job markets</strong>. During this time, I also <strong>spoke at events, contributed to various publications</strong>, and had a <strong>project featured in the national press</strong>.
+      At the beginning of my career, I spent five years at some of Scotland's most respected creative agencies. My work included a variety of clients, from national charities to some of the country's largest property and job markets. During this time, I also spoke at events, contributed to various publications, and had a project featured in the national press.
     </p>
     <p>
       If you’re interested in how I approach the work, I’ve put together a <a href="/work/with-me/" title="Work with me page">Work With Me</a> page covering how I collaborate, lead, and support design teams.
