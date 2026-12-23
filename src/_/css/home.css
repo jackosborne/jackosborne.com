@@ -150,42 +150,6 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
   }
 }
 
-a.hero__cta,
-a.hero__cta:link,
-a.hero__cta:visited {
-  grid-column: 1 / -1;
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  margin-top: 0;
-  padding: 0 var(--space-2);
-  color: var(--color-ink);
-  background: var(--color-subtle-fill);
-  border: 1px solid transparent;
-  border-radius: 48px;
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: -0.01em;
-  line-height: 1;
-  text-decoration: none;
-  transition:
-    transform var(--duration-fast) ease-in-out,
-    background-color var(--duration-fast) ease-in-out;
-}
-
-a.hero__cta:hover,
-a.hero__cta:focus-visible {
-  color: var(--color-ink);
-  background: var(--color-subtle-fill-hover);
-  text-decoration: none;
-}
-
-a.hero__cta:hover {
-  transform: scale(0.98);
-}
-
 .work-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -620,10 +584,6 @@ html.skip-entrance body#home main[role="main"] {
     row-gap: var(--space-3);
   }
 
-  body#home a.hero__cta {
-    justify-self: start;
-  }
-
   .topography-map,
   .topography-coordinates {
     display: none;
@@ -677,16 +637,14 @@ html.skip-entrance body#home main[role="main"] {
 
 @media (prefers-reduced-motion: reduce) {
   .work-card,
-  .work-card__text,
-  a.hero__cta {
+  .work-card__text {
     transition: none;
   }
 
   .work-card:not(.work-card--disabled):hover,
   .work-card:not(.work-card--disabled):focus-visible,
   .work-card:not(.work-card--disabled):active,
-  .work-card__text,
-  a.hero__cta:hover {
+  .work-card__text {
     transform: none;
   }
 }

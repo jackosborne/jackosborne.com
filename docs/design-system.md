@@ -282,11 +282,11 @@ The four-column composition governs alignment more than density; the 24-track im
 | Small | 12px | Product logos |
 | Card mobile | 24px | Project stages at 640px and below |
 | Card desktop | 32px | Project stages above 640px |
-| Pill | 999px | Read More, statuses, compact reveal labels |
+| Pill | 999px | Statuses, compact reveal labels |
 
 Project stages are the dominant shape. Do not scatter rounded containers around ordinary text sections. Pills signal small actions or metadata, not general decoration.
 
-Inline editorial links remain ordinary underlined text. Do not turn a prose link into a pill merely to increase emphasis. Pills are appropriate for compact standalone actions such as Read More, picker controls, and View full scan on a ticket reverse.
+Inline editorial links remain ordinary underlined text. Do not turn a prose link into a pill merely to increase emphasis. Pills are appropriate for compact standalone actions such as picker controls, and View full scan on a ticket reverse.
 
 The shared interface is mostly flat. Avoid shadows on buttons, navigation, text, and project cards. A very soft shadow may be used on a freestanding product logo or an image that genuinely needs separation from its stage, but it should be rare and visually quiet.
 
@@ -314,11 +314,11 @@ The hero is a centered personal statement, not a product-marketing masthead. It 
 
 The statement is two-tone: the role clause (`.hero__role`) is set in `--color-ink` and the rest of the sentence in `--color-ink-muted`. This adds hierarchy without adding weight. Keep the statement to about four lines at desktop widths, and keep the Greenock trigger inside the muted part.
 
-The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. On hover, the background darkens and the pill scales to `0.98`, both over 200ms with `ease-in-out`. Keep the control flat; it does not need elevation or a shadow.
+The hero has no button. The work follows directly beneath it, and About is reached from the footer.
 
 The hero’s bottom spacing uses the homepage section spacing (96px, increasing to 128px on desktop), followed by the product header’s existing inset; avoid adding a second decorative spacer. Mobile retains its 112px hero bottom spacing.
 
-On mobile, the hero becomes left-aligned and uses a 24px grid row gap between the introduction and action. This is intentional: the smaller viewport benefits from a more direct editorial reading pattern.
+On mobile, the hero becomes left-aligned. This is intentional: the smaller viewport benefits from a more direct editorial reading pattern.
 
 ### Topographic signature
 
@@ -528,7 +528,7 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Use native links for navigable project cards and buttons only for in-page actions.
 - Every interactive project card needs a descriptive `aria-label` or equivalent accessible name.
 - Replace placeholder image alt text such as `alt="text"`. Decorative duplicate imagery should use empty alt text; meaningful project imagery should describe what the image communicates.
-- Maintain at least a 44px touch target for primary mobile actions. Read More has a minimum height of 44px.
+- Maintain at least a 44px touch target for primary mobile actions.
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
@@ -587,7 +587,6 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Site footer | `.site-footer`, `footer[role="contentinfo"]` | `style.css` | Implemented. |
 | Interior page introduction | `.page-intro` | `style.css`, `partials/page-intro.html` | Implemented; use the macro for the standard structure and its caller block for local additions. |
 | Homepage introduction | `.hero` | `home.css` | Implemented from the new homepage prototype. |
-| Neutral homepage action | `.hero__cta` | `home.css` | Implemented with a minimum 44px hit area and a subtle hover scale; keep it flat without a shadow. |
 | Topographic reveal | `.topography-trigger`, `.topography-map` | `home.css` | Implemented for the homepage location text. Keep it specific to the homepage. |
 | Career/product group | `.product`, `.product__header` | `home.css` | Implemented; homepage-specific until another page demonstrates reuse. |
 | Homepage project grid | `.product__projects` | `home.css` | Implemented as a responsive one/two-column composition within the 1320px homepage container. |
