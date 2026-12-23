@@ -24,21 +24,23 @@
         data-year="{{ ticket.year }}"
       >
         <article class="ticket-card" data-ticket-card>
-          <button
-            type="button"
-            class="ticket-card__trigger"
-            data-ticket-toggle
-            aria-expanded="false"
-            aria-label="Open details for {{ ticket.band }}"
-          >
-            <div class="ticket-card__faces">
+          <div class="ticket-card__faces">
+            <button
+              type="button"
+              class="ticket-card__trigger"
+              data-ticket-toggle
+              aria-expanded="false"
+              aria-controls="ticket-details-{{ loop.index }}"
+              aria-label="Details for {{ ticket.band }}"
+            >
               <figure class="ticket-card__face ticket-card__face--front">
                 <div class="ticket-card__media">
                   {% responsiveImage ticket.stub, ticket.band + " ticket", "(min-width: 1201px) calc((100vw - 288px) / 4), (min-width: 1024px) calc((100vw - 256px) / 3), (min-width: 821px) calc((100vw - 128px) / 3), (min-width: 561px) calc((100vw - 88px) / 2), calc(100vw - 64px)", "tickets" %}
                 </div>
               </figure>
+            </button>
 
-              <div class="ticket-card__face ticket-card__face--back">
+            <div class="ticket-card__face ticket-card__face--back" id="ticket-details-{{ loop.index }}" data-ticket-details inert>
                 <div class="ticket-card__detail-inner">
                   <p class="ticket-card__band">{{ ticket.band }}</p>
                   <p class="ticket-card__meta-line">{{ ticket.venue }}, {{ ticket.district }}</p>
@@ -76,9 +78,8 @@
                     </a>
                   </p>
                 </div>
-              </div>
             </div>
-          </button>
+          </div>
         </article>
       </li>
     {% endfor %}

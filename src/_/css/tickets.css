@@ -50,8 +50,10 @@ body#tickets .ticket-card {
   transition: transform var(--duration-base) ease;
 }
 
-body#tickets .ticket-card:hover {
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  body#tickets .ticket-card:hover {
+    transform: translateY(-3px);
+  }
 }
 
 body#tickets .ticket-card__trigger {
@@ -105,6 +107,7 @@ body#tickets .ticket-card.is-open .ticket-card__face--back {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
+  cursor: pointer;
 }
 
 body#tickets .ticket-card__media {
@@ -134,12 +137,14 @@ body#tickets .ticket--wide .ticket-card__media img {
   object-fit: contain;
 }
 
-body#tickets .ticket-card:hover .ticket-card__face--front {
-  transform: translateY(-2px) rotate(-0.35deg);
-}
+@media (hover: hover) and (pointer: fine) {
+  body#tickets .ticket-card:hover .ticket-card__face--front {
+    transform: translateY(-2px) rotate(-0.35deg);
+  }
 
-body#tickets .ticket-card:nth-child(even):hover .ticket-card__face--front {
-  transform: translateY(-2px) rotate(0.35deg);
+  body#tickets .ticket-card:nth-child(even):hover .ticket-card__face--front {
+    transform: translateY(-2px) rotate(0.35deg);
+  }
 }
 
 body#tickets .ticket-card.is-open:hover .ticket-card__face--front,
@@ -313,5 +318,11 @@ body#tickets .ticket-card__media img {
   body#tickets .ticket-card,
   body#tickets .ticket-card__face {
     transition: none;
+  }
+
+  /* Keep the open/closed state, but drop decorative lift and tilt. */
+  body#tickets .ticket-card:hover,
+  body#tickets .ticket-card:hover .ticket-card__face--front {
+    transform: none;
   }
 }

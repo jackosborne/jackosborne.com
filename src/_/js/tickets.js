@@ -107,13 +107,21 @@ document.addEventListener("DOMContentLoaded", () => {
     window.history.replaceState({}, "", newUrl);
   }
 
-  function closeAllTicketCards() {
-    document.querySelectorAll("[data-ticket-card]").forEach((card) => {
-      const trigger = card.querySelector("[data-ticket-toggle]");
-      if (trigger) {
-        trigger.setAttribute("aria-expanded", "false");
+  function setTicketCardOpen(card, open) {
+    const trigger = card.querySelector("[data-ticket-toggle]");
+    const details = card.querySelector("[data-ticket-details]");
+    if (trigger) trigger.setAttribute("aria-expanded", String(open));
+    if (details) details.inert = !open;
+    card.classList.toggle("is-open", open);
+  }
+
+  function closeAllTicketCards({ restoreFocus = false } = {}) {
+    document.querySelectorAll("[data-ticket-card].is-open").forEach((card) => {
+      // Return focus to the trigger before hiding details that contain it.
+      if (restoreFocus && card.contains(document.activeElement)) {
+        card.querySelector("[data-ticket-toggle]")?.focus();
       }
-      card.classList.remove("is-open");
+      setTicketCardOpen(card, false);
     });
   }
 
@@ -140,25 +148,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function handleTicketToggle(event) {
-    const trigger = event.target.closest("[data-ticket-toggle]");
-    if (!trigger) return;
-
-    const card = trigger.closest("[data-ticket-card]");
+    const card = event.target.closest("[data-ticket-card]");
     if (!card) return;
 
-    const isExpanded = trigger.getAttribute("aria-expanded") === "true";
+    const trigger = event.target.closest("[data-ticket-toggle]");
+    const details = event.target.closest("[data-ticket-details]");
 
-    closeAllTicketCards();
+    // Links inside the details keep their own behavior.
+    if (event.target.closest("a")) return;
 
-    if (!isExpanded) {
-      trigger.setAttribute("aria-expanded", "true");
-      card.classList.add("is-open");
+    if (trigger) {
+      const isExpanded = trigger.getAttribute("aria-expanded") === "true";
+      closeAllTicketCards();
+      if (!isExpanded) setTicketCardOpen(card, true);
+      return;
     }
+
+    // Clicking the open details (outside the link) flips the ticket back.
+    if (details) closeAllTicketCards({ restoreFocus: true });
   }
 
   function handleEscape(event) {
     if (event.key === "Escape") {
-      closeAllTicketCards();
+      closeAllTicketCards({ restoreFocus: true });
     }
   }
 

@@ -929,7 +929,26 @@ body#case-study .article-prose h2 {
 .button-link:focus-visible {
   background: var(--color-stage-hover);
   text-decoration: none;
-  transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-link:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Pressed feedback: settle back and shrink slightly, immediately. */
+.prose .button-link:active,
+.button-link:active {
+  transform: scale(0.98);
+  transition-duration: var(--duration-instant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-link:hover,
+  .button-link:active {
+    transform: none;
+  }
 }
 
 .post-pagination {

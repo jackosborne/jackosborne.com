@@ -56,7 +56,6 @@
   display: block;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-small);
-  will-change: transform;
 }
 
 .record-card__sleeve {

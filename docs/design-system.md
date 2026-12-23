@@ -642,7 +642,8 @@ Narration, the records picker, and ticket-year filters use the same `floatingBar
 - Icon-only buttons need an accessible name and a minimum 44px touch target, including any invisible hit-area extension.
 - New controls require default, hover, active, focus-visible, and disabled states where applicable.
 - Shared disabled controls use the native `disabled` attribute (or `aria-disabled="true"` when native disabling is unavailable), retain their semantics, use a not-allowed cursor, and reduce to 45% opacity.
-- Ticket triggers are semantic button wrappers around ticket artwork, not a reusable visual button.
+- Ticket triggers are semantic button wrappers around the ticket artwork only, not a reusable visual button. The reverse-side details are a sibling of the trigger, connected with `aria-controls` and kept `inert` while closed, so the full-scan link is never nested inside the button or reachable when hidden. Closing details that contain focus returns focus to the trigger.
+- `.button-link` lifts on hover only for fine hover-capable pointers and settles to `scale(0.98)` immediately when pressed; reduced motion keeps the color change without movement.
 - Extra-wide ticket scans use the local `.ticket--wide` variant, which contains the full artwork inside a `3 / 2` surface so the card remains usable within the masonry archive and has sufficient depth for its reverse-side details.
 - Slider buttons are compact circular controls local to PechaKucha.
 - The blue floating-control gradient is a scoped exception, not permission to introduce blue throughout shared navigation or calls to action.

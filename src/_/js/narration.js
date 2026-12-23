@@ -27,6 +27,13 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     let duration = null;
+    let hasError = false;
+
+    // The visible text shows time; the accessible name says what a press does.
+    const updateName = () => {
+      const action = hasError ? "Retry narration" : audio.paused ? "Play narration" : "Pause narration";
+      btn.setAttribute("aria-label", `${action}, ${text.textContent}`);
+    };
 
     const isValidDuration = (d) => Number.isFinite(d) && d > 0;
 
@@ -45,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!isValidDuration(duration)) {
         text.textContent = "Loading…";
+        updateName();
         return;
       }
 
@@ -56,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         text.textContent = `${minsCeil(duration)} min`;
       }
+      updateName();
     };
 
     const setPlayingLabel = () => {
@@ -66,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wrap.classList.add("is-playing");
       icon.innerHTML = PAUSE_SVG;
       text.textContent = Number.isFinite(left) && left > 0 ? `${left} min left` : "Playing…";
+      updateName();
     };
 
     const updateProgress = () => {
@@ -84,8 +94,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     text.textContent = "Loading…";
     icon.innerHTML = PLAY_SVG;
+    updateName();
 
     const onMeta = () => {
+      hasError = false;
+      wrap.classList.remove("has-error");
       if (isValidDuration(audio.duration)) {
         duration = audio.duration;
       }
@@ -95,6 +108,19 @@ document.addEventListener("DOMContentLoaded", () => {
     audio.addEventListener("loadedmetadata", onMeta);
     audio.addEventListener("durationchange", onMeta);
     audio.addEventListener("timeupdate", updateProgress);
+
+    // A failed file must not sit at "Loading…" forever; offer a retry instead.
+    const onError = () => {
+      hasError = true;
+      wrap.classList.remove("is-playing");
+      wrap.classList.add("has-error");
+      icon.innerHTML = PLAY_SVG;
+      text.textContent = "Audio unavailable, try again";
+      updateName();
+    };
+    audio.addEventListener("error", onError);
+    // With <source> children, a failed file reports the error on the source.
+    audio.querySelector("source:last-of-type")?.addEventListener("error", onError);
 
     audio.addEventListener("ended", () => {
       progress.style.width = "0%";
@@ -123,13 +149,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      if (hasError) {
+        hasError = false;
+        wrap.classList.remove("has-error");
+        text.textContent = "Loading…";
+        updateName();
+        audio.load();
+      }
+
       try {
         await audio.play();
         updateProgress();
       } catch (e) {
-        text.textContent = "Tap to play";
+        if (!hasError) text.textContent = "Tap to play";
         icon.innerHTML = PLAY_SVG;
         wrap.classList.remove("is-playing");
+        updateName();
       }
     });
 
