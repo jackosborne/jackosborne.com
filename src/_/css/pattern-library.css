@@ -71,6 +71,22 @@ body#pattern .pattern-group__header {
   margin-bottom: var(--space-9);
 }
 
+body#pattern .pattern-built {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 42rem;
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+body#pattern .pattern-built li {
+  margin: 0;
+}
+
+body#pattern .pattern-built strong {
+  font-weight: var(--font-weight-medium);
+}
+
 body#pattern .pattern-group__header h2 {
   font-size: var(--font-size-hero);
   margin: 0 0 var(--space-2);

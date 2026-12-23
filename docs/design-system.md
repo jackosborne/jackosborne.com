@@ -688,6 +688,8 @@ PechaKucha presentation mode uses a local black viewing surface and the same sli
 
 The public pattern library is the rendered reference for the implemented system; it is not a parallel source of styling truth. `tokens.css`, shared component CSS, shared templates, and this document remain canonical.
 
+The page opens with a short “How this is built” section (`.pattern-built`): the stack, the token source and its sync check, the shared-partial contract, build-time images, the pre-ship checks and the no-tracking stance. Keep it factual, and update it when any of those change.
+
 - Render production HTML, macros, utilities, and component selectors whenever a specimen represents an implemented pattern. Do not recreate their visual rules with `.pattern-*` classes.
 - Keep `pattern-library.css` limited to specimen framing, labels, navigation, switchers, code presentation, and simulations of states that browsers cannot reliably force for documentation, such as visited or focus-visible.
 - Simulated states must consume the same semantic tokens and interaction geometry as their production pseudo-classes.

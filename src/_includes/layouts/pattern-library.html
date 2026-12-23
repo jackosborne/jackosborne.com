@@ -12,6 +12,7 @@
     <p class="pattern-kicker">Contents</p>
     <nav>
       <ol>
+        <li><a href="#how-this-is-built" data-pattern-section>How this is built</a></li>
         <li><a href="#foundations" data-pattern-section>Foundations</a></li>
         <li><a href="#elements" data-pattern-section>Elements</a></li>
         <li><a href="#components" data-pattern-section>Components</a></li>
@@ -21,6 +22,22 @@
   </aside>
 
   <div class="pattern-content">
+    <section class="pattern-group" id="how-this-is-built" aria-labelledby="how-this-is-built-title">
+      <header class="pattern-group__header">
+        <h2 id="how-this-is-built-title">How this is built</h2>
+        <p>A small static site, built to stay fast, accessible and easy to change. The same tokens and components drive this page and every other page.</p>
+      </header>
+
+      <ul class="pattern-built prose">
+        <li><strong>Eleventy and plain files.</strong> Pages are Nunjucks templates and Markdown. The CSS and JavaScript are plain files, minified with Gulp, with no front-end framework.</li>
+        <li><strong>One source for design tokens.</strong> Colour, type, spacing, radius and motion live in <code>tokens.css</code>. A script writes the token table in the design-system document, and the build fails if the two drift apart.</li>
+        <li><strong>A page that can’t go stale.</strong> This library includes the same partials the homepage uses, and a contract check fails the build if the two stop matching.</li>
+        <li><strong>Images made at build time.</strong> Every image is generated in several sizes and formats, with dark-mode artwork where a project has it.</li>
+        <li><strong>Checked before it ships.</strong> Each build checks the token docs, the pattern contracts and the total site size. Pages are tested with axe in light and dark, and all motion respects reduced-motion settings.</li>
+        <li><strong>Nothing tracking you.</strong> No analytics and no cookies. The site deploys to GitHub Pages from the main branch.</li>
+      </ul>
+    </section>
+
     <section class="pattern-group" id="foundations" aria-labelledby="foundations-title">
       <header class="pattern-group__header">
         <h2 id="foundations-title">Foundations</h2>
