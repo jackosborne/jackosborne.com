@@ -8,11 +8,6 @@ body#about .bio > p:first-child {
   line-height: var(--line-height-base);
 }
 
-/* Two-tone lead, matching the homepage hero: the role clause in ink. */
-body#about .bio__role {
-  color: var(--color-ink);
-}
-
 body#about .photo {
   margin-bottom: var(--space-3);
 }

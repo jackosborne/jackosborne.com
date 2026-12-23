@@ -111,15 +111,9 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
 .hero h1 {
   grid-column: 1 / -1;
   justify-self: center;
-  max-width: 40ch;
+  max-width: 32ch;
   margin: 0;
-  color: var(--color-ink-muted);
   text-align: center;
-}
-
-/* Two-tone statement: the role clause carries the ink, the rest is muted. */
-.hero__role {
-  color: var(--color-ink);
 }
 
 @media (min-width: 641px) {
@@ -148,6 +142,42 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
   .topography-trigger::after {
     transition: opacity var(--duration-fast) ease;
   }
+}
+
+a.hero__cta,
+a.hero__cta:link,
+a.hero__cta:visited {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 0 var(--space-2);
+  color: var(--color-ink);
+  background: var(--color-subtle-fill);
+  border: 1px solid transparent;
+  border-radius: 48px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    transform var(--duration-fast) ease-in-out,
+    background-color var(--duration-fast) ease-in-out;
+}
+
+a.hero__cta:hover,
+a.hero__cta:focus-visible {
+  color: var(--color-ink);
+  background: var(--color-subtle-fill-hover);
+  text-decoration: none;
+}
+
+a.hero__cta:hover {
+  transform: scale(0.98);
 }
 
 .work-grid {
@@ -253,44 +283,31 @@ body#home .product__description {
   --stage-height: min(calc(100cqw * 5 / 4), calc(35vw + 316px), 888px, 82svh);
   --label-inset: clamp(var(--space-3), 3vw, var(--space-4));
   --label-height: var(--space-5);
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-a.work-card:link,
-a.work-card:visited,
-a.work-card:hover,
-a.work-card:active,
-a.work-card:focus-visible {
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-/* The stage: the grey surface that holds the artwork. */
-.work-card__surface {
+  transition: transform var(--duration-base) ease-in-out, background-color var(--duration-base) ease-in-out;
   position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
   height: var(--stage-height);
+  aspect-ratio: auto;
+  color: var(--color-ink);
   background: var(--color-stage);
   border-radius: 24px;
+  text-decoration: none;
   isolation: isolate;
-  transition: transform var(--duration-base) ease-in-out, background-color var(--duration-base) ease-in-out;
 }
 
-.work-card:not(.work-card--disabled):focus-visible .work-card__surface {
-  background: color-mix(in srgb, var(--color-stage), #000 var(--surface-darken));
+a.work-card:link,
+a.work-card:visited {
+  color: var(--color-ink);
+  text-decoration: none;
 }
 
-/* Press: settle the stage only, immediately. */
-.work-card:not(.work-card--disabled):active .work-card__surface {
+.work-card:not(.work-card--disabled):active,
+.work-card:not(.work-card--disabled):focus-visible {
+  color: var(--color-ink);
   background: color-mix(in srgb, var(--color-stage), #000 var(--surface-darken));
-  transform: scale(.99);
-  transition-duration: var(--duration-instant);
+  text-decoration: none;
 }
 
 .work-card__media {
@@ -376,45 +393,60 @@ a.work-card:focus-visible {
   display: block;
 }
 
-.work-card__caption {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-body:is(#home, #pattern) .work-card__title {
-  margin: 0;
+.work-card__text {
+  position: absolute;
+  bottom: var(--label-inset);
+  left: var(--label-inset);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 48px);
+  min-height: var(--label-height);
+  padding: 0 14px;
   color: var(--color-ink);
-  font-size: var(--font-size-card-label);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-base);
-  letter-spacing: -0.01em;
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: var(--link-underline-offset, 0.2em);
-  transition: text-decoration-color var(--duration-fast) ease;
+  background: var(--color-white-glass);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-slow) var(--ease-media);
+  transition-delay: 80ms;
 }
 
-.work-card__summary {
-  margin: 0;
-  color: var(--color-ink-muted);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-base);
+.work-card:not(.work-card--disabled):focus-visible {
+  transform: scale(.99);
 }
 
 @media (hover: hover) {
-  .work-card:not(.work-card--disabled):hover .work-card__surface {
+  .work-card:not(.work-card--disabled):hover {
+    color: var(--color-ink);
     background: color-mix(in srgb, var(--color-stage), #000 var(--surface-darken));
+    text-decoration: none;
+    transform: scale(.99);
   }
 
-  body:is(#home, #pattern) .work-card:not(.work-card--disabled):hover .work-card__title {
-    text-decoration-color: currentColor;
+  .work-card:not(.work-card--disabled):hover .work-card__text {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body:is(#home, #pattern) .work-card:not(.work-card--disabled):focus-visible .work-card__title {
-  text-decoration-color: currentColor;
+.work-card:not(.work-card--disabled):focus-visible .work-card__text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body:is(#home, #pattern) .work-card__text h3 {
+  margin: 0;
+  color: inherit;
+  font-size: var(--font-size-card-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.work-card--disabled .work-card__text {
+  display: none;
 }
 
 .work-card:focus-visible {
@@ -436,7 +468,8 @@ body:is(#home, #pattern) .work-card:not(.work-card--disabled):focus-visible .wor
 }
 
 @media (min-width: 641px) {
-  .work-card__surface {
+  .work-card {
+    aspect-ratio: auto;
     border-radius: var(--home-radius);
   }
 
@@ -525,6 +558,10 @@ html.skip-entrance body#home main[role="main"] {
     --home-section-space: var(--home-section-space-lg);
   }
 
+  .work-card {
+    aspect-ratio: auto;
+  }
+
   .product__projects {
     --half-card-size: calc((100cqw - var(--project-gap)) / 2);
     --shared-stage-height: min(var(--half-card-size), 82svh);
@@ -538,10 +575,13 @@ html.skip-entrance body#home main[role="main"] {
 
   .product__projects > .work-card--half {
     grid-column: auto;
+    height: var(--shared-stage-height);
+    aspect-ratio: auto;
   }
 
-  .product__projects > :is(.work-card--half, .work-card--device-row) .work-card__surface {
+  .product__projects > .work-card--device-row {
     height: var(--shared-stage-height);
+    aspect-ratio: auto;
   }
 
   .work-card--single-phone .work-card__mock.phone,
@@ -572,6 +612,10 @@ html.skip-entrance body#home main[role="main"] {
 
   .hero .home-grid {
     row-gap: var(--space-3);
+  }
+
+  body#home a.hero__cta {
+    justify-self: start;
   }
 
   .topography-map,
@@ -617,13 +661,26 @@ html.skip-entrance body#home main[role="main"] {
 
 }
 
+/* Touch uses native link navigation with immediate pressed feedback. */
+@media (hover: none) {
+  .work-card:not(.work-card--disabled):active {
+    transform: scale(.99);
+    transition-duration: var(--duration-instant);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .work-card__surface,
-  .work-card__title {
+  .work-card,
+  .work-card__text,
+  a.hero__cta {
     transition: none;
   }
 
-  .work-card:not(.work-card--disabled):active .work-card__surface {
+  .work-card:not(.work-card--disabled):hover,
+  .work-card:not(.work-card--disabled):focus-visible,
+  .work-card:not(.work-card--disabled):active,
+  .work-card__text,
+  a.hero__cta:hover {
     transform: none;
   }
 }

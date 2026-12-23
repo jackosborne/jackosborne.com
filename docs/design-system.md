@@ -231,7 +231,7 @@ The site currently uses a deliberately light weight ladder. Large statements are
 | Page introduction | `clamp(18px, 1.5vw, 20px)` | 400 | 1.5 | 0 | Interior-page descriptions and opening paragraphs |
 | Product title | `clamp(22px, 2.4vw, 28px)` | 500 | 1.1 | `-0.02em` | Company or product group |
 | Body | 16px | 400 | 1.5 | 0 | Descriptions, details and footer |
-| Card title | 16px | 500 | 1.5 | `-0.01em` | Project name in the caption under each stage |
+| Card label | 16px | 500 | 1 | `-0.01em` | Project reveal label |
 | Utility | 14px | 400–500 | 1.45 | 0 to `-0.01em` | Eyebrows and status |
 
 Guidance:
@@ -282,11 +282,11 @@ The four-column composition governs alignment more than density; the 24-track im
 | Small | 12px | Product logos |
 | Card mobile | 24px | Project stages at 640px and below |
 | Card desktop | 32px | Project stages above 640px |
-| Pill | 999px | Statuses, compact reveal labels |
+| Pill | 999px | Read More, statuses, compact reveal labels |
 
 Project stages are the dominant shape. Do not scatter rounded containers around ordinary text sections. Pills signal small actions or metadata, not general decoration.
 
-Inline editorial links remain ordinary underlined text. Do not turn a prose link into a pill merely to increase emphasis. Pills are appropriate for compact standalone actions such as picker controls, and View full scan on a ticket reverse.
+Inline editorial links remain ordinary underlined text. Do not turn a prose link into a pill merely to increase emphasis. Pills are appropriate for compact standalone actions such as Read More, picker controls, and View full scan on a ticket reverse.
 
 The shared interface is mostly flat. Avoid shadows on buttons, navigation, text, and project cards. A very soft shadow may be used on a freestanding product logo or an image that genuinely needs separation from its stage, but it should be rare and visually quiet.
 
@@ -296,7 +296,7 @@ The shared interface is mostly flat. Avoid shadows on buttons, navigation, text,
 
 The header uses the same centered `40rem` reading column as editorial content, with flexible outer columns, 32px vertical padding on larger screens, and 24px on mobile. In the wide header, breadcrumbs and body text share one left edge. In the compact header, navigation forms a left-aligned group at the page gutter while the body retains its centered reading column.
 
-- The home link occupies the left outer column. It reads “Jack Osborne”, not “Home”, so the name stays visible on every page; the homepage hero keeps the name too. On the homepage it is non-interactive current-page text.
+- Home occupies the left outer column.
 - The current-page context occupies the central reading column and is generated from page metadata; case studies retain their full `Work / Company / Product / Project` hierarchy.
 - On blog posts, “Blog” links to `/blog/` using the shared muted header-link styling and ink-colored underline on hover or keyboard focus. The following year, month, and post title remain non-interactive current-page text in the ink color. On the blog index, “Blog” remains non-interactive current-page text.
 - Blog post metadata above the title shows the publication date followed by a middle dot and the estimated reading time (for example, “10th October 2026 · 19 min read”); use equal 8px (`--space-1`) gaps on either side of the dot and keep the dot with the reading time when wrapping. The header’s “Blog” link provides navigation back to the index.
@@ -310,15 +310,13 @@ The header uses the same centered `40rem` reading column as editorial content, w
 
 ### Homepage hero
 
-The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `40ch`, and uses regular-weight display type.
+The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `32ch`, and uses regular-weight display type.
 
-The statement is two-tone: the role clause (`.hero__role`) is set in `--color-ink` and the rest of the sentence in `--color-ink-muted`. This adds hierarchy without adding weight. Keep the statement to about three lines at desktop widths, and keep the Greenock trigger inside the muted part.
-
-The hero has no button. The work follows directly beneath it, and About is reached from the footer.
+The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. On hover, the background darkens and the pill scales to `0.98`, both over 200ms with `ease-in-out`. Keep the control flat; it does not need elevation or a shadow.
 
 The hero’s bottom spacing uses the homepage section spacing (96px, increasing to 128px on desktop), followed by the product header’s existing inset; avoid adding a second decorative spacer. Mobile retains its 112px hero bottom spacing.
 
-On mobile, the hero becomes left-aligned. This is intentional: the smaller viewport benefits from a more direct editorial reading pattern.
+On mobile, the hero becomes left-aligned and uses a 24px grid row gap between the introduction and action. This is intentional: the smaller viewport benefits from a more direct editorial reading pattern.
 
 ### Topographic signature
 
@@ -428,7 +426,7 @@ Supported compositions:
 - `device-row`: three phones on desktop, simplified to the center phone on smaller screens.
 - `wide-browser`: complete browser or laptop artwork centered within equal stage padding.
 - `browser-preview`: cropped browser content filling the available stage.
-- `split-stage`: browser and phone share a horizontally centered `.work-card__composition` wrapper with a 1.65 aspect ratio. Position the group 16px (`--space-2`) above the stage center and limit its resting size so the browser keeps clear space above the bottom edge of the stage. Anchor the 3:2 browser to the left at full group height (90.91% of the group width). The phone sits bottom-right at 85% of the group height. Size the complete group to fit the stage, preserving both images and their overlap across viewport sizes.
+- `split-stage`: browser and phone share a horizontally centered `.work-card__composition` wrapper with a 1.65 aspect ratio. Position the group 16px (`--space-2`) above the stage center and limit its resting size so the browser clears the bottom-left label by at least 12px when the label appears. Anchor the 3:2 browser to the left at full group height (90.91% of the group width). The phone sits bottom-right at 85% of the group height. Size the complete group to fit the stage, preserving both images and their overlap across viewport sizes.
 - `image-bleed`: artwork fills the stage without internal padding.
 - `half`: square desktop card paired with a sibling.
 
@@ -443,8 +441,6 @@ The About page uses the same shell but shifts to a more editorial typographic co
 - Compact factual details below a subtle hairline.
 
 On mobile, all About content becomes a single reading column. The visual system remains quiet so personality comes from the writing.
-
-The opening paragraph carries over the homepage's two-tone treatment: the role clause (`.bio__role`) in `--color-ink`, the rest of the lead in `--color-ink-muted`. Body paragraphs stay plain ink with no bold phrases; emphasis comes from the lead, not from scattered bolding.
 
 ### Footer
 
@@ -479,14 +475,13 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 
 ### Project hover and focus
 
-Every project card is one link holding two parts: the stage (`.work-card__surface`) and a persistent caption beneath it (`.work-card__caption`). The caption is always visible, on every device: the project name (`.work-card__title`, 16px medium ink) and one muted 14px line (`.work-card__summary`) saying what the work was. Keep the summary to one short phrase, under about 55 characters, with no full stop.
+- Darken the neutral project stage by about 4%.
+- On hover or keyboard focus, scale the entire card to `0.99` and transition its background color together over 300ms using `ease-in-out`. Keep artwork fixed relative to the card.
+- Hover-capable pointers and keyboard focus reveal the bottom-left project label with a 4px upward entrance. Touch cards retain native single-tap navigation and use background darkening plus a subtle 0.99 whole-card scale while pressed; do not require a first tap to reveal a label.
+- Keyboard focus uses a 3px dark outline with a 6px offset.
+- Disabled/coming-soon projects do not scale or reveal a project label; they may show a persistent muted status pill.
 
-- Hover (fine, hover-capable pointers only): darken the stage by about 4% over 300ms with `ease-in-out` and underline the project name. Nothing scales on hover.
-- Press: the stage alone settles to `scale(0.99)` immediately (`--duration-instant`), on every pointer type. The caption never moves.
-- Keyboard focus: darken the stage, underline the name, and draw a 3px dark outline with a 6px offset around the whole card.
-- Disabled/coming-soon projects do not darken, underline or scale.
-
-The link's accessible name comes from its caption, so cards need no `aria-label`. Under reduced motion, keep the colour and underline feedback and suppress the press scale. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
+Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress card scaling, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
 
 ### Scroll response
 
@@ -529,9 +524,9 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 
 - Keep the skip link functional and visibly reveal it on focus.
 - Use native links for navigable project cards and buttons only for in-page actions.
-- Every interactive project card needs a descriptive accessible name; the visible caption provides it.
+- Every interactive project card needs a descriptive `aria-label` or equivalent accessible name.
 - Replace placeholder image alt text such as `alt="text"`. Decorative duplicate imagery should use empty alt text; meaningful project imagery should describe what the image communicates.
-- Maintain at least a 44px touch target for primary mobile actions.
+- Maintain at least a 44px touch target for primary mobile actions. Read More has a minimum height of 44px.
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
@@ -590,12 +585,13 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Site footer | `.site-footer`, `footer[role="contentinfo"]` | `style.css` | Implemented. |
 | Interior page introduction | `.page-intro` | `style.css`, `partials/page-intro.html` | Implemented; use the macro for the standard structure and its caller block for local additions. |
 | Homepage introduction | `.hero` | `home.css` | Implemented from the new homepage prototype. |
+| Neutral homepage action | `.hero__cta` | `home.css` | Implemented with a minimum 44px hit area and a subtle hover scale; keep it flat without a shadow. |
 | Topographic reveal | `.topography-trigger`, `.topography-map` | `home.css` | Implemented for the homepage location text. Keep it specific to the homepage. |
 | Career/product group | `.product`, `.product__header` | `home.css` | Implemented; homepage-specific until another page demonstrates reuse. |
 | Homepage project grid | `.product__projects` | `home.css` | Implemented as a responsive one/two-column composition within the 1320px homepage container. |
 | Homepage project stage | `.work-card` | `home.css` | Linked cards use responsive project imagery. The entire card scales to `0.99` on hover or keyboard focus. |
 | Stage compositions | `.work-card--*` | `home.css` | The pattern library shares the Hypertrending, Website and Savewise card templates with the homepage and displays the selected card’s rendered HTML. |
-| Project caption | `.work-card__caption`, `.work-card__title`, `.work-card__summary` | `home.css` | Persistent name and one-line summary under every stage; the caption is the card link's accessible name. |
+| Project label | `.work-card__text` | `home.css` | Linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, while remaining hidden at rest. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
 | Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline when a case study is unavailable; do not style it as an action or overlay it on project imagery. |
 | Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
@@ -705,7 +701,7 @@ The page opens with a short “How this is built” section (`.pattern-built`): 
 1. **Maintain the shared page shell.** Keep the 1320px `.wrapper` constraint and the common header/main/footer gutters synchronized.
 2. **Validate responsive boundaries.** Preserve justified legacy 540/768/1140 behaviors, prefer 640/1024 for new homepage composition, and keep only breakpoints caused by actual content failures.
 3. **Audit component adoption.** Continue moving calculated spacing and one-off values toward canonical tokens where that improves clarity without flattening content-specific systems.
-4. **Review new project imagery.** Check that each composition sits comfortably in its stage, and write its one-line caption summary.
+4. **Review new project imagery.** Check that each composition leaves room for the bottom-left label on hover and keyboard focus.
 5. **Complete interaction states.** Continue reviewing active and pressed feedback for touch when adding homepage projects.
 6. **Review image semantics.** All current generated images have `alt` attributes; confirm whether individual case-study screenshots are meaningful or decorative as their content is reviewed.
 7. **Improve animated-banner request sequencing.** Responsive banner sources are implemented, but absolutely positioned frames may all be considered visible by the browser despite native lazy-loading attributes. Measure initial transfer and consider explicitly requesting upcoming frames shortly before the animation needs them.
