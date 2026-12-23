@@ -53,7 +53,7 @@ When the original Foursquare app was split into City Guide and Swarm, the idea w
 
 Over time, it became clear that this separation disrupted the flow for users who wanted a unified way to save and revisit places. As part of our broader effort to reintegrate key features like venue pages back into Swarm, we saw an opportunity to bring saved places back, making the app a more complete tool for personal exploration and reflection.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -100,7 +100,7 @@ When users wanted to save a venue after seeing a friend's check-in on Swarm, the
 
 While there were ways to shorten this flow, many users still felt the hand-off between apps took too long. This feedback made us question whether we could bring the same functionality directly into Swarm while preserving reasons for users to engage with our sister app, City Guide.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -157,7 +157,7 @@ Now, the whole saving process is a mess.
 
 I comprehensively analysed similar products to understand the competitive landscape better. Drawing from the latest industry trends, I curated mood boards to inform early visual directions and mapped out user flows to identify potential pain points. These exercises inspired fresh ideas and revealed overlooked opportunities, deepening our understanding of user needs and refining their journeys.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Saving Venues
 
@@ -383,7 +383,7 @@ The bottom sheet would stay in its collapsed state until a map pin was selected.
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -439,7 +439,7 @@ As we progressed, we shared weekly builds with employees for internal feedback a
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room For Improvement
 
@@ -449,7 +449,7 @@ Furthermore, we have noted occasional slowness in page interactions, and we unde
 
 Finally, we recognise the need for more diverse sorting options in list and map views, which would provide users with greater flexibility in organising and accessing their saved content.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

@@ -271,7 +271,7 @@ body#pattern .pattern-type-scale > div {
   padding: var(--space-3) 0;
 }
 
-body#pattern .pattern-type-scale :is(h1, h2, h3, h5, p) {
+body#pattern .pattern-type-scale :is(h1, h2, h3, p) {
   margin: 0;
 }
 
@@ -393,7 +393,7 @@ body#pattern .pattern-list-grid {
   max-width: 54rem;
 }
 
-body#pattern .pattern-list-grid h5 {
+body#pattern .pattern-list-grid .section-label {
   margin-bottom: var(--space-2);
 }
 

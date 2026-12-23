@@ -57,7 +57,7 @@ year: 2021
     <figcaption>Liz Danzico, <cite>Adding By Leaving Out: The Power Of The Pause.</cite></figcaption>
 </figure>
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Seeing Without Screens
 
@@ -67,7 +67,7 @@ As that content grew, it was easy to imagine layering more structure on top: cur
 
 With Marsbot Audio, we wanted to try something different. Could we create an experience where people could benefit from their phones without needing to take them out?
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## Rewriting the Rulebook
 
@@ -120,7 +120,7 @@ Early in the process, it became clear that several apps shared recurring user pa
 
 <!--</div>-->
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Shifting Your Perspective
 
@@ -352,7 +352,7 @@ Throughout the design of this project, I was chasing the idea of a design you ul
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -360,7 +360,7 @@ Unlike previous Foursquare features, which often went through rounds of external
 
 We didn't run formal user testing or release open betas. This phase was focused on dogfooding: walking with it, tweaking it, and exploring how the experience felt in real space. A few early glimpses of the app were shared in talks—like one Dennis Crowley gave at the Interactive Telecommunications Program (ITP) at NYU—but otherwise, this remained a quiet, internal project.
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Built to Be Picked Up Again
 
@@ -368,7 +368,7 @@ Unfortunately, Marsbot Audio was never publicly released. Before we reached that
 
 This wasn't a reflection of the product's value but a matter of timing. Many of us who worked on it remain close to the concept, and should the right moment come, the foundation is there to bring it to life.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

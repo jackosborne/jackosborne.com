@@ -103,7 +103,7 @@ year: 2017
 
 As part of Foursquare's mission to maintain one of the most comprehensive and accurate venue databases, we set out to bring the editing experience from desktop to mobile. This wasn't just about shrinking the interface for smaller screens—it was about rethinking the experience to make it seamless, intuitive, and built for our modern users. Whether someone noticed a missing detail or an incorrect address, the goal was to make contributing to the platform easier than ever, right from their phone.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -144,7 +144,7 @@ These screenshots of the desktop interface highlight the complexity of the exist
   </figcaption>
 </figure>
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -235,7 +235,7 @@ In contrast, venue editing behaviour was different. Users focused their updates 
 
 <!--</div>-->
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Venue Editing for Scannability and Usability
 
@@ -456,7 +456,7 @@ Integrating the Add Venue CTA within search could ensure that users had exhauste
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -484,7 +484,7 @@ The final phase, live beta testing, brought these concepts into a real-world env
 
 <!--</div>-->
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -492,7 +492,7 @@ One thing was abundantly clear throughout the design and development of the Add 
 
 This project was one of the most profoundly collaborative design efforts we had done with Superusers, and their expertise shaped the product from concept to final implementation. We hope that this project will offer a solid base and that it is something that we will continue to build on top of into the next decade.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

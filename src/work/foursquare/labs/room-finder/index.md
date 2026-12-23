@@ -54,7 +54,7 @@ In the summer of 2018, after six years in SoHo, Foursquare relocated to the Flat
 
 But, as with most paper maps, they were quickly forgotten—tossed in recycling bins or buried under desk clutter. Within days, employees wandered the halls, asking each other the same question: "Where's my next meeting?"
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## A Bigger Office, a Bigger Problem
 
@@ -66,7 +66,7 @@ Around this time, Augmented Reality (AR) was gaining traction in tech circles. A
 
 Overlaying directional information into the real world wasn't just an exciting technological advancement—it directly addressed our core challenge: giving employees real-time spatial awareness of their surroundings in a way that static directories couldn't. It also provided an excellent opportunity for David and me to experiment with this emerging technology from a design and engineering perspective. With that in mind, we looked to rapidly build and host a prototype on an internal server for employees to download and use.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## Finding Our Way
 
@@ -111,7 +111,7 @@ We needed a simple and effective solution since this was a quick hack project. R
 
 With the back-end logic in place to estimate a user's location, the next challenge was making that information intuitive and actionable. Knowing which WAP an employee was closest to was one thing—but how could they use that data to navigate the office physically? A simple list of rooms and locations wouldn't be enough. Employees needed a way to translate coordinates into real spatial awareness.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Navigating Without a Map
 
@@ -387,7 +387,7 @@ Beyond simply serving as a directional guide, the light trails introduced a sens
 
 This fluid motion solved what the static notification widget couldn't—it transformed AR navigation from a passive, information-based interface into a visually dynamic and immersive experience. By making movement feel intuitive, it reinforced directionality in real-world space.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing, What Testing?
 
@@ -395,7 +395,7 @@ Unlike a traditional product launch, this was an internal tool designed specific
 
 Feedback was organic—colleagues experimented with the AR navigation, sharing their thoughts in person or through a dedicated Slack channel. This informal rollout allowed us to observe real-world usage in a live office environment without the constraints of structured testing.
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -430,7 +430,7 @@ For this project, I wanted to pay homage to Marsbot while giving her a subtle vi
   </figcaption>
 </figure>
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

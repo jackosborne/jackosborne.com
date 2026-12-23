@@ -61,7 +61,7 @@ press:
 
 Ten years had passed since Foursquare first debuted at this same festival in March 2009, and over that decade, much had changed within Foursquare and across the industry. This was precisely why the company was invited to return to where it all began to celebrate this milestone and to demonstrate its ongoing commitment to location-based services and technologies.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Surveying Our Options
 
@@ -71,7 +71,7 @@ One of Foursquare's original features was the ability for users to share their l
 
 As we discussed potential ideas, many centred around honouring this legacy feature through a fun, real-time heatmap. Although this concept had long interested us, it had been too much of a departure from our current app designs to implement in our existing experiences. However, with this new, time-gated venture, we felt the time might finally be right to bring the idea to life.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## Laying the Foundations
 
@@ -81,7 +81,7 @@ Bringing this vision to life required selecting a mapping platform capable of su
 
 Given our small team and tight timeline, everyone took on roles beyond their usual scope, collaborating closely to bring the project to life. My initial focus would be on the mapping layer and investigating a heatmap system to communicate crowd density while ensuring the UI remained intuitive and easy to navigate.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Establishing a Framework
 
@@ -228,7 +228,7 @@ The next day, I couldn't stop thinking about that tactile experience. It wasn't 
  </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -360,7 +360,7 @@ After reviewing feedback from our internal testers, it became clear that certain
  </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Defining an Entry Point
 
@@ -416,7 +416,7 @@ Up-to-date data is essential, but old data holds value too. Foursquare, an app t
 
 Because at its core, what is Foursquare, if not a social network?
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

@@ -92,7 +92,7 @@ press:
 
 As user behaviour shifted and personalisation became increasingly important, it became clear that filters needed to evolve to offer deeper and more intuitive refinement. This update allows users to find exactly what they are looking for and keeps the joy of exploration central to the experience.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -129,7 +129,7 @@ The screenshots below show that basic filtering functionality was available to u
 
 The second and third screenshots above illustrate the default state of the filters (before any selections were made) and the modal with filters selected but not yet applied. Users needed to confirm their choices by clicking "Apply" in the top-right corner of the modal for changes to take effect.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -189,7 +189,7 @@ Our goal is not simply to add more filters but to create a system that elevates 
 
 By reimagining the filtering experience, we can deliver a tool that balances depth and simplicity, offering users more control over their searches without sacrificing the app's hallmark sense of exploration.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Filter Bar Exploration
 
@@ -466,7 +466,7 @@ The idea behind Just Show Me was to introduce an inline category filter to provi
 
 By dynamically funnelling users into specific paths, Just Show Me could simplify their decision-making and transform broad, ambiguous searches into more focused and actionable ones. The feature would inspire users who weren't sure what they wanted while making the search process intuitive and approachable.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -525,7 +525,7 @@ This feedback loop, starting with internal reviews and expanding to external inp
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -533,7 +533,7 @@ One potential improvement could involve accommodating recently used filters dire
 
 Another opportunity could be providing more context within the Just Show Me feature for ambiguous searches. Inline suggestions could include subtle explanations for why specific categories are recommended. For example, if Mexican food appears as a suggestion under lunch, a small line of text such as "Popular in your area" or "Based on your search history" could provide additional transparency and confidence.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

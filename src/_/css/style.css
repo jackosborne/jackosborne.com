@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 @media (prefers-color-scheme: dark) {
-  p {
+  p:not(.section-label) {
     word-spacing: 0.05em;
   }
 }
@@ -243,6 +243,7 @@ h3 {
 }
 
 h5,
+.section-label,
 time,
 .post-meta {
   color: var(--color-ink-muted);

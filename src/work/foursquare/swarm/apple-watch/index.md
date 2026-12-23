@@ -47,7 +47,7 @@ year: 2017
 
 Several years after introducing our app for the original Apple Watch, we found that, while users were generally satisfied, installation rates remained low, and the app was underutilised. With the upcoming release of watchOS 4, we saw an opportunity not only for a complete rewrite but also to refresh the design and add features to align it more closely with our recently launched 5.0 mobile app.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Turn Back the Clocks
 
@@ -72,7 +72,7 @@ As shown below, the app launched with two primary views: your and your friends' 
   </figcaption>
 </figure>
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -122,7 +122,7 @@ To bring feature parity across platforms, users requested that stickers be avail
 </figcaption>
 </figure>
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Increasing Installation Awareness
 
@@ -343,7 +343,7 @@ This strategy enabled us to balance providing insightful details while ensuring 
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -403,7 +403,7 @@ Our approach relied heavily on feedback from our dedicated community of super us
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -411,7 +411,7 @@ While our redesign addressed usability and communication challenges, there remai
 
 Refining the integration between the Apple Watch app and its mobile counterpart could also improve user engagement. Simplifying the setup process, enhancing synchronisation between devices, and providing seamless transitions between app functionalities remain critical goals.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

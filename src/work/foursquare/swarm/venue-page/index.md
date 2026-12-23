@@ -62,7 +62,7 @@ year: 2018
 
 In 2014, splitting the original Foursquare app into City Guide and Swarm allowed the company to separate functionality between personalised local recommendations and social check-ins. While this provided a more focused experience in each app, the product team received recurring feedback after the split: users were frustrated with the transition between the two apps and wanted a more efficient way to gather venue details within Swarm before navigating to City Guide.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -99,7 +99,7 @@ Before we dive in, it's important to note that Swarm did have a venue page, of s
 
 Unfortunately, many users were unaware of the additional information available in Swarm, as the venue name on the check-in detail (second screen) didn't appear to be interactive, leading to missed engagement opportunities. When users did access the page, they expressed dissatisfaction, feeling that the information provided was inadequate and didn't give them enough to form a clear opinion about the venue.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -158,7 +158,7 @@ However, this wasn't simply about adding more information but rethinking how ven
 
 To guide this initiative, I facilitated a series of workshops to address a key challenge: how could we add meaningful venue details to Swarm without duplicating City Guide's functionality? By aligning stakeholders on this goal, we crafted user stories that focused on simplifying the venue discovery process while reinforcing Swarm's social-first identity<sup><a href="#fn-2" id="fnref-2" class="footnote">2</a></sup>. Through competitor analysis, I identified design patterns that balanced rich information with social interactivity. These findings helped shape early creative explorations, where mood boards and content blocks helped visualise how Swarm could uniquely present venue details without compromising its playful, social tone.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Identifying an Entry Point
 
@@ -440,7 +440,7 @@ Above the tips, a set of pills highlights key themes or popular topics related t
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -506,7 +506,7 @@ Combining these insights with internal feedback gave us a comprehensive understa
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -514,7 +514,7 @@ Foursquare's belief that 'the places you go are the best indicator of who you ar
 
 With the reintroduction of the venue page, we've streamlined access to key information, including photos, tips, and ratings from friends, making it easier than ever to decide whether to visit a place. While this enhancement simplifies decision-making, there remains an opportunity to improve the Swarm experience by introducing new features that enhance venue discovery—a core action for our users.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

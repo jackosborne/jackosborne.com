@@ -46,7 +46,7 @@ press:
 
 While these separate views allowed users to explore their check‐in history, online friends, and offline contacts, their lack of cohesion resulted in confusion and inefficiency. Users frequently ended up on the wrong search screen or couldn't find the information they needed, which highlighted the need for a cohesive redesign—one that could bring these elements together into a single, intuitive hub.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -85,7 +85,7 @@ Of the three types of searches available, users were primarily looking to search
 
 However, despite the importance of this functionality, the history search was buried within the profile tab, making it challenging to discover. This led to confusion, with users frequently getting lost or realising their desired action was impossible because they were on the wrong search screen.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -144,7 +144,7 @@ Chaining searches, such as combining pizza, Soho, and a friend's name, was a top
 
 Consolidating everything into one interface was critical to simplifying navigation and unlocking new ways for users to explore their data. For example, chaining searches wasn't possible with the existing separate screens, and these findings reinforced the need for a unified experience.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Identifying an Entry Point
 
@@ -431,7 +431,7 @@ Users accessed a tertiary view featuring a time-filtering bar below the primary 
 
 Placing the time filter in the tertiary view allowed us to deliver this functionality without overhauling the core APIs. We minimised server costs and maintained performance by retrofitting the feature to work within existing queries. We ensured users could benefit from time filtering without delaying the release or disrupting overall functionality.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -482,7 +482,7 @@ As the weeks passed, we conducted A/B testing to compare the performance and eng
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -492,7 +492,7 @@ One such feature was a 'selected pills' functionality, where users could type it
 
 Another feature we envisaged was a chronological list of all check‐ins from a single day, designed to help users relive their activities in sequence. This functionality would go beyond simply displaying individual check‐ins; it would allow users to search for one specific check‐in and view the surrounding check‐ins from the same day. For example, if a user couldn't remember the name of a place they visited but recalled another venue they went to that day, this feature would make it easier to piece together their memories.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

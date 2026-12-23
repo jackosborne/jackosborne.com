@@ -49,7 +49,7 @@ year: 2017
 
 Great tips could sell an experience but often lacked impact without photos. A must-try dish or a hidden gem was only as strong as a user's ability to visualise it. At the same time, the way people consumed content was shifting—quicker, more visual, less effort. This feature aimed to combine those two ideas, using machine learning to match popular tips with venue photos and reformatting them into an easy-to-digest, highly visual experience.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Identifying the Opportunity
 
@@ -57,7 +57,7 @@ This feature wasn't born from a roadmap; it started at Hack Week. The idea stemm
 
 Some of the app's best content was overlooked—not because it was outdated, but because users assumed it was. A must-try dish, a signature drink, or a hidden gem didn't expire just because time had passed. The challenge wasn't about creating new content but unlocking what was already there in a timely, effortless, and engaging format.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## Turning Excitement into Action
 
@@ -71,7 +71,7 @@ Beyond internal enthusiasm, there were strong signals that this solved a real pr
 - **Repackaging, Not Reinventing**: Great content already existed—our job was to reformat it fresh and relevantly.
 - **Enhance, Don't Overcomplicate**: The experience should integrate smoothly into venue pages without overwhelming the user.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## A High-Density Exploration
 
@@ -212,7 +212,7 @@ This format made discovery feel instant and effortless. Users could quickly expl
   </figcaption>
 </figure>
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -266,7 +266,7 @@ We identified several areas where improvements were needed throughout internal a
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for improvement
 
@@ -283,7 +283,7 @@ While this feature successfully introduced a more visual and digestible way to e
 - **Segmented Content Views**: Introduce a toggle, allowing users to switch between "Top Highlights" (general venue insights) and "Your Highlights" (content tailored to their taste preferences)
 - **One-Tap Taste Saving**: Users could tap a Taste within a highlight to instantly add it to their profile, turning passive exploration into active personalisation.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

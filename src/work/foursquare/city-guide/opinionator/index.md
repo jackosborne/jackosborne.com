@@ -43,7 +43,7 @@ year: 2016
 
 Two years after its introduction, we saw a chance to build on what made the Opinionator great while addressing some of its growing pains. The core idea of keeping venue information current was solid, but we knew we could improve the experience. By redesigning it to be more engaging and flexible, our goal was to make the Opinionator blend seamlessly into different parts of the app, encouraging you to use it more often.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -83,7 +83,7 @@ On this screen, playing card–style prompts appeared in succession. Each card f
 
 The feature initially attracted a significant number of first-time users, many of whom eagerly engaged by answering the questions presented. However, the sheer volume of prompts often made the experience feel endless, discouraging users from returning after their initial interaction. Over time, the influx of data continued, but it was driven almost entirely by new users rather than fostering ongoing engagement. This imbalance ultimately limited the feature's ability to achieve long-term impact, as repeat usage—critical for sustained value—remained elusive.
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## User Research and Insights
 
@@ -136,7 +136,7 @@ The bright colours were distracting and made it hard to focus on the question. I
 
 The interface's bold use of colours disoriented users, making it challenging to understand which elements were most significant or where to direct their attention. Additionally, the seemingly endless set of questions led participants to question the value of their responses and the overall benefit of contributing. Many users eagerly answered a multitude of questions during their first encounter—believing there would be a clear endpoint—but rarely returned once they realised the flow continued indefinitely.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## The Right Questions at the Right Time
 
@@ -289,7 +289,7 @@ Ultimately, the final design came together surprisingly fast, inspired by work I
 
 The chosen progress indicator was a circular bar designed to be simple and fun. As users moved through the questions, the circle filled segment by segment, gradually turning green. This design added a sense of momentum and completion that users found compelling. Watching the circle fill became an intrinsic motivator—users wanted to see it completed, which helped encourage them to finish the flow. While a small design element, it played a critical role in making the experience feel satisfying and visually striking.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -338,7 +338,7 @@ To validate the updates further, we conducted a limited rollout to a small perce
   </figcaption>
 </figure>
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -348,7 +348,7 @@ Another idea is introducing user-driven customisation. Giving users control over
 
 Finally, expanding entry points could amplify usage. Notifications or surfacing the feature in timely and relevant places could seamlessly integrate it into the user journey, encouraging contributions where they feel most natural.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

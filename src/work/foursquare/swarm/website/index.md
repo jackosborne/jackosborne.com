@@ -46,7 +46,7 @@ year: 2018
 
 In transforming the website, we envisioned it as a natural extension of the Swarm mobile app, providing a dedicated space for users to interact with their data in new ways. This reimagined platform would enrich their engagement by offering a seamless, unified web experience that enhances the Swarm ecosystem.
 
-##### <span class="mono">01</span>&mdash;Discover
+<p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
 ## Understanding the Problem
 
@@ -73,7 +73,7 @@ We aimed to extend key features from the mobile app to the web, improving access
   </figcaption>
 </figure>
 
-##### <span class="mono">02</span>&mdash;Define
+<p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
 ## Assumptions and Risks
 
@@ -114,7 +114,7 @@ With a clearer understanding of what could be effectively adapted, we turned to 
 
 This combination of quantitative data and qualitative feedback helped mitigate feature adaptation risks and user acceptance risks. It gave us the confidence to prioritise the most impactful features first, ensuring the desktop experience remained intuitive and engaging for our diverse user base.
 
-##### <span class="mono">03</span>&mdash;Ideate
+<p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
 ## Establishing a Baseline
 
@@ -247,7 +247,7 @@ We debated different approaches, from visual storytelling elements to personalis
 
 From this, we distilled the most impactful ideas and began translating them into the final design, always keeping our users' experiences and expectations at the forefront.
 
-##### <span class="mono">04</span>&mdash;Test
+<p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
 ## Testing and Feedback
 
@@ -255,7 +255,7 @@ Since most users would continue engaging primarily with the mobile app, the webs
 
 Rather than making a formal announcement, we opted for a quiet launch, allowing users to discover the site organically. This approach enabled us to observe user interactions without external influence. We used analytics tools to track behaviour and engagement, alongside on-site surveys to capture user feedback. These real-world insights guided future iterations, ensuring a seamless user experience.
 
-##### <span class="mono">05</span>&mdash;Release
+<p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
 ## Room for Improvement
 
@@ -263,7 +263,7 @@ While the website successfully introduced a new interaction layer, some planned 
 
 Additionally, we assumed that users familiar with the mobile app would intuitively navigate the website, leading us to hold back on extensive educational elements. However, some users may have required more guidance. We will introduce contextual support, such as subtle tooltips or onboarding prompts, to ensure a smooth and intuitive experience as users explore the site's features.
 
-##### Footnotes
+<p class="section-label">Footnotes</p>
 
 <ol id="footnotes">
   <li id="fn-1">

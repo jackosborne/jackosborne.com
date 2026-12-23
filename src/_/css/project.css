@@ -146,10 +146,10 @@
   #case-study .content-main h2:first-letter {
     text-transform: uppercase;
   }
-  #case-study .content-main h5 {
+  #case-study .content-main .section-label {
     margin: var(--project-chapter-space) 0 0;
   }
-  #case-study .content-main h5 + h2 {
+  #case-study .content-main .section-label + h2 {
     margin-top: var(--space-2);
     padding-top: 0;
   }
@@ -170,13 +170,17 @@
     padding-top: 0;
   }
 
-  #case-study .content-main > h5 + h2 {
+  #case-study .content-main > .section-label + h2 {
     margin-top: var(--space-2);
   }
 
   /* Group the introductory prose with the first numbered chapter. */
-  #case-study .content-main > p ~ h5:first-of-type:has(+ h2) {
+  #case-study .content-main > p:not(.section-label) ~ .section-label:has(+ h2) {
     margin-top: var(--space-6);
+  }
+
+  #case-study .content-main > p:not(.section-label) ~ .section-label ~ .section-label:has(+ h2) {
+    margin-top: var(--project-chapter-space);
   }
 
   #case-study .content-main > :first-child {
@@ -433,7 +437,7 @@
     line-height: var(--line-height-display);
     font-family: var(--font-mono);
   }
-  #case-study .content-main h5:has(+ ol#footnotes) {
+  #case-study .content-main .section-label:has(+ ol#footnotes) {
     border-top: 1px solid var(--color-divider);
     padding-top: calc(3 * var(--spacing-unit));
   }
