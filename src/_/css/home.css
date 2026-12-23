@@ -116,7 +116,9 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
   text-align: center;
 }
 
-@media (min-width: 641px) {
+/* The map only appears on hover, so the dotted underline that hints at it
+   is shown only where a hover is possible: not on phones or tablets. */
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
   .topography-trigger {
     position: relative;
     white-space: nowrap;
@@ -138,7 +140,7 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
   }
 }
 
-@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .topography-trigger::after {
     transition: opacity var(--duration-fast) ease;
   }
