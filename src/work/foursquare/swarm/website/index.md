@@ -48,7 +48,7 @@ In transforming the website, we envisioned it as a natural extension of the Swar
 
 <p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 The original Swarm website primarily functioned as a basic redirect and a repository for legal documentation, meaning it failed to deliver the Swarm experience available on the mobile app.
 
@@ -75,7 +75,7 @@ We aimed to extend key features from the mobile app to the web, improving access
 
 <p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Assumptions and Risks
+## Assumptions and risks
 
 We assessed which features could seamlessly transition to a desktop environment from a backend perspective. This initial evaluation was crucial in identifying elements that could be effectively adapted to the desktop's technical architecture, ensuring a smooth transition before considering how they could fully leverage the desktop interface's enhanced capabilities and more significant screen real estate.
 
@@ -116,7 +116,7 @@ This combination of quantitative data and qualitative feedback helped mitigate f
 
 <p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Establishing a Baseline
+## Establishing a baseline
 
 As we built out our desktop offering, some aspects of the mobile app emerged as guiding stars, encapsulating the essence of the Swarm experience. Below is a curated selection of mobile app screens that inspired us.
 
@@ -249,7 +249,7 @@ From this, we distilled the most impactful ideas and began translating them into
 
 <p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Since most users would continue engaging primarily with the mobile app, the website was designed as an additional layer, offering a new way to consume familiar content. Given that much of this content was available on mobile, we were confident in the website's rollout, informed by existing user patterns.
 
@@ -257,7 +257,7 @@ Rather than making a formal announcement, we opted for a quiet launch, allowing 
 
 <p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 While the website successfully introduced a new interaction layer, some planned features didn't make the final release due to time and resource constraints. For instance, the ability to view saved or visited places—a key part of the mobile app experience—was omitted from the initial launch. Reintroducing this feature in future updates will be essential for maintaining platform consistency and enhancing the website's overall utility.
 

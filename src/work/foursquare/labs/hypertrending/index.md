@@ -63,7 +63,7 @@ Ten years had passed since Foursquare first debuted at this same festival in Mar
 
 <p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Surveying Our Options
+## Surveying our options
 
 With the event less than a month away, we assembled our small Labs team and immediately started brainstorming new ways to showcase the company's capabilities.
 
@@ -73,7 +73,7 @@ As we discussed potential ideas, many centred around honouring this legacy featu
 
 <p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Laying the Foundations
+## Laying the foundations
 
 With a direction set, we scoped the project to visualise Foursquare's data through a real-time heatmap representing crowd density across Austin. We aimed to make exploring places more dynamic and engaging while providing users with an intuitive, at-a-glance view of where people were gathered.
 
@@ -83,7 +83,7 @@ Given our small team and tight timeline, everyone took on roles beyond their usu
 
 <p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Establishing a Framework
+## Establishing a framework
 
 While browsing Mapbox's collection of base maps, I found a theme that closely aligned with an initial idea I'd envisaged for our foundational layer. After tweaking a few colours and hiding some annotation labels, I got closer to what I wanted.
 
@@ -137,7 +137,7 @@ Initially, each location was displayed as a small dot. However, as more categori
  </figcaption>
 </figure>
 
-## Accessing Venue Information
+## Accessing venue information
 
 Until this point, our design sprint had focused on the map and the data points displayed on it. However, without labels or additional context, these visualisations were purely decorative—users could see activity without knowing what each dot represented. To make the data truly useful, we needed a quick and accessible way to surface essential details.
 
@@ -181,7 +181,7 @@ To address this, I began sketching modals that would add value to each visualisa
  </figcaption>
 </figure>
 
-## Crafting a Navigation
+## Crafting a navigation
 
 One evening on the subway home, I was leaning against the back wall of a carriage, mindlessly browsing the iPhone Settings app, when I happened upon a UI slider.
 
@@ -230,7 +230,7 @@ The next day, I couldn't stop thinking about that tactile experience. It wasn't 
 
 <p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 With most design elements in place, I created a prototype in Figma and tested it with members of the Labs team and other employees. Conducting these sessions face-to-face allowed me to observe users' immediate reactions, non-verbal cues, and overall engagement with the prototype first-hand.
 
@@ -302,7 +302,7 @@ Hypertrending
 </figcaption>
 </figure>
 
-## Design Revisions
+## Design revisions
 
 After reviewing feedback from our internal testers, it became clear that certain areas needed improvement and additional functionality to enhance the user experience further.
 
@@ -362,13 +362,13 @@ After reviewing feedback from our internal testers, it became clear that certain
 
 <p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Defining an Entry Point
+## Defining an entry point
 
 Given the short timeline, we also had to consider how to house and market the experience. Asking users to download an entirely new app felt like too much friction, and we couldn't guarantee enough press or marketing to drive meaningful adoption. Instead, we decided to "control what we could control" by embedding the experience directly within City Guide and Swarm. While it would only be available to people in Downtown Austin, we wanted to ensure it didn't interfere with the day-to-day tasks of our flagship apps.
 
 To keep the experience lightweight and unobtrusive, we hid it behind a "shake to unlock" mechanic that could only be activated from the home screen of either app. This approach allowed us to introduce an element of surprise while keeping the feature discoverable for those most likely to engage with it. Dennis Crowley would formally announce the mechanic during his keynote speech.
 
-## One More Thing…
+## One more thing…
 
 Earlier in this case study, I walked you through the thought process behind the slider mechanic—but I left out a key detail. I vividly remember the first time I encountered Apple's Time Machine<sup><a href="#fn-3" id="fnref-3" class="footnote">3</a></sup>. It was unlike anything I'd seen before, and to this day, it holds a surprising amount of my attention for a piece of software over fifteen years old.
 

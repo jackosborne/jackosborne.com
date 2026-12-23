@@ -49,7 +49,7 @@ Several years after introducing our app for the original Apple Watch, we found t
 
 <p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Turn Back the Clocks
+## Turn back the clocks
 
 When Swarm for watchOS 1 was first developed, the team navigated uncharted territory. With the unique constraints of a small screen and a focus on quick interactions, our goal was to capture the core Swarm experience in a streamlined, wearable format. We had no clear sense of how other watch apps would look or how users would engage with them. Over time, we discovered that interactions on wearables were brief—typically lasting only a few seconds—and that users favoured straightforward, concise actions.
 
@@ -74,7 +74,7 @@ As shown below, the app launched with two primary views: your and your friends' 
 
 <p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 With low installation rates and modest usage of the watch app, feedback from app stores and mobile surveys was limited. Knowing a traditional research approach might not yield enough insights, we engaged our dedicated community of super users—those most familiar with the app's functionality. Their regular interactions and feedback provided valuable guidance, helping us identify pain points and new feature requests that resonated with our core audience.
 
@@ -124,7 +124,7 @@ To bring feature parity across platforms, users requested that stickers be avail
 
 <p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Increasing Installation Awareness
+## Increasing installation awareness
 
 One of the significant challenges our watch app faced was low awareness among iOS users who owned an Apple Watch; many were surprised to learn we even offered a companion app<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup>. Discovering its existence required users to search the App Store for compatibility or dig into the Apple Watch settings on their iPhones to find a list of supported apps.
 
@@ -159,7 +159,7 @@ Our options were limited, but one area for improvement stood out: promoting the 
 
 As shown above, the setup process had three main goals: raising awareness of the watch app, enabling users to control location permissions, and activating other notifications.
 
-## Uncomplicated Complications
+## Uncomplicated complications
 
 Once the watch app was installed, users had to find it on their watch face. Our observations indicated that most users stuck with the default styling of their home screen, which placed newly installed apps on the outer rim of the circular interface, making them hard to find.
 
@@ -198,7 +198,7 @@ With the release of watchOS 4, Apple introduced "complications"<sup><a href="#fn
 
 After reviewing the documentation, we decided to trial three of the five available complications: Modular Small, Circular Small, and utilitarian large. This selection provided the best variety across different screen types.
 
-## Homescreen Redesign
+## Homescreen redesign
 
 In our previous version (1.0), we identified several challenges. The check-in button's size dominated the screen, crowding out other elements and causing confusion. The venue picker allowed only one visible option, leading to user uncertainty about scrolling for more choices. Though initially included, the social feed proved less valuable on the watch platform.
 
@@ -290,7 +290,7 @@ Once the user has scrolled through the list and located their venue, stickers ca
   </figcaption>
 </figure>
 
-## Check-in Detail
+## Check-in detail
 
 The check‐in details on Swarm often bring moments of joy, offering insights like whether it's your first visit to a venue, your history with similar places, or exploring a new neighbourhood. Features like stickers and friend-created venues add to this enriching experience. However, as mentioned earlier, displaying such extensive data on a watch screen poses challenges for user interaction. Despite this limitation, we aimed to enrich the experience thoughtfully.
 
@@ -345,13 +345,13 @@ This strategy enabled us to balance providing insightful details while ensuring 
 
 <p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 During the testing phase, we encountered the same initial challenges due to the app's limited user base, which constrained traditional feedback channels. Nevertheless, we prioritised gathering crucial insights to ensure the app aligned with user expectations and addressed past shortcomings.
 
 Our approach relied heavily on feedback from our dedicated community of super users, whose invaluable insights guided our improvements. Early responses from our community have been encouraging, highlighting usability and interface intuitiveness enhancements.
 
-## Design Revisions
+## Design revisions
 
 <!--<div style="overflow-x:auto;">-->
 
@@ -405,7 +405,7 @@ Our approach relied heavily on feedback from our dedicated community of super us
 
 <p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 While our redesign addressed usability and communication challenges, there remains room for further enhancement. Optimising the app's performance to ensure seamless operation on various Apple Watch models is essential. Ongoing priorities include enhancing responsiveness, reducing load times, and minimising battery consumption.
 

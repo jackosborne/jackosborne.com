@@ -45,7 +45,7 @@ Two years after its introduction, we saw a chance to build on what made the Opin
 
 <p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## Understanding the Problem
+## Understanding the problem
 
 Within the venue page's main navigation, users could save a place, mark themselves as having visited, leave a tip, or rate the venue. Tapping the Rate button launched the Opinionator.
 
@@ -85,7 +85,7 @@ The feature initially attracted a significant number of first-time users, many o
 
 <p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## User Research and Insights
+## User research and insights
 
 An analysis revealed several areas for improvement, particularly around user fatigue with the feature. Many found the feature slow, confusing, and cumbersome, disrupting their browsing experience and creating a disconnect from the rest of the app<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup>.
 
@@ -138,13 +138,13 @@ The interface's bold use of colours disoriented users, making it challenging to 
 
 <p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## The Right Questions at the Right Time
+## The right questions at the right time
 
 In the original Opinionator, every user was presented with the same types of questions, regardless of their familiarity with the venue or level of app engagement. A brand-new user who had just downloaded the app was asked the same questions as a seasoned user with years of check-ins and contributions. This approach missed the opportunity to tailor the experience, making the questions feel more relevant and impactful.
 
 To address this, we decided to group questions into three categories: novice, intermediate, and expert<sup><a href="#fn-2" id="fnref-2" class="footnote">2</a></sup>. For new users, we focused on foundational questions designed to boost their confidence and encourage further engagement with the feature. We surfaced more detailed and personalised questions for highly active, long-term users familiar with specific categories or venues that we assumed only they could answer.
 
-## Stripping Back to Move Forward
+## Stripping back to move forward
 
 When revisiting the feature's design, we reflected on the existing card-based layout, which had been a core part of its original implementation. This paradigm, widely used within our app and across competitors, remained a strong baseline for presenting questions. However, we saw an opportunity to refine it, creating a cleaner, more intuitive structure to address feedback about the design's overwhelming colours and lack of clarity.
 
@@ -232,7 +232,7 @@ To improve navigation, we re-evaluated how users moved through the flow. The ori
   </figcaption>
 </figure>
 
-## Improving Progression Design
+## Improving progression design
 
 Users could not know where they were in the question flow or how many questions remained. This lack of feedback led to one of the most common complaints: the experience felt endless. Addressing this issue became a top priority in the redesign.
 
@@ -291,13 +291,13 @@ The chosen progress indicator was a circular bar designed to be simple and fun. 
 
 <p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing and Feedback
+## Testing and feedback
 
 Testing for the updated Opinionator feature began with internal employee reviews, offering quick, candid feedback from colleagues familiar with the app's design. This was followed by beta testing with our trusted Superuser community<sup><a href="#fn-4" id="fnref-4" class="footnote">4</a></sup> via TestFlight, where feedback was gathered through structured surveys and informal discussions via email and in communication tools like Slack.
 
 To validate the updates further, we conducted a limited rollout to a small percentage of users, analysing real-world usage patterns and performance metrics. This combination of internal, beta, and live testing highlighted key areas of friction and validated early design assumptions, which directly informed the following revisions.
 
-## Design Revisions
+## Design revisions
 
 <!--<div style="overflow-x:auto;">-->
 
@@ -340,7 +340,7 @@ To validate the updates further, we conducted a limited rollout to a small perce
 
 <p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 The Opinionator redesign brought valuable updates, but there are still opportunities to refine and expand its impact. One area for growth lies in enhancing the expertise feature. Users could better understand how their efforts build their expertise rank by breaking down contributions—such as tips, photos, and edits. This added transparency could inspire greater engagement and reinforce the value of their participation.
 

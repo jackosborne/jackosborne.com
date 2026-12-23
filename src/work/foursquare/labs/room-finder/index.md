@@ -56,7 +56,7 @@ But, as with most paper maps, they were quickly forgotten—tossed in recycling 
 
 <p class="section-label"><span class="mono">01</span>&mdash;Discover</p>
 
-## A Bigger Office, a Bigger Problem
+## A bigger office, a bigger problem
 
 When my colleague David Weissler and I noticed how often employees struggled to find rooms, we began exploring ways to make the floor plan more accessible. With the office already in full use, we needed a solution to be built and deployed quickly.
 
@@ -68,7 +68,7 @@ Overlaying directional information into the real world wasn't just an exciting t
 
 <p class="section-label"><span class="mono">02</span>&mdash;Define</p>
 
-## Finding Our Way
+## Finding our way
 
 The following weekend, armed with a copy of the office's architectural drawings, we set out to map the space. We documented every Wireless Access Point (WAP), marking each on our map, capturing its MAC address, and recording its approximate latitude and longitude using a simple app David had put together.
 
@@ -113,13 +113,13 @@ With the back-end logic in place to estimate a user's location, the next challen
 
 <p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
-## Navigating Without a Map
+## Navigating without a map
 
 With our foundational data points collected, David focused on developing the iOS app while I focused on design. My challenge was clear: how could I ensure employees could instinctively navigate the office using AR while keeping the UI intuitive and lightweight?
 
 Since this was an internal-only app, I saw an opportunity to experiment with Apple's well-established aesthetic. With the Human Interface Guidelines (HIG) shifting towards a more minimal design, I wanted to explore how these principles could translate into an AR-driven experience. I rapidly iterated on designs using Apple's Graphical User Interface (GUI) components while staying aligned with iOS design standards. Leveraging existing UI elements rather than designing from scratch also meant we could focus more on how AR could be integrated effectively.
 
-## Establishing the Interface
+## Establishing the interface
 
 As I explored different layouts, it became clear that a two-tab structure would work best for this app. Simplicity was key—employees searching for a conference room were often in a rush, and we wanted to eliminate any unnecessary friction. The goal was to make finding a room as quick and intuitive as possible through AR-powered navigation or a more traditional approach.
 
@@ -230,7 +230,7 @@ Rather than introducing a new visual system, we carried this colour-coding into 
   </figcaption>
 </figure>
 
-## Experimenting with Navigation Experiences
+## Experimenting with navigation experiences
 
 Our challenge when designing the AR mode was to provide clear and intuitive directional guidance in real-world space without overwhelming users. AR was still an emerging technology at the time, and while Apple provided UI components, there were few industry examples of its use in indoor navigation. Most AR applications focused on gaming and object placement, so we had to experiment with Apple's GUI to find a solution that worked for us.
 
@@ -315,7 +315,7 @@ To solve this, we made a key design change: instead of floating freely in space,
 
 While this guaranteed the widget was always visible, it introduced a new problem—users still lacked a clear directional cue. The widget told them where they needed to go but didn't show them how to get there. This led us to explore a more dynamic way to reinforce movement and direction without cluttering the screen. That's when we turned to an unexpected yet perfect source of inspiration: Tron.
 
-## Illuminating the Way
+## Illuminating the way
 
 Ever since I first saw the Tron Lightcycle race, I have been drawn to its powerful visual language—vehicles racing across a grid, leaving behind a high-contrast, glowing path.
 
@@ -389,7 +389,7 @@ This fluid motion solved what the static notification widget couldn't—it trans
 
 <p class="section-label"><span class="mono">04</span>&mdash;Test</p>
 
-## Testing, What Testing?
+## Testing, what testing?
 
 Unlike a traditional product launch, this was an internal tool designed specifically for employees, eliminating the need for an extensive testing phase. Instead of formal usability studies, we hosted the app on the internal server and let employees explore it freely.
 
@@ -397,7 +397,7 @@ Feedback was organic—colleagues experimented with the AR navigation, sharing t
 
 <p class="section-label"><span class="mono">05</span>&mdash;Release</p>
 
-## Room for Improvement
+## Room for improvement
 
 While the app successfully provided an intuitive way for employees to navigate the office, several areas could have been refined with more time. Relying solely on Wireless Access Points (WAPs) for positioning had its limitations—exploring Bluetooth beacons could have offered greater accuracy in determining real-time location.
 
@@ -405,7 +405,7 @@ Beyond functionality, there was also room to polish the overall experience furth
 
 Despite these areas for refinement, the project was an incredible learning opportunity—both in technical execution and rethinking how AR could be applied to real-world navigation. What began as a simple hack project evolved into a fascinating exploration of spatial computing, intuitive wayfinding, and the role of digital layers in enhancing physical spaces.
 
-## One More Thing
+## One more thing
 
 To round out the project, the app needed an icon—and there was only one direction to go. Internally, Foursquare has a beloved mascot named Marsbot, a character who has become a cult hero within the company. She's appeared across various Foursquare products, from the original Foursquare app to Swarm, and even starred in her own text-message-based app.
 
