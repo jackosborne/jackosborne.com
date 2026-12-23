@@ -19,6 +19,7 @@
 }
 
 .post-audio__text {
+  font-variant-numeric: tabular-nums;
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;

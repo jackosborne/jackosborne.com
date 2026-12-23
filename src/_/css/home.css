@@ -261,6 +261,7 @@ body#home .product__description {
 }
 
 body#home .product__timeline {
+  font-variant-numeric: tabular-nums;
   margin: 0;
 }
 

@@ -185,6 +185,17 @@ body {
   text-wrap: pretty;
 }
 
+a,
+button,
+summary,
+label,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 body,
 button,
 input,
@@ -210,6 +221,27 @@ textarea {
 /* ==========================================================================
    TYPOGRAPHY
    ========================================================================== */
+/* Short display text balances its lines; long-form text avoids orphans
+   through the body's text-wrap: pretty. */
+h1,
+h2,
+h3,
+h4,
+figcaption {
+  text-wrap: balance;
+}
+
+/* Keep figures in dates, years and timers from shifting width. */
+time,
+.post-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leave room above anything reached through an in-page link. */
+:where(h2, h3, h4, :target) {
+  scroll-margin-top: var(--space-4);
+}
+
 h1,
 h2,
 h3,

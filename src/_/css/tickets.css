@@ -191,6 +191,7 @@ body#tickets .ticket-card__band {
 }
 
 body#tickets .ticket-card__meta-line {
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink-muted);
   font-size: var(--font-size-sm);
   line-height: var(--line-height-base);
@@ -325,4 +326,8 @@ body#tickets .ticket-card__media img {
   body#tickets .ticket-card:hover .ticket-card__face--front {
     transform: none;
   }
+}
+
+body#tickets .tickets-filterbar-wrap .floating-bar__button {
+  font-variant-numeric: tabular-nums;
 }

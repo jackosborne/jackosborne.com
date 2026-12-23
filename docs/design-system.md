@@ -240,7 +240,8 @@ Guidance:
 - Use regular weight for large display text; bold type would make the interface feel more promotional than editorial.
 - Use negative tracking only where it is already specified at display sizes.
 - Aim for 45–65 characters per line in reading copy. Product descriptions currently cap at `56ch`.
-- Preserve `text-wrap: pretty` as progressive enhancement.
+- Preserve `text-wrap: pretty` on body copy and `text-wrap: balance` on H1–H4 (including the homepage hero) and figure captions, as progressive enhancement.
+- Dates, years, timelines and timers use `font-variant-numeric: tabular-nums` so figures align and live counters do not shift width.
 - Interior pages use one compact intro lockup: a 14px muted eyebrow directly above the H1 with no layout gap, followed by an optional 18–20px muted description separated by 16px. Blog metadata is the mobile exception: below 768px, leave 12px (`calc(var(--space-1) * 1.5)`) between the date/reading time and title. About’s opening paragraph uses the same description role when no description appears in the header.
 - Long-form pages may use the introduction size for their first paragraph, but subsequent body copy returns to the 16px body role.
 - Dense, short-paragraph documents such as Work With Me use 20px medium-weight H2s so headings remain proportional to the surrounding copy.
@@ -528,6 +529,9 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
+- Headings and any in-page link target (`:target`) keep a 32px `scroll-margin-top`, so anchored content never lands flush against the viewport edge.
+- Links and form controls use `touch-action: manipulation`, which removes double-tap zoom delay on touch devices without disabling pinch zoom.
+- The `theme-color` meta tags match `--color-canvas` in each theme (`#ffffff` light, `#24262a` dark). Update them together if the canvas changes.
 
 ## Do and don't
 
