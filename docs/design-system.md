@@ -296,7 +296,7 @@ The shared interface is mostly flat. Avoid shadows on buttons, navigation, text,
 
 The header uses the same centered `40rem` reading column as editorial content, with flexible outer columns, 32px vertical padding on larger screens, and 24px on mobile. In the wide header, breadcrumbs and body text share one left edge. In the compact header, navigation forms a left-aligned group at the page gutter while the body retains its centered reading column.
 
-- Home occupies the left outer column.
+- The home link occupies the left outer column. It reads “Jack Osborne”, not “Home”, so the name stays visible on every page; the homepage hero keeps the name too. On the homepage it is non-interactive current-page text.
 - The current-page context occupies the central reading column and is generated from page metadata; case studies retain their full `Work / Company / Product / Project` hierarchy.
 - On blog posts, “Blog” links to `/blog/` using the shared muted header-link styling and ink-colored underline on hover or keyboard focus. The following year, month, and post title remain non-interactive current-page text in the ink color. On the blog index, “Blog” remains non-interactive current-page text.
 - Blog post metadata above the title shows the publication date followed by a middle dot and the estimated reading time (for example, “10th October 2026 · 19 min read”); use equal 8px (`--space-1`) gaps on either side of the dot and keep the dot with the reading time when wrapping. The header’s “Blog” link provides navigation back to the index.
