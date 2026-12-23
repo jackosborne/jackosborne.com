@@ -546,6 +546,13 @@ body#home main[role="main"] {
   }
 }
 
+/* Arrivals from another page on this site, reloads and Back/Forward skip
+   the entrance. The class is set before first paint by an inline script in
+   the base layout; nothing is stored on the visitor's device. */
+html.skip-entrance body#home main[role="main"] {
+  animation: none;
+}
+
 @media (min-width: 1024px) {
   body#home {
     --home-section-space: var(--home-section-space-lg);

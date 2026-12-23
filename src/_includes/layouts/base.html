@@ -13,6 +13,18 @@
     <meta name="robots" content="noindex,follow">
     {% endif %}
     {% include "partials/meta.html" %}
+    {% if page.url == "/" %}
+    <script>
+      (function () {
+        try {
+          var nav = performance.getEntriesByType("navigation")[0];
+          var repeat = nav && (nav.type === "reload" || nav.type === "back_forward");
+          var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+          if (repeat || internal) document.documentElement.classList.add("skip-entrance");
+        } catch (e) {}
+      })();
+    </script>
+    {% endif %}
     <link rel="stylesheet" href="{{ '/_/css/tokens.min.css' | assetPath | url }}?hash={{ assetHash }}">
     <link rel="stylesheet" href="{{ '/_/css/style.min.css' | assetPath | url }}?hash={{ assetHash }}">
     {% if css %}

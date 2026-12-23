@@ -467,8 +467,9 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 
 ### Page entrance
 
-- Header: 560ms opacity fade.
-- Main content: 1000ms fade-and-rise from 24px with a very slight scale change.
+- The header never animates; it is present from first paint on every page.
+- Homepage only: main content uses a 1000ms (`--duration-entrance`) fade-and-rise from 24px with a very slight scale change, after a 160ms delay.
+- The entrance plays only for visitors arriving from outside the site. An inline script in the base layout adds `html.skip-entrance` before first paint when `document.referrer` is same-origin or the navigation is a reload or Back/Forward, and the homepage CSS then removes the animation. No cookies or storage are used.
 - Use the existing expressive ease: `cubic-bezier(.16, 1, .3, 1)`.
 - Run entrance motion only above 640px and only when reduced motion is not requested.
 
