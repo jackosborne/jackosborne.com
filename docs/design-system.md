@@ -312,6 +312,8 @@ The header uses the same centered `40rem` reading column as editorial content, w
 
 The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `32ch`, and uses regular-weight display type.
 
+The statement is two-tone: the role clause (`.hero__role`) is set in `--color-ink` and the rest of the sentence in `--color-ink-muted`. This adds hierarchy without adding weight. Keep the statement to about four lines at desktop widths, and keep the Greenock trigger inside the muted part.
+
 The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. On hover, the background darkens and the pill scales to `0.98`, both over 200ms with `ease-in-out`. Keep the control flat; it does not need elevation or a shadow.
 
 The hero’s bottom spacing uses the homepage section spacing (96px, increasing to 128px on desktop), followed by the product header’s existing inset; avoid adding a second decorative spacer. Mobile retains its 112px hero bottom spacing.

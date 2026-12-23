@@ -113,7 +113,13 @@ body#home:has(.topography-trigger:is(.is-hovered, :focus-visible)) .topography-c
   justify-self: center;
   max-width: 32ch;
   margin: 0;
+  color: var(--color-ink-muted);
   text-align: center;
+}
+
+/* Two-tone statement: the role clause carries the ink, the rest is muted. */
+.hero__role {
+  color: var(--color-ink);
 }
 
 @media (min-width: 641px) {
