@@ -310,9 +310,9 @@ The header uses the same centered `40rem` reading column as editorial content, w
 
 ### Homepage hero
 
-The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `32ch`, and uses regular-weight display type.
+The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `40ch`, and uses regular-weight display type.
 
-The statement is two-tone: the role clause (`.hero__role`) is set in `--color-ink` and the rest of the sentence in `--color-ink-muted`. This adds hierarchy without adding weight. Keep the statement to about five lines at desktop widths, and keep the Greenock trigger inside the muted part.
+The statement is two-tone: the role clause (`.hero__role`) is set in `--color-ink` and the rest of the sentence in `--color-ink-muted`. This adds hierarchy without adding weight. Keep the statement to about three lines at desktop widths, and keep the Greenock trigger inside the muted part.
 
 The hero has no button. The work follows directly beneath it, and About is reached from the footer.
 
