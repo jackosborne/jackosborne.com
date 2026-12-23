@@ -73,10 +73,11 @@ for (const [stage, project, modifier] of [
     ["layout", `data-pattern-project-stage="${stage}"`],
     [project, `<a class="work-card work-card--${modifier}`],
     [project, 'href="/work/'],
-    [project, 'aria-label="View '],
+    [project, 'class="work-card__surface"'],
     [project, 'class="work-card__media" aria-hidden="true"'],
     [project, "{% cardImage "],
-    [project, 'class="work-card__text"><h3>'],
+    [project, '<div class="work-card__caption"><h3 class="work-card__title">'],
+    [project, '<p class="work-card__summary">'],
   );
 }
 required.push(["savewise", 'class="work-card__composition"']);
