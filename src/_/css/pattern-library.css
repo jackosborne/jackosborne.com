@@ -2,12 +2,20 @@ body#pattern .page-intro {
   margin-bottom: var(--space-12);
 }
 
+/* The shell shares the reading column used by the site header and page
+   intro, so the contents rail sits in the left gutter and every section
+   starts on the same left edge as the title above it. */
 body#pattern .pattern-shell {
+  --reading-width: 40rem;
   align-items: start;
+  column-gap: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(100%, var(--reading-width)) minmax(0, 1fr);
 }
 
 body#pattern .pattern-index {
-  grid-column: 1 / 7;
+  grid-column: 1;
+  padding-right: var(--space-4);
   position: sticky;
   top: var(--space-4);
 }
@@ -56,7 +64,7 @@ body#pattern .pattern-index a:focus-visible {
 }
 
 body#pattern .pattern-content {
-  grid-column: 7 / 25;
+  grid-column: 2 / -1;
   min-width: 0;
 }
 
@@ -619,11 +627,12 @@ body#pattern .pattern-motion-demo button:focus-visible span {
 }
 
 @media screen and (max-width: 1139px) {
-  body#pattern .pattern-shell {
-    display: block;
+  body#pattern .pattern-content {
+    grid-column: 2;
   }
 
   body#pattern .pattern-index {
+    grid-column: 1 / -1;
     background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 0;
@@ -641,6 +650,8 @@ body#pattern .pattern-motion-demo button:focus-visible span {
     display: flex;
     flex-wrap: nowrap;
     gap: var(--space-3);
+    /* Line the first link up with the reading column below. */
+    margin-left: calc((100% - min(100%, var(--reading-width))) / 2);
     width: max-content;
   }
 
