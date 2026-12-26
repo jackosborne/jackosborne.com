@@ -1,5 +1,43 @@
 @charset "UTF-8";
 
+/* Inter for devices without San Francisco (Windows, Android, Linux).
+   Apple devices match -apple-system first and never download these files.
+   Inter 4, Latin subset, weight and optical-size axes (SIL OFL 1.1, see
+   /_/fonts/inter/LICENSE.txt). size-adjust brings it close to San Francisco.
+   The italic file only downloads on pages that use italics. */
+@font-face {
+  font-family: "Inter Web";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 97%;
+  src: url("../fonts/inter/inter-latin-variable.woff2") format("woff2");
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+@font-face {
+  font-family: "Inter Web";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 97%;
+  src: url("../fonts/inter/inter-latin-variable-italic.woff2") format("woff2");
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+/* Arial sized to take up the same space as Inter at 97%, so text does not
+   reflow when Inter arrives on a first visit. Values come from the two
+   fonts' metrics, checked so case-study paragraphs wrap to the same number
+   of lines at 390-1440px. Recalculate them if Inter's size-adjust changes. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 103%;
+  ascent-override: 91.23%;
+  descent-override: 22.72%;
+  line-gap-override: 0%;
+}
+
 @media (prefers-color-scheme: dark) {
   p:not(.section-label) {
     word-spacing: 0.05em;
