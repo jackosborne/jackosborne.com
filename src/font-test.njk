@@ -1,0 +1,108 @@
+---
+permalink: /font-test/
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Font test: San Francisco vs Inter</title>
+  <link rel="stylesheet" href="{{ '/_/css/tokens.min.css' | assetPath | url }}?hash={{ assetHash }}">
+  <link rel="stylesheet" href="{{ '/_/css/style.min.css' | assetPath | url }}?hash={{ assetHash }}">
+  <style>
+    /* Temporary page for tuning Inter's size-adjust against San Francisco.
+       Remove before merging. */
+    body { padding: var(--space-4); }
+    .ft-controls {
+      align-items: center; display: flex; flex-wrap: wrap; gap: var(--space-3);
+      margin-bottom: var(--space-6); font-size: var(--font-size-utility);
+    }
+    .ft-controls output { font-variant-numeric: tabular-nums; min-width: 4ch; display: inline-block; }
+    .ft-grid { display: grid; gap: var(--space-6); grid-template-columns: 1fr 1fr; }
+    .ft-grid.is-overlay { grid-template-columns: 1fr; }
+    .ft-grid.is-overlay .ft-col { grid-area: 1 / 1; }
+    .ft-grid.is-overlay .ft-col--inter { color: #e5484d; opacity: 0.65; }
+    .ft-grid.is-overlay .ft-col--inter .ft-name { visibility: hidden; }
+    .ft-col { min-width: 0; }
+    .ft-col :is(h1, h2, p) { font-family: inherit; }
+    .ft-col--sf { font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    .ft-col--inter { font-family: "Inter Test", sans-serif; }
+    .ft-name { color: var(--color-ink-muted); font-family: var(--font-mono); font-size: var(--font-size-xs); margin: 0 0 var(--space-3); }
+    .ft-col h1 { font-size: var(--font-size-hero); line-height: 1.08; margin: 0 0 var(--space-6); max-width: 32ch; }
+    .ft-col h2 { margin: 0 0 var(--space-2); }
+    .ft-col p { max-width: 40rem; }
+    .ft-col .ft-small { color: var(--color-ink-muted); font-size: var(--font-size-utility); }
+    .ft-widths { color: var(--color-ink-muted); font-family: var(--font-mono); font-size: var(--font-size-xs); margin-top: var(--space-6); }
+  </style>
+</head>
+<body>
+  <h1 style="font-size: var(--font-size-md); margin: 0 0 var(--space-3)">San Francisco vs Inter</h1>
+  <div class="ft-controls">
+    <label>Inter size-adjust
+      <input type="range" id="adjust" min="90" max="104" step="0.5" value="97">
+      <output id="adjust-value">97%</output>
+    </label>
+    <label><input type="checkbox" id="overlay"> Overlay (Inter in red)</label>
+  </div>
+
+  <div class="ft-grid" id="grid">
+    {% for col in [{cls: "sf", name: "San Francisco (system)"}, {cls: "inter", name: "Inter"}] %}
+    <div class="ft-col ft-col--{{ col.cls }}">
+      <p class="ft-name">{{ col.name }}</p>
+      <h1 data-measure>Jack Osborne is a Digital Product Designer with over fifteen years of experience, based in Brooklyn, New York, via Greenock, Scotland.</h1>
+      <h2 data-measure>Setting up at Savewise</h2>
+      <p data-measure>The founder had been building Savewise from scratch for 18 months before I joined. It already had paying customers and reflected his deep knowledge of rewards. Still, he was running the company alone, balancing product development with marketing, customer feedback, and efforts to build traction.</p>
+      <p class="ft-small" data-measure>Senior Product Designer · 2017–2019 · Brooklyn, New York</p>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="ft-widths" id="widths"></p>
+
+  <script>
+    (() => {
+      const url = "{{ '/_/fonts/inter/inter-latin-variable.woff2' | url }}";
+      const slider = document.getElementById("adjust");
+      const out = document.getElementById("adjust-value");
+      const widths = document.getElementById("widths");
+      let face;
+
+      // Compare natural text widths, so the closest match reads near 100%.
+      function measure() {
+        const ctx = document.createElement("canvas").getContext("2d");
+        const sf = document.querySelectorAll(".ft-col--sf [data-measure]");
+        const inter = document.querySelectorAll(".ft-col--inter [data-measure]");
+        const labels = ["Hero", "Heading", "Body", "Small"];
+        widths.textContent = "Inter width vs San Francisco: " + [...sf].map((el, i) => {
+          const run = (node) => {
+            const s = getComputedStyle(node);
+            ctx.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+            ctx.letterSpacing = s.letterSpacing === "normal" ? "0px" : s.letterSpacing;
+            return ctx.measureText(node.textContent.trim()).width;
+          };
+          return `${labels[i]} ${(run(inter[i]) / run(el) * 100).toFixed(1)}%`;
+        }).join(" · ");
+      }
+
+      async function load(value) {
+        out.textContent = value + "%";
+        const next = new FontFace("Inter Test", `url(${url}) format("woff2")`, {
+          weight: "100 900", sizeAdjust: value + "%",
+        });
+        await next.load();
+        if (face) document.fonts.delete(face);
+        document.fonts.add(next);
+        face = next;
+        measure();
+      }
+
+      slider.addEventListener("input", () => load(slider.value));
+      document.getElementById("overlay").addEventListener("change", (event) => {
+        document.getElementById("grid").classList.toggle("is-overlay", event.target.checked);
+      });
+      load(slider.value);
+    })();
+  </script>
+</body>
+</html>
