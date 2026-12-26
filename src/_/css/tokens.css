@@ -12,8 +12,8 @@
 
   /* Typography: families */
   --font-base:
-    -apple-system, BlinkMacSystemFont, "Inter Web", "Helvetica Neue", Arial,
-    sans-serif;
+    -apple-system, BlinkMacSystemFont, "Inter Web", "Inter Fallback",
+    "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-base);
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
