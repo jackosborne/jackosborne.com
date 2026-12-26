@@ -309,6 +309,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("./src/_/css/");
   eleventyConfig.addPassthroughCopy("./src/_/images/");
   eleventyConfig.addPassthroughCopy("./src/_/js/");
+  eleventyConfig.addPassthroughCopy("./src/_/fonts/");
   eleventyConfig.addPassthroughCopy("src/**/*.mp3");
   eleventyConfig.addPassthroughCopy("src/**/*.{pdf,mp4,m4v,mov,webm,ogv,m4a,aac,ogg,wav,flac}");
   eleventyConfig.addPassthroughCopy(

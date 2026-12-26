@@ -20,7 +20,7 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 
 | Token | Light/default | Dark override |
 |---|---|---|
-| `--font-base` | `-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif` | — |
+| `--font-base` | `-apple-system, BlinkMacSystemFont, "Inter Web", "Helvetica Neue", Arial, sans-serif` | — |
 | `--font-display` | `var(--font-base)` | — |
 | `--font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` | — |
 | `--font-size-xs` | `0.75rem` | — |
@@ -219,7 +219,7 @@ Dark mode follows the operating-system preference through `prefers-color-scheme:
 
 ### Typography
 
-Use the system San Francisco family on Apple platforms, with Helvetica Neue as the principal fallback.
+Use the system San Francisco family on Apple platforms. Everywhere else (Windows, Android, Linux), use self-hosted Inter, declared as `Inter Web` in `style.css`: Inter 4, Latin subset, one variable file with weight and optical-size axes, `font-display: swap`, and a `size-adjust` tuned so it sets close to San Francisco. Apple devices match the system font first and never download the file. Don't preload it, because a preload would make Apple devices download it too. Helvetica Neue and Arial remain as last-resort fallbacks.
 
 Use `--font-display` for display roles, `--font-base` for body and interface copy, and `--font-mono` only for genuinely monospaced content. Their canonical fallback stacks live in `tokens.css`.
 
