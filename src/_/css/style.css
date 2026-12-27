@@ -1011,7 +1011,7 @@ body#case-study .article-prose h2 {
   min-height: 44px;
   padding: 0 var(--space-2);
   text-decoration: none;
-  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-expressive);
+  transition: background-color var(--duration-fast) ease-in-out, transform var(--duration-fast) ease-in-out;
 }
 
 .prose .button-link:hover,
@@ -1023,21 +1023,31 @@ body#case-study .article-prose h2 {
   text-decoration: none;
 }
 
+/* Settle inward on hover and focus, then a little further when pressed: the
+   same response as homepage cards and case-study banners. */
+.button-link:focus-visible {
+  transform: scale(var(--scale-control-hover));
+}
+
 @media (hover: hover) and (pointer: fine) {
   .button-link:hover {
-    transform: translateY(-1px);
+    transform: scale(var(--scale-control-hover));
   }
 }
 
-/* Pressed feedback: settle back and shrink slightly, immediately. */
-.prose .button-link:active,
 .button-link:active {
-  transform: scale(0.98);
+  transform: scale(var(--scale-control-press));
   transition-duration: var(--duration-instant);
+}
+
+.button-link:disabled {
+  background: var(--color-subtle-fill);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button-link:hover,
+  .button-link:focus-visible,
   .button-link:active {
     transform: none;
   }

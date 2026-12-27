@@ -32,8 +32,30 @@
     margin-bottom: var(--project-chapter-space);
   }
   
-  #case-study .banner.has-controls:hover {
+  /* The whole banner plays and pauses, so it responds as one surface, the same
+     way a homepage card does. The control has no separate hover of its own. */
+  #case-study .banner.has-controls {
     cursor: pointer;
+    transition: transform var(--duration-base) ease-in-out, background-color var(--duration-base) ease-in-out;
+  }
+
+  #case-study .banner.has-controls:has(:focus-visible) {
+    background-color: var(--color-stage-hover);
+    transform: scale(var(--scale-surface-hover));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #case-study .banner.has-controls:hover {
+      background-color: var(--color-stage-hover);
+      transform: scale(var(--scale-surface-hover));
+    }
+  }
+
+  /* :has() covers Space on the control, which does not activate its parent. */
+  #case-study .banner.has-controls:is(:active, :has(:active)) {
+    background-color: var(--color-stage-hover);
+    transform: scale(var(--scale-surface-press));
+    transition-duration: var(--duration-instant);
   }
   
   #case-study .banner .banner-container {
@@ -55,16 +77,22 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--color-ink-muted);
+    background: var(--color-white-glass);
     cursor: pointer;
+    transition: opacity var(--duration-fast) ease;
   }
   
   #case-study .banner .banner-controls[hidden] {
     display: none;
   }
 
-  #case-study .banner .banner-controls:hover {
-    background: var(--color-ink);
+  /* With a mouse, the control stays out of the way while the sequence plays and
+     appears on hover, like a card label. Touch, keyboard focus and a paused
+     sequence always show it. */
+  @media (hover: hover) and (pointer: fine) {
+    #case-study .banner:not(:hover) .banner-controls.playing:not(:focus-visible) {
+      opacity: 0;
+    }
   }
 
   #case-study .banner .banner-controls:focus-visible {
@@ -72,8 +100,13 @@
     outline-offset: var(--focus-ring-offset);
   }
 
-  #case-study .banner .banner-controls:active {
-    transform: scale(0.96);
+  @media (prefers-reduced-motion: reduce) {
+    #case-study .banner.has-controls,
+    #case-study .banner.has-controls:hover,
+    #case-study .banner.has-controls:is(:active, :has(:active)),
+    #case-study .banner.has-controls:has(:focus-visible) {
+      transform: none;
+    }
   }
   
   .banner-controls .icon {
