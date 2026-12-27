@@ -111,7 +111,7 @@
       {% set more = work | workMore(page.url, collections.all, product) %}
       {%- if more.items.length %}
       <section class="work-more" aria-labelledby="work-more-heading">
-        <h2 class="work-more__heading" id="work-more-heading">More from {{ more.product }}</h2>
+        <h2 class="work-more__heading" id="work-more-heading">More case studies from {{ more.product }}</h2>
         <ul class="work-more__list">
           {%- asyncEach item in more.items %}
           <li>
@@ -132,7 +132,7 @@
       {%- else %}
       {#- Nothing else in this product: the heading and the pill back home. #}
       <section class="work-more work-more--empty" aria-labelledby="work-more-heading">
-        <h2 class="work-more__heading" id="work-more-heading">More work</h2>
+        <h2 class="work-more__heading" id="work-more-heading">More case studies</h2>
         <p class="work-more__back"><a class="button-link" href="/">Back to all work</a></p>
       </section>
       {%- endif %}
