@@ -353,6 +353,22 @@ module.exports = function (eleventyConfig) {
     return index >= 0 && index < items.length - 1 ? items[index + 1] : null;
   });
 
+  // Previous and Next case studies, in the order of src/_data/work.js.
+  // Returns null for a study that isn't in the list.
+  eleventyConfig.addNunjucksFilter("workNeighbours", (order = [], currentUrl, pages = []) => {
+    const index = order.findIndex((entry) => entry.url === currentUrl);
+    if (index < 0) return null;
+    const withPage = (entry) => {
+      if (!entry) return null;
+      const match = pages.find((item) => item.url === entry.url);
+      return match ? { ...entry, title: match.data.title } : null;
+    };
+    return {
+      previous: withPage(order[index - 1]),
+      next: withPage(order[index + 1]),
+    };
+  });
+
   eleventyConfig.addNunjucksFilter("readingTime", (value = "") => {
     const words = String(value)
       .replace(/<[^>]*>/g, " ")

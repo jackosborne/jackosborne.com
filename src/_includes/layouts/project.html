@@ -106,6 +106,26 @@
         {% endcall %}
         {%- endif %}
       </div>
+
+      {#- Previous and Next follow the order in src/_data/work.js. -#}
+      {% set neighbours = work | workNeighbours(page.url, collections.all) %}
+      <nav class="post-pagination work-pagination" aria-label="More work">
+        {% if neighbours and neighbours.previous %}
+          <div class="post-pagination__item post-pagination__item--older">
+            <span>Previous · {{ neighbours.previous.product }}</span>
+            <a href="{{ neighbours.previous.url }}">{{ neighbours.previous.title }}</a>
+          </div>
+        {% endif %}
+        <div class="post-pagination__item post-pagination__item--newer">
+          {% if neighbours and neighbours.next %}
+            <span>Next · {{ neighbours.next.product }}</span>
+            <a href="{{ neighbours.next.url }}">{{ neighbours.next.title }}</a>
+          {% else %}
+            <span>More work</span>
+            <a href="/">Back to all work</a>
+          {% endif %}
+        </div>
+      </nav>
     </div>
   </div>
 
