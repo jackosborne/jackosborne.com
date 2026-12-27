@@ -237,8 +237,9 @@ body#pechakucha .presentation__button {
   cursor: pointer;
 }
 
-body#pechakucha .presentation__button:hover { background: var(--color-dark-stage-hover); }
-body#pechakucha .presentation__button:active { background: var(--color-dark-stage-hover); }
+body#pechakucha .presentation__button:not([aria-disabled="true"]):is(:hover, :active) {
+  background: var(--color-dark-stage-hover);
+}
 body#pechakucha .presentation__button:focus-visible {
   outline-color: var(--presentation-ink);
 }
@@ -306,15 +307,36 @@ body#pechakucha .slider-btn {
   height: 44px;
   width: 44px;
   place-items: center;
+}
+
+body#pechakucha .slider-btn:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--color-stage-hover);
+}
+
+/* The arrows and the presentation-mode buttons use the shared compact-control hover and press response.
+   An arrow at the end of the sequence stays still. */
+body#pechakucha :is(.slider-btn, .presentation__button) {
   transition:
-    transform var(--duration-fast) ease,
-    background var(--duration-fast) ease,
+    transform var(--duration-fast) ease-in-out,
+    background-color var(--duration-fast) ease-in-out,
     opacity var(--duration-fast) ease;
 }
 
-body#pechakucha .slider-btn:hover {
-  background: var(--color-stage-hover);
-  transform: translateY(-1px);
+@media (prefers-reduced-motion: no-preference) {
+  body#pechakucha :is(.slider-btn, .presentation__button):not([aria-disabled="true"]):focus-visible {
+    transform: scale(var(--scale-control-hover));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body#pechakucha :is(.slider-btn, .presentation__button):not([aria-disabled="true"]):hover {
+      transform: scale(var(--scale-control-hover));
+    }
+  }
+
+  body#pechakucha :is(.slider-btn, .presentation__button):not([aria-disabled="true"]):active {
+    transform: scale(var(--scale-control-press));
+    transition-duration: var(--duration-instant);
+  }
 }
 
 body#pechakucha .slider-btn:disabled {
