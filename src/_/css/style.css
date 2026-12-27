@@ -990,13 +990,25 @@ body#case-study .article-prose h2 {
 }
 
 .prose .button-link,
-.button-link {
+/* Compact standalone action (Read More, Back to all work, View full scan).
+   line-height: 1 keeps the label optically centred in the pill. */
+.button-link,
+.button-link:link,
+.button-link:visited,
+.prose .button-link,
+.prose .button-link:visited {
   align-items: center;
-  background: var(--color-stage);
+  background: var(--color-subtle-fill);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   color: var(--color-ink);
   display: inline-flex;
-  min-height: 40px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  justify-content: center;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  min-height: 44px;
   padding: 0 var(--space-2);
   text-decoration: none;
   transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-expressive);
@@ -1006,7 +1018,8 @@ body#case-study .article-prose h2 {
 .prose .button-link:focus-visible,
 .button-link:hover,
 .button-link:focus-visible {
-  background: var(--color-stage-hover);
+  background: var(--color-subtle-fill-hover);
+  color: var(--color-ink);
   text-decoration: none;
 }
 

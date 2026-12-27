@@ -127,13 +127,14 @@
           </li>
           {%- endeach %}
         </ul>
-        <p class="work-more__back"><a href="/">Back to all work</a></p>
+        <p class="work-more__back"><a class="button-link" href="/">Back to all work</a></p>
       </section>
       {%- else %}
-      {#- Nothing else in this product: a single pill back to the homepage. #}
-      <nav class="work-more work-more--empty" aria-label="More work">
-        <a class="button-link" href="/">Back to all work</a>
-      </nav>
+      {#- Nothing else in this product: the heading and the pill back home. #}
+      <section class="work-more work-more--empty" aria-labelledby="work-more-heading">
+        <h2 class="work-more__heading" id="work-more-heading">More work</h2>
+        <p class="work-more__back"><a class="button-link" href="/">Back to all work</a></p>
+      </section>
       {%- endif %}
     </div>
   </div>

@@ -721,5 +721,8 @@
   margin-top: var(--space-5);
 }
 #case-study .work-more--empty {
-  padding-top: var(--space-5);
+  border-top: 0;
+}
+#case-study .work-more--empty .work-more__back {
+  margin-top: 0;
 }
