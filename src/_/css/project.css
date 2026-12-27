@@ -649,7 +649,7 @@
 }
 
 /* Thumbnails are the homepage card image on a small stage. Phones bleed off
-   the bottom like their homepage cards; watch and browser sit centred. */
+   the bottom like their homepage cards; the watch sits centred. */
 #case-study .work-more__thumb {
   grid-column: 1;
   display: flex;
@@ -673,15 +673,22 @@
   width: 58%;
   margin-top: 16%;
 }
-#case-study .work-more__thumb--watch,
-#case-study .work-more__thumb--browser {
+#case-study .work-more__thumb--watch {
   align-items: center;
 }
 #case-study .work-more__thumb--watch img {
   width: 70%;
 }
+/* Browsers start inset from the top left and run off the right and bottom,
+   the same padding-then-bleed logic as the phones. */
+#case-study .work-more__thumb--browser {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
 #case-study .work-more__thumb--browser img {
-  width: 94%;
+  width: 160%;
+  max-width: none;
+  margin: 16% 0 0 16%;
 }
 @media (hover: hover) and (pointer: fine) {
   #case-study .work-more__list li:hover .work-more__thumb {

@@ -7,7 +7,8 @@
 // the two in step.
 //
 // card is the thumbnail: the homepage card image, and how to crop it
-// ("phone" bleeds off the bottom, "watch" and "browser" sit centred).
+// ("phone" bleeds off the bottom, "browser" off the right and bottom,
+// "watch" sits centred).
 module.exports = [
   { product: "Savewise", url: "/work/freelance/savewise/",
     card: { src: "src/_/images/work/freelance/savewise/card/phone.png", type: "phone" } },
