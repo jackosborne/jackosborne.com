@@ -1023,18 +1023,8 @@ body#case-study .article-prose h2 {
   text-decoration: none;
 }
 
-/* Settle inward on hover and focus, then a little further when pressed: the
-   same response as homepage cards and case-study banners. */
-.button-link:focus-visible {
-  transform: scale(var(--scale-control-hover));
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .button-link:hover {
-    transform: scale(var(--scale-control-hover));
-  }
-}
-
+/* Hover changes only the fill; pressing settles the pill inward. Homepage cards
+   and case-study banners respond the same way. */
 .button-link:active {
   transform: scale(var(--scale-control-press));
   transition-duration: var(--duration-instant);
@@ -1046,8 +1036,6 @@ body#case-study .article-prose h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button-link:hover,
-  .button-link:focus-visible,
   .button-link:active {
     transform: none;
   }

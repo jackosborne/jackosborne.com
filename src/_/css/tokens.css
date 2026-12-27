@@ -126,12 +126,10 @@
   --duration-slow: 420ms;
   --duration-entrance: 1000ms;
 
-  /* Hover and press: rounded surfaces settle inward, then a little further.
-     Large surfaces (cards, banners) need a smaller ratio than compact controls. */
-  --scale-surface-hover: 0.99;
-  --scale-surface-press: 0.985;
-  --scale-control-hover: 0.98;
-  --scale-control-press: 0.96;
+  /* Pressed scale. Hover changes only the fill. Large surfaces (cards, banners)
+     need a smaller change than compact controls. */
+  --scale-surface-press: 0.99;
+  --scale-control-press: 0.97;
 
   /* Specialized effects retained from the existing site */
   --audio-blur: 12px;

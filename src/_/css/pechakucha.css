@@ -323,16 +323,6 @@ body#pechakucha :is(.slider-btn, .presentation__button) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body#pechakucha :is(.slider-btn, .presentation__button):not([aria-disabled="true"]):focus-visible {
-    transform: scale(var(--scale-control-hover));
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    body#pechakucha :is(.slider-btn, .presentation__button):not([aria-disabled="true"]):hover {
-      transform: scale(var(--scale-control-hover));
-    }
-  }
-
   body#pechakucha :is(.slider-btn, .presentation__button):not([aria-disabled="true"]):active {
     transform: scale(var(--scale-control-press));
     transition-duration: var(--duration-instant);

@@ -41,13 +41,11 @@
 
   #case-study .banner.has-controls:has(:focus-visible) {
     background-color: var(--color-stage-hover);
-    transform: scale(var(--scale-surface-hover));
   }
 
   @media (hover: hover) and (pointer: fine) {
     #case-study .banner.has-controls:hover {
       background-color: var(--color-stage-hover);
-      transform: scale(var(--scale-surface-hover));
     }
   }
 
@@ -101,10 +99,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #case-study .banner.has-controls,
-    #case-study .banner.has-controls:hover,
-    #case-study .banner.has-controls:is(:active, :has(:active)),
-    #case-study .banner.has-controls:has(:focus-visible) {
+    #case-study .banner.has-controls:is(:active, :has(:active)) {
       transform: none;
     }
   }

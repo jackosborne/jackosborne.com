@@ -104,10 +104,8 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--duration-base` | `300ms` | — |
 | `--duration-slow` | `420ms` | — |
 | `--duration-entrance` | `1000ms` | — |
-| `--scale-surface-hover` | `0.99` | — |
-| `--scale-surface-press` | `0.985` | — |
-| `--scale-control-hover` | `0.98` | — |
-| `--scale-control-press` | `0.96` | — |
+| `--scale-surface-press` | `0.99` | — |
+| `--scale-control-press` | `0.97` | — |
 | `--audio-blur` | `12px` | — |
 | `--audio-sat` | `1.35` | `1.2` |
 | `--audio-bright` | `1.05` | `0.95` |
@@ -486,16 +484,16 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 
 ### Hover and press
 
-Every rounded, filled surface that can be clicked responds the same way: its fill shifts one step and it settles inward on hover or keyboard focus, then settles a little further when pressed. Nothing lifts. This covers homepage cards, `.button-link`, animated case-study banners and the PechaKucha arrows.
+Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, animated case-study banners and the PechaKucha arrows.
 
-| | Hover and focus | Pressed | Fill | Duration |
-|---|---:|---:|---|---:|
-| Large surface (card, banner) | `--scale-surface-hover` (0.99) | `--scale-surface-press` (0.985) | `--color-stage` to `--color-stage-hover` | `--duration-base` |
-| Compact control (`.button-link`, PechaKucha arrows) | `--scale-control-hover` (0.98) | `--scale-control-press` (0.96) | `--color-subtle-fill` to `--color-subtle-fill-hover` | `--duration-fast` |
+| | Fill on hover and focus | Scale when pressed | Duration |
+|---|---|---:|---:|
+| Large surface (card, banner) | `--color-stage` to `--color-stage-hover` | `--scale-surface-press` (0.99) | `--duration-base` |
+| Compact control (`.button-link`, PechaKucha arrows) | `--color-subtle-fill` to `--color-subtle-fill-hover` (stage tokens for the arrows) | `--scale-control-press` (0.97) | `--duration-fast` |
 
 - Use `ease-in-out` for both, and `--duration-instant` on the way into the pressed state. The ratios differ because the same percentage moves a large card much further than a pill.
 - The hover fill is slightly darker in light mode and slightly lighter in dark mode.
-- Pointer hover movement applies only where hover is available; touch gets the pressed state. Reduced motion keeps the fill change and drops the scaling.
+- Touch gets the pressed state. Reduced motion keeps the fill change and drops the scaling.
 - When a whole surface is one click target, the surface responds. Do not give a control inside it a second hover state.
 
 ### Project hover and focus
@@ -505,7 +503,7 @@ Every rounded, filled surface that can be clicked responds the same way: its fil
 - Keyboard focus uses a 3px dark outline with a 6px offset.
 - Disabled/coming-soon projects do not scale or reveal a project label; they may show a persistent muted status pill.
 
-Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress card scaling, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
+Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress the pressed scale, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
 
 ### Scroll response
 

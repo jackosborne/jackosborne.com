@@ -386,16 +386,11 @@ a.work-card:visited {
   transition-delay: 80ms;
 }
 
-.work-card:not(.work-card--disabled):focus-visible {
-  transform: scale(var(--scale-surface-hover));
-}
-
 @media (hover: hover) {
   .work-card:not(.work-card--disabled):hover {
     color: var(--color-ink);
     background: var(--color-stage-hover);
     text-decoration: none;
-    transform: scale(var(--scale-surface-hover));
   }
 
   .work-card:not(.work-card--disabled):hover .work-card__text {
@@ -645,8 +640,6 @@ html.skip-entrance body#home main[role="main"] {
     transition: none;
   }
 
-  .work-card:not(.work-card--disabled):hover,
-  .work-card:not(.work-card--disabled):focus-visible,
   .work-card:not(.work-card--disabled):active,
   .work-card__text {
     transform: none;
