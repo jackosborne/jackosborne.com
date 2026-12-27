@@ -86,6 +86,7 @@ const responsiveImageProfiles = {
   watch: [240, 480, 720, 960, 1296],
   wide: [480, 960, 1440, 2160],
   reading: [160, 320, 480, 660],
+  thumb: [160, 320],
   about: [480, 888, 1332, 1776],
   pechakucha: [400, 800, 1200, 1310],
   tickets: [320, 640, 960],
@@ -364,7 +365,12 @@ module.exports = function (eleventyConfig) {
       .map((entry) => {
         const match = pages.find((item) => item.url === entry.url);
         return match
-          ? { url: entry.url, title: match.data.title, description: match.data.metaDesc }
+          ? {
+              url: entry.url,
+              title: match.data.title,
+              description: match.data.metaDesc,
+              card: entry.card,
+            }
           : null;
       })
       .filter(Boolean);

@@ -621,15 +621,81 @@
   margin: 0;
   padding: 0;
 }
+#case-study .work-more__list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+}
 #case-study .work-more__list li + li {
   margin-top: var(--space-3);
 }
-#case-study .work-more__list a {
+#case-study .work-more__text {
+  grid-column: 2;
+}
+/* The whole row is one click target: the title link stretches over it. */
+#case-study .work-more__link {
   color: var(--color-ink);
+}
+#case-study .work-more__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 #case-study .work-more__list p {
   color: var(--color-ink-muted);
   margin: var(--space-1) 0 0;
+}
+
+/* Thumbnails are the homepage card image on a small stage. Phones bleed off
+   the bottom like their homepage cards; watch and browser sit centred. */
+#case-study .work-more__thumb {
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-stage);
+  border-radius: var(--radius-small);
+}
+#case-study .work-more__thumb picture {
+  display: contents;
+}
+#case-study .work-more__thumb img {
+  display: block;
+  height: auto;
+}
+#case-study .work-more__thumb--phone {
+  align-items: flex-start;
+}
+#case-study .work-more__thumb--phone img {
+  width: 58%;
+  margin-top: 16%;
+}
+#case-study .work-more__thumb--watch,
+#case-study .work-more__thumb--browser {
+  align-items: center;
+}
+#case-study .work-more__thumb--watch img {
+  width: 70%;
+}
+#case-study .work-more__thumb--browser img {
+  width: 94%;
+}
+@media (hover: hover) and (pointer: fine) {
+  #case-study .work-more__list li:hover .work-more__thumb {
+    background: var(--color-stage-hover);
+  }
+}
+@media (max-width: 640px) {
+  #case-study .work-more__list li {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: var(--space-2);
+  }
+  #case-study .work-more__thumb {
+    border-radius: var(--radius-xsmall);
+  }
 }
 #case-study .work-more__back {
   margin: var(--space-4) 0 0;

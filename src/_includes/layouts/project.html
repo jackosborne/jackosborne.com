@@ -113,14 +113,19 @@
         <h2 class="work-more__heading" id="work-more-heading">{% if more.items.length %}More from {{ more.product }}{% else %}More work{% endif %}</h2>
         {%- if more.items.length %}
         <ul class="work-more__list">
-          {%- for item in more.items %}
+          {%- asyncEach item in more.items %}
           <li>
-            <a href="{{ item.url }}">{{ item.title }}</a>
-            {%- if item.description %}
-            <p>{{ item.description }}</p>
+            {%- if item.card %}
+            <div class="work-more__thumb work-more__thumb--{{ item.card.type }}" aria-hidden="true">{% cardImage item.card.src, "", "(min-width: 641px) 120px, 64px", "thumb" %}</div>
             {%- endif %}
+            <div class="work-more__text">
+              <a class="work-more__link" href="{{ item.url }}">{{ item.title }}</a>
+              {%- if item.description %}
+              <p>{{ item.description }}</p>
+              {%- endif %}
+            </div>
           </li>
-          {%- endfor %}
+          {%- endeach %}
         </ul>
         {%- endif %}
         <p class="work-more__back"><a href="/">Back to all work</a></p>
