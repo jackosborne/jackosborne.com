@@ -353,11 +353,14 @@ module.exports = function (eleventyConfig) {
     return index >= 0 && index < items.length - 1 ? items[index + 1] : null;
   });
 
-  // Previous and Next case studies, in the order of src/_data/work.js.
-  // Returns null for a study that isn't in the list.
-  eleventyConfig.addNunjucksFilter("workNeighbours", (order = [], currentUrl, pages = []) => {
+  // Previous and Next case studies within the same product, in the order of
+  // src/_data/work.js. Links never cross into another product. Returns null
+  // for a study that isn't in the list.
+  eleventyConfig.addNunjucksFilter("workNeighbours", (list = [], currentUrl, pages = []) => {
+    const current = list.find((entry) => entry.url === currentUrl);
+    if (!current) return null;
+    const order = list.filter((entry) => entry.product === current.product);
     const index = order.findIndex((entry) => entry.url === currentUrl);
-    if (index < 0) return null;
     const withPage = (entry) => {
       if (!entry) return null;
       const match = pages.find((item) => item.url === entry.url);

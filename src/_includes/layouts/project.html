@@ -112,13 +112,13 @@
       <nav class="post-pagination work-pagination" aria-label="More work">
         {% if neighbours and neighbours.previous %}
           <div class="post-pagination__item post-pagination__item--older">
-            <span>Previous · {{ neighbours.previous.product }}</span>
+            <span>Previous</span>
             <a href="{{ neighbours.previous.url }}">{{ neighbours.previous.title }}</a>
           </div>
         {% endif %}
         <div class="post-pagination__item post-pagination__item--newer">
           {% if neighbours and neighbours.next %}
-            <span>Next · {{ neighbours.next.product }}</span>
+            <span>Next</span>
             <a href="{{ neighbours.next.url }}">{{ neighbours.next.title }}</a>
           {% else %}
             <span>More work</span>

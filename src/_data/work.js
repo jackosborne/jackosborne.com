@@ -1,6 +1,7 @@
 // The order of the case studies on the homepage, grouped by product.
-// Case studies use it for their Previous and Next links: reorder, add or
-// remove a study here and every link follows. Studies not listed (the ones
+// Case studies use it for their Previous and Next links, which stay within
+// the same product: reorder, add or remove a study here and every link
+// follows. Studies not listed (the ones
 // left off the homepage on purpose) show only "Back to all work".
 // The homepage markup is still written by hand, so keep the two in step.
 module.exports = [
