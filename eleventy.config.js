@@ -354,6 +354,11 @@ module.exports = function (eleventyConfig) {
     return index >= 0 && index < items.length - 1 ? items[index + 1] : null;
   });
 
+  // One study from src/_data/work.js by URL (used by Pattern Library specimens).
+  eleventyConfig.addNunjucksFilter("workStudy", (studies = [], url) =>
+    studies.find((study) => study.url === url) || null,
+  );
+
   // "More from <product>" at the end of a case study: the other studies in
   // its homepage group, in the order of src/_data/work.js. A study that isn't
   // in the list uses its front-matter product to find a group.

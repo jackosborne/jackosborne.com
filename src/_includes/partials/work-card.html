@@ -1,0 +1,15 @@
+{#- One homepage case-study card. Expects `study` from src/_data/work.js. -#}
+{%- set label = "View " + (study.label or study.title) + " project" -%}
+{%- if study.layout == "split-stage" -%}
+<a class="work-card work-card--split-stage" href="{{ study.url }}" aria-label="{{ label }}"><div class="work-card__media" aria-hidden="true"><div class="work-card__composition"><div class="work-card__mock laptop">{% cardImage study.images[0], "", "(min-width: 1320px) 1176px, calc(100vw - 96px)", "wide" %}</div><div class="work-card__mock phone">{% cardImage study.images[1], "", "(min-width: 1320px) 300px, 30vw" %}</div></div></div><div class="work-card__text"><h3>{{ study.title }}</h3></div></a>
+{%- elif study.layout == "browser-half" -%}
+<a class="work-card work-card--wide-browser work-card--half" href="{{ study.url }}" aria-label="{{ label }}"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock laptop">{% cardImage study.images[0], "", "(min-width: 1320px) 560px, (min-width: 1024px) 44vw, calc(100vw - 64px)", "wide" %}</div></div><div class="work-card__text"><h3>{{ study.title }}</h3></div></a>
+{%- elif study.layout == "watch-half" -%}
+<a class="work-card work-card--single-phone work-card--half" href="{{ study.url }}" aria-label="{{ label }}"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock watch">{% cardImage study.images[0], "", "(min-width: 1320px) 316px, (min-width: 1024px) 24vw, 50vw", "watch" %}</div></div><div class="work-card__text"><h3>{{ study.title }}</h3></div></a>
+{%- elif study.layout == "device-row" -%}
+<a class="work-card work-card--device-row" href="{{ study.url }}" aria-label="{{ label }}"><div class="work-card__media" aria-hidden="true">{% for src in study.images %}<div class="work-card__mock phone">{% cardImage src, "", "(min-width: 1320px) 245px, (min-width: 1024px) 25vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div>{% endfor %}</div><div class="work-card__text"><h3>{{ study.title }}</h3></div></a>
+{%- elif study.layout == "phone-half" -%}
+<a class="work-card work-card--single-phone work-card--half" href="{{ study.url }}" aria-label="{{ label }}"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock phone">{% cardImage study.images[0], "", "(min-width: 1320px) 245px, (min-width: 1024px) 20vw, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div></div><div class="work-card__text"><h3>{{ study.title }}</h3></div></a>
+{%- else -%}
+<a class="work-card work-card--single-phone" href="{{ study.url }}" aria-label="{{ label }}"><div class="work-card__media" aria-hidden="true"><div class="work-card__mock phone">{% cardImage study.images[0], "", "(min-width: 1320px) 370px, (min-width: 641px) 30vw, calc(59.22vw - 68.22px)" %}</div></div><div class="work-card__text"><h3>{{ study.title }}</h3></div></a>
+{%- endif -%}
