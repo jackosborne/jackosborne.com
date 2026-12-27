@@ -86,6 +86,7 @@ const responsiveImageProfiles = {
   watch: [240, 480, 720, 960, 1296],
   wide: [480, 960, 1440, 2160],
   reading: [160, 320, 480, 660],
+  thumb: [160, 320],
   about: [480, 888, 1332, 1776],
   pechakucha: [400, 800, 1200, 1310],
   tickets: [320, 640, 960],
@@ -351,6 +352,29 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addNunjucksFilter("olderWriting", (items = [], currentUrl) => {
     const index = items.findIndex((item) => item.url === currentUrl);
     return index >= 0 && index < items.length - 1 ? items[index + 1] : null;
+  });
+
+  // "More from <product>" at the end of a case study: the other studies in
+  // its homepage group, in the order of src/_data/work.js. A study that isn't
+  // in the list uses its front-matter product to find a group.
+  eleventyConfig.addNunjucksFilter("workMore", (list = [], currentUrl, pages = [], fallbackProduct) => {
+    const current = list.find((entry) => entry.url === currentUrl);
+    const product = current ? current.product : fallbackProduct;
+    const items = list
+      .filter((entry) => product && entry.product === product && entry.url !== currentUrl)
+      .map((entry) => {
+        const match = pages.find((item) => item.url === entry.url);
+        return match
+          ? {
+              url: entry.url,
+              title: match.data.title,
+              description: match.data.metaDesc,
+              card: entry.card,
+            }
+          : null;
+      })
+      .filter(Boolean);
+    return { product, items };
   });
 
   eleventyConfig.addNunjucksFilter("readingTime", (value = "") => {
