@@ -353,23 +353,22 @@ module.exports = function (eleventyConfig) {
     return index >= 0 && index < items.length - 1 ? items[index + 1] : null;
   });
 
-  // Previous and Next case studies within the same product, in the order of
-  // src/_data/work.js. Links never cross into another product. Returns null
-  // for a study that isn't in the list.
-  eleventyConfig.addNunjucksFilter("workNeighbours", (list = [], currentUrl, pages = []) => {
+  // "More from <product>" at the end of a case study: the other studies in
+  // its homepage group, in the order of src/_data/work.js. A study that isn't
+  // in the list uses its front-matter product to find a group.
+  eleventyConfig.addNunjucksFilter("workMore", (list = [], currentUrl, pages = [], fallbackProduct) => {
     const current = list.find((entry) => entry.url === currentUrl);
-    if (!current) return null;
-    const order = list.filter((entry) => entry.product === current.product);
-    const index = order.findIndex((entry) => entry.url === currentUrl);
-    const withPage = (entry) => {
-      if (!entry) return null;
-      const match = pages.find((item) => item.url === entry.url);
-      return match ? { ...entry, title: match.data.title } : null;
-    };
-    return {
-      previous: withPage(order[index - 1]),
-      next: withPage(order[index + 1]),
-    };
+    const product = current ? current.product : fallbackProduct;
+    const items = list
+      .filter((entry) => product && entry.product === product && entry.url !== currentUrl)
+      .map((entry) => {
+        const match = pages.find((item) => item.url === entry.url);
+        return match
+          ? { url: entry.url, title: match.data.title, description: match.data.metaDesc }
+          : null;
+      })
+      .filter(Boolean);
+    return { product, items };
   });
 
   eleventyConfig.addNunjucksFilter("readingTime", (value = "") => {

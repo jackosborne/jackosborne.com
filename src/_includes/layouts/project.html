@@ -107,25 +107,24 @@
         {%- endif %}
       </div>
 
-      {#- Previous and Next follow the order in src/_data/work.js. -#}
-      {% set neighbours = work | workNeighbours(page.url, collections.all) %}
-      <nav class="post-pagination work-pagination" aria-label="More work">
-        {% if neighbours and neighbours.previous %}
-          <div class="post-pagination__item post-pagination__item--older">
-            <span>Previous</span>
-            <a href="{{ neighbours.previous.url }}">{{ neighbours.previous.title }}</a>
-          </div>
-        {% endif %}
-        <div class="post-pagination__item post-pagination__item--newer">
-          {% if neighbours and neighbours.next %}
-            <span>Next</span>
-            <a href="{{ neighbours.next.url }}">{{ neighbours.next.title }}</a>
-          {% else %}
-            <span>More work</span>
-            <a href="/">Back to all work</a>
-          {% endif %}
-        </div>
-      </nav>
+      {#- The other studies in this product's homepage group (src/_data/work.js). -#}
+      {% set more = work | workMore(page.url, collections.all, product) %}
+      <section class="work-more" aria-labelledby="work-more-heading">
+        <h2 class="work-more__heading" id="work-more-heading">{% if more.items.length %}More from {{ more.product }}{% else %}More work{% endif %}</h2>
+        {%- if more.items.length %}
+        <ul class="work-more__list">
+          {%- for item in more.items %}
+          <li>
+            <a href="{{ item.url }}">{{ item.title }}</a>
+            {%- if item.description %}
+            <p>{{ item.description }}</p>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        <p class="work-more__back"><a href="/">Back to all work</a></p>
+      </section>
     </div>
   </div>
 
