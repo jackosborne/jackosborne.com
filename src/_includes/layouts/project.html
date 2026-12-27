@@ -109,9 +109,9 @@
 
       {#- The other studies in this product's homepage group (src/_data/work.js). -#}
       {% set more = work | workMore(page.url, collections.all, product) %}
+      {%- if more.items.length %}
       <section class="work-more" aria-labelledby="work-more-heading">
-        <h2 class="work-more__heading" id="work-more-heading">{% if more.items.length %}More from {{ more.product }}{% else %}More work{% endif %}</h2>
-        {%- if more.items.length %}
+        <h2 class="work-more__heading" id="work-more-heading">More from {{ more.product }}</h2>
         <ul class="work-more__list">
           {%- asyncEach item in more.items %}
           <li>
@@ -127,9 +127,14 @@
           </li>
           {%- endeach %}
         </ul>
-        {%- endif %}
         <p class="work-more__back"><a href="/">Back to all work</a></p>
       </section>
+      {%- else %}
+      {#- Nothing else in this product: a single pill back to the homepage. #}
+      <nav class="work-more work-more--empty" aria-label="More work">
+        <a class="button-link" href="/">Back to all work</a>
+      </nav>
+      {%- endif %}
     </div>
   </div>
 

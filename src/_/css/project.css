@@ -637,6 +637,16 @@
 /* The whole row is one click target: the title link stretches over it. */
 #case-study .work-more__link {
   color: var(--color-ink);
+  text-decoration: none;
+}
+/* The title underlines while the row is hovered or the link has focus. */
+#case-study .work-more__link:focus-visible {
+  text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) {
+  #case-study .work-more__list li:hover .work-more__link {
+    text-decoration: underline;
+  }
 }
 #case-study .work-more__link::after {
   content: "";
@@ -709,4 +719,7 @@
 }
 #case-study .work-more:has(.work-more__list) .work-more__back {
   margin-top: var(--space-5);
+}
+#case-study .work-more--empty {
+  padding-top: var(--space-5);
 }
