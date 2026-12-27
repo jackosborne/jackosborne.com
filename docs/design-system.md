@@ -224,7 +224,7 @@ Use the system San Francisco family on Apple platforms. Everywhere else (Windows
 
 Use `--font-display` for display roles, `--font-base` for body and interface copy, and `--font-mono` only for genuinely monospaced content.
 
-Long-form reading text (everything inside `.prose`: case studies, blog posts, About, Work With Me) uses `--font-size-prose`, 17px, from 641px up, and the 16px base size on phones, where a larger size would leave too few words per line. Interface text (header, footer, buttons, labels, card text) stays at 16px, and utility text at 14px. Their canonical fallback stacks live in `tokens.css`.
+Long-form reading text (everything inside `.prose`: case studies, blog posts, About, Work With Me) uses `--font-size-prose`, 17px, from 641px up, and the 16px base size on phones, where a larger size would leave too few words per line. Interface text (header, footer, buttons, labels, card text) stays at 16px, and utility text at 14px. Inside `.prose`, `--prose-text` holds the current reading size, so a component that sets a smaller context (such as a figure) can return its own text to the reading size. Their canonical fallback stacks live in `tokens.css`.
 
 The site currently uses a deliberately light weight ladder. Large statements are regular rather than bold; supporting labels use medium weight.
 

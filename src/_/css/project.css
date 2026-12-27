@@ -285,7 +285,7 @@
     padding: 0;
   }
   #case-study .content-main figure blockquote p {
-    font-size: var(--font-size-base);
+    font-size: var(--prose-text);
     line-height: var(--line-height-base);
     font-style: italic;
   }
