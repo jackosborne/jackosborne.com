@@ -644,16 +644,14 @@ html.skip-entrance body#home main[role="main"] {
 
 @media (prefers-reduced-motion: reduce) {
   .work-card,
-  .work-card__text,
-  a.hero__cta {
+  .work-card__text {
     transition: none;
   }
 
   .work-card:not(.work-card--disabled):hover,
   .work-card:not(.work-card--disabled):focus-visible,
   .work-card:not(.work-card--disabled):active,
-  .work-card__text,
-  a.hero__cta:hover {
+  .work-card__text {
     transform: none;
   }
 }
