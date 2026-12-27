@@ -484,12 +484,12 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 
 ### Hover and press
 
-Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, animated case-study banners and the PechaKucha arrows.
+Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, animated case-study banners, the PechaKucha arrows and the buttons inside the floating bar.
 
 | | Fill on hover and focus | Scale when pressed | Duration |
 |---|---|---:|---:|
 | Large surface (card, banner) | `--color-stage` to `--color-stage-hover` | `--scale-surface-press` (0.99) | `--duration-base` |
-| Compact control (`.button-link`, PechaKucha arrows) | `--color-subtle-fill` to `--color-subtle-fill-hover` (stage tokens for the arrows) | `--scale-control-press` (0.97) | `--duration-fast` |
+| Compact control (`.button-link`, PechaKucha arrows, `.floating-bar__button`) | `--color-subtle-fill` to `--color-subtle-fill-hover` (stage tokens for the arrows; the floating bar keeps its own fills) | `--scale-control-press` (0.97) | `--duration-fast` |
 
 - Use `ease-in-out` for both, and `--duration-instant` on the way into the pressed state. The ratios differ because the same percentage moves a large card much further than a pill.
 - The hover fill is slightly darker in light mode and slightly lighter in dark mode.
@@ -656,11 +656,11 @@ Narration, the records picker, and ticket-year filters use the same `floatingBar
 - Spacing follows the narration player through `--floating-control-*`: 0.35rem glass inset and 0.85rem × 1.2rem button padding; at 720px and below use 0.25rem and 0.8rem × 1rem. All buttons retain a 2.75rem minimum height. Let labels determine their width.
 - Use `.floating-bar-dock` for sticky bottom placement on records and audio. Ticket filters remain in their page introduction and use `.floating-bar--scroll` with `.floating-bar__inner--scroll` for native horizontal scrolling. Do not add a second layer of toolbar padding.
 - Tickets adds a local overflow cue: keep the shell full-width and aligned to its content column. When all years cannot fit, adjust the inter-button gap to end the viewport halfway through the next year, choosing the nonnegative gap closest to the shared inset. Preserve the shared content-sized buttons, native scrolling and keyboard access. Recalculate spacing on container resizing and font readiness; do not add chevrons, fades or a scroll-hint animation. This behavior belongs only to the ticket page.
-- The ticket-filter shell does not scale on hover or press: it is a scroll viewport, not an action. Individual year buttons retain shared hover, pressed, focus and selected feedback.
+- The glass shell never moves, on any page. Its buttons use the shared compact-control response: colour on hover, `--scale-control-press` when pressed. The blue primary and selected fill darkens on hover in both themes, which keeps its white label readable.
 - Keep page-specific composition local: record selection feedback, audio icons/playback state, and ticket-filter placement. The record control remains a single compact row containing the content-sized pick action and, after selection, a “Clear” button with full-opacity ink text and a background mixing 50% semantic subtle fill with transparency (full subtle fill on pointer hover). Retain shared button padding and height; do not use an icon-only glass segment. Do not repeat the album title or collection count in the floating control.
 - Mark the chosen record with a semantic ink outline around its sleeve: white in dark mode and dark ink in light mode. Retain the full-opacity selected artwork, dimming of other albums and scroll-to-selection behavior. Do not add a Selected badge or blue selection border; blue remains scoped to the floating action buttons. Announce the artist, album and optional year through a separate polite status region. Clearing removes the outline and returns focus to the pick action. Keep the shell pill-shaped in both states at every width.
 - The optional progress layer uses `.floating-bar__progress`; narration retains its JS hook. Playback and random selection remain separate page behaviors.
-- Glass, shadow and blue-gradient buttons are scoped floating-control exceptions, not a general site accent or default prose button. Hover movement is gated to fine hover-capable pointers; reduced motion retains immediate state/color feedback.
+- Glass, shadow and blue-gradient buttons are scoped floating-control exceptions, not a general site accent or default prose button. Hover color is gated to fine hover-capable pointers; reduced motion drops the pressed scale and keeps immediate color feedback.
 
 ### Controls and interaction taxonomy
 
