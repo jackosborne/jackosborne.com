@@ -126,7 +126,7 @@
   --duration-slow: 420ms;
   --duration-entrance: 1000ms;
 
-  /* Pressed scale. Hover changes only the fill. Large surfaces (cards, banners)
+  /* Pressed scale. Hover changes only the fill. Large surfaces (cards)
      need a smaller change than compact controls. */
   --scale-surface-press: 0.99;
   --scale-control-press: 0.97;

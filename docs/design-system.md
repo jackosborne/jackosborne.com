@@ -484,17 +484,17 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 
 ### Hover and press
 
-Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, animated case-study banners, the PechaKucha arrows and the buttons inside the floating bar.
+Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, the play/pause button on case-study banners, the PechaKucha arrows and the buttons inside the floating bar.
 
 | | Fill on hover and focus | Scale when pressed | Duration |
 |---|---|---:|---:|
-| Large surface (card, banner) | `--color-stage` to `--color-stage-hover` | `--scale-surface-press` (0.99) | `--duration-base` |
+| Large surface (card) | `--color-stage` to `--color-stage-hover` | `--scale-surface-press` (0.99) | `--duration-base` |
 | Compact control (`.button-link`, PechaKucha arrows, `.floating-bar__button`) | `--color-subtle-fill` to `--color-subtle-fill-hover` (stage tokens for the arrows; the floating bar keeps its own fills) | `--scale-control-press` (0.97) | `--duration-fast` |
 
 - Use `ease-in-out` for both, and `--duration-instant` on the way into the pressed state. The ratios differ because the same percentage moves a large card much further than a pill.
 - The hover fill is slightly darker in light mode and slightly lighter in dark mode.
 - Touch gets the pressed state. Reduced motion keeps the fill change and drops the scaling.
-- When a whole surface is one click target, the surface responds. Do not give a control inside it a second hover state.
+- Case-study banners are the exception among large surfaces. The banner shifts its fill on hover but never scales, so attention stays on the artwork. Pressing anywhere on it scales only the play/pause button. Do not give that button a second hover state.
 
 ### Project hover and focus
 
@@ -615,7 +615,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Stage compositions | `.work-card--*` | `home.css` | The pattern library shares the Hypertrending, Website and Savewise card templates with the homepage and displays the selected card’s rendered HTML. |
 | Project label | `.work-card__text` | `home.css` | Linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, while remaining hidden at rest. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
 | Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline when a case study is unavailable; do not style it as an action or overlay it on project imagery. |
-| Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners share the large-surface hover and press response with `.work-card`. |
+| Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners share the stage hover fill with `.work-card` but never scale; only the play/pause button does. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
 | Blog supplement | `.post-details` | `style.css` | Always-visible editorial metadata with a divider, heading, and optional location, mood, and song rows. |
 | Metadata accordion | `.content-meta .acc` | `style.css` | Implemented for case-study metadata. |
@@ -745,7 +745,7 @@ From 1024px, leave 56px between the page introduction and opening banner or High
 
 Add a `highlights` list to case-study front matter with one entry per row. Full-width rows take `url` and `alt` directly and default to `width: full`. For a two-image row, set `width: half` and list the two slots under `images`, each with its own `url` and `alt`. Use `{}` for an empty slot in that list. Consecutive flat `width: half` entries from older drafts still pair from 1024px. The gallery follows the overview, uses the shared 1320px frame and 24px gaps, and stacks every image at full available width below 1024px. Use 16:9 stages for full-width entries and 4:3 stages for half-width entries, with 24px corners and artwork contained without cropping. Omit the `url` from an entry to preview an empty stage while preparing artwork. An empty or omitted list falls back to the banner.
 
-Case-study animated banners retain their 400ms image-sequence cadence and click-to-pause behavior. The whole banner is one click target and uses the shared large-surface hover and press response. Provide a 48px native play/pause button once the first image is ready, with an action label, decorative icons and visible keyboard focus. It uses the same `--color-white-glass` surface and ink as a card label, and has no separate hover state. With a mouse, it is hidden while the sequence plays and fades in when the banner is hovered. It stays visible on touch devices, on keyboard focus, and whenever the sequence is paused. Hide playback controls for a single image. Decode the currently selected responsive source before replacing a visible frame; retain the current frame on failure, and try subsequent frames. Use a sequential timer so decoding cannot overlap frame changes, suspend cycling in background tabs, and start paused when reduced motion is requested. Enabling reduced motion while viewing pauses playback; users can explicitly resume. Avoid forcing a compositor layer for every frame.
+Case-study animated banners retain their 400ms image-sequence cadence and click-to-pause behavior. The whole banner is one click target. It shifts its fill on hover and stays still when pressed; the play/pause button scales by `--scale-control-press` wherever the press lands. Provide a 48px native play/pause button once the first image is ready, with an action label, decorative icons and visible keyboard focus. It uses the same `--color-white-glass` surface and ink as a card label, and has no separate hover state. With a mouse, it is hidden while the sequence plays and fades in when the banner is hovered. It stays visible on touch devices, on keyboard focus, and whenever the sequence is paused. Hide playback controls for a single image. Decode the currently selected responsive source before replacing a visible frame; retain the current frame on failure, and try subsequent frames. Use a sequential timer so decoding cannot overlap frame changes, suspend cycling in background tabs, and start paused when reduced motion is requested. Enabling reduced motion while viewing pauses playback; users can explicitly resume. Avoid forcing a compositor layer for every frame.
 
 Inline media supports both flush artwork and explicit surfaces. Keep `.multi.row` and `.multi.col` for arrangement, including nested compositions. Apply `.media-surface` to an item that needs the neutral stage background, 8px corners, and clipping; row membership must not add that treatment implicitly. Existing `.bg` additionally supplies the shared subtle border, and `.padding` independently supplies an 8px inset. Preserve those distinctions when editing existing artwork: a surface does not automatically require padding, and flush artwork does not require an outer stage. Keep figure alignment, layout gaps, and captions consistent across treatments.
 

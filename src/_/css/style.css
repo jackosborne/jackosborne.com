@@ -1024,7 +1024,7 @@ body#case-study .article-prose h2 {
 }
 
 /* Hover changes only the fill; pressing settles the pill inward. Homepage cards
-   and case-study banners respond the same way. */
+   respond the same way. */
 .button-link:active {
   transform: scale(var(--scale-control-press));
   transition-duration: var(--duration-instant);
