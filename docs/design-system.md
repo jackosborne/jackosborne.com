@@ -31,6 +31,8 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--font-size-hero` | `clamp(2.125rem, 5vw, 3rem)` | — |
 | `--font-size-product-title` | `clamp(1.375rem, 2.4vw, 1.75rem)` | — |
 | `--font-size-card-label` | `1rem` | — |
+| `--font-size-prose` | `1.0625rem` | — |
+| `--font-size-lead` | `1.125rem` | — |
 | `--font-size-utility` | `0.875rem` | — |
 | `--line-height-xs` | `1.45` | — |
 | `--line-height-base` | `1.5` | — |
@@ -221,7 +223,9 @@ Dark mode follows the operating-system preference through `prefers-color-scheme:
 
 Use the system San Francisco family on Apple platforms. Everywhere else (Windows, Android, Linux), use self-hosted Inter, declared as `Inter Web` in `style.css`: Inter 4, Latin subset, one variable file with weight and optical-size axes, `font-display: swap`, and a `size-adjust` tuned so it sets close to San Francisco. Apple devices match the system font first and never download the file. An italic file covers real italics and only downloads on pages that use them. `Inter Fallback` is local Arial with metric overrides, so text keeps its layout while Inter loads; recalculate its values if Inter's `size-adjust` changes. Don't preload either file, because a preload would make Apple devices download it too. Helvetica Neue and Arial remain as last-resort fallbacks.
 
-Use `--font-display` for display roles, `--font-base` for body and interface copy, and `--font-mono` only for genuinely monospaced content. Their canonical fallback stacks live in `tokens.css`.
+Use `--font-display` for display roles, `--font-base` for body and interface copy, and `--font-mono` only for genuinely monospaced content.
+
+Long-form reading text (everything inside `.prose`: case studies, blog posts, About, Work With Me) uses `--font-size-prose`, 17px, from 641px up, and the 16px base size on phones, where a larger size would leave too few words per line. Lead text (page introductions, the About lead, a post's first paragraph and standalone case-study quotes) uses `--font-size-lead`: 18px on phones and 20px from 641px up, so it always sits clearly above the body. Interface text (header, footer, buttons, labels, card text) stays at 16px, and utility text at 14px. Inside `.prose`, `--prose-text` holds the current reading size, so a component that sets a smaller context (such as a figure) can return its own text to the reading size. Their canonical fallback stacks live in `tokens.css`.
 
 The site currently uses a deliberately light weight ladder. Large statements are regular rather than bold; supporting labels use medium weight.
 
@@ -242,7 +246,7 @@ Guidance:
 - Aim for 45–65 characters per line in reading copy. Product descriptions currently cap at `56ch`.
 - Preserve `text-wrap: pretty` on body copy and `text-wrap: balance` on H1–H4 (including the homepage hero) and figure captions, as progressive enhancement.
 - Dates, years, timelines and timers use `font-variant-numeric: tabular-nums` so figures align and live counters do not shift width.
-- Interior pages use one compact intro lockup: a 14px muted eyebrow directly above the H1 with no layout gap, followed by an optional 18–20px muted description separated by 16px. Blog metadata is the mobile exception: below 768px, leave 12px (`calc(var(--space-1) * 1.5)`) between the date/reading time and title. About’s opening paragraph uses the same description role when no description appears in the header.
+- Interior pages use one compact intro lockup: a 14px muted eyebrow directly above the H1 with no layout gap, followed by an optional `--font-size-lead` muted description (18px on phones, 20px from 641px) separated by 16px. Blog metadata is the mobile exception: below 768px, leave 12px (`calc(var(--space-1) * 1.5)`) between the date/reading time and title. About’s opening paragraph uses the same description role when no description appears in the header.
 - Long-form pages may use the introduction size for their first paragraph, but subsequent body copy returns to the 16px body role.
 - Dense, short-paragraph documents such as Work With Me use 20px medium-weight H2s so headings remain proportional to the surrounding copy.
 - Case-study figure captions use the 12px monospaced utility treatment at medium weight with normal tracking, echoing numbered section labels without competing with the imagery. A caption's muted secondary line remains normal weight.
@@ -372,7 +376,7 @@ song: ["Robert Palmer - Simply Irresistible", "https://example.com/song"]
 
 Numbered section labels and other small eyebrows use `<p class="section-label">`, not a heading, followed by their associated H2 or list. A label is not part of the document outline, so it must never skip heading levels (the page-introduction product eyebrow, “Footnotes” and the Work With Me table of contents use it too). In Markdown, leave a blank line after the label so the following H2 is still parsed as Markdown. On case studies, an H2 immediately following a label uses a single 16px top margin and drops its usual section `padding-top`, keeping the pair related without collapsing it into the tight page-introduction treatment. Lists and all other headings retain their standard spacing. The page-introduction eyebrow and H1 remain unchanged.
 
-Standalone prose blockquotes use the larger `--font-size-md` editorial treatment. On case studies, direct article blockquotes use the shared introduction’s fluid 18–20px scale with 1.5 line height, a 2px muted-ink left rule, and a 24px text inset. Their text mixes 85% muted ink with 15% primary ink for readable secondary emphasis. Keep the rule aligned to the reading column, omit extra bottom margin on the final paragraph, and retain the normal prose flow around the quotation. Blockquotes inside a `.quotes` review or testimonial grid use the regular body size and line height so several cards can be read together without competing with the surrounding case-study hierarchy. Cards stretch to the tallest item in each grid row. Text starts at the top and optional persona illustrations anchor at the bottom, separated from the text by at least 24px. Vertically stacked cards retain their natural height. Quote cards own their internal padding; generic prose-list spacing, including the last-item reset, does not apply inside `.quotes`.
+Standalone prose blockquotes use the larger `--font-size-md` editorial treatment. On case studies, direct article blockquotes use the shared `--font-size-lead` size (18px on phones, 20px from 641px) with 1.5 line height, a 2px muted-ink left rule, and a 24px text inset. Their text mixes 85% muted ink with 15% primary ink for readable secondary emphasis. Keep the rule aligned to the reading column, omit extra bottom margin on the final paragraph, and retain the normal prose flow around the quotation. Blockquotes inside a `.quotes` review or testimonial grid use the regular body size and line height so several cards can be read together without competing with the surrounding case-study hierarchy. Cards stretch to the tallest item in each grid row. Text starts at the top and optional persona illustrations anchor at the bottom, separated from the text by at least 24px. Vertically stacked cards retain their natural height. Quote cards own their internal padding; generic prose-list spacing, including the last-item reset, does not apply inside `.quotes`.
 
 Collection grids align comparable objects to a common baseline when practical. Reading covers align to the bottom edge of each grid row while captions flow below; natural cover proportions are preserved.
 
