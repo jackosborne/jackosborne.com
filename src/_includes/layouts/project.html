@@ -108,7 +108,7 @@
       </div>
 
       {#- The other studies in this product's homepage group (src/_data/work.js). -#}
-      {% set more = work | workMore(page.url, collections.all, product) %}
+      {% set more = work.studies | workMore(page.url, collections.all, product) %}
       {%- if more.items.length %}
       <section class="work-more" aria-labelledby="work-more-heading">
         <h2 class="work-more__heading" id="work-more-heading">More case studies from {{ more.product }}</h2>

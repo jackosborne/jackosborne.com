@@ -368,13 +368,16 @@
           <button type="button" aria-pressed="false" data-pattern-stage="split">Split stage</button>
         </fieldset>
         <div class="pattern-project-stage" data-pattern-project-stage="phone">
-          {% include "partials/project-hypertrending.html" %}
+          {% set study = work.studies | workStudy("/work/foursquare/labs/hypertrending/") %}
+          {% include "partials/work-card.html" %}
         </div>
         <div class="pattern-project-stage" data-pattern-project-stage="laptop" hidden>
-          {% include "partials/project-website.html" %}
+          {% set study = work.studies | workStudy("/work/foursquare/swarm/website/") %}
+          {% include "partials/work-card.html" %}
         </div>
         <div class="pattern-project-stage" data-pattern-project-stage="split" hidden>
-          {% include "partials/project-savewise.html" %}
+          {% set study = work.studies | workStudy("/work/freelance/savewise/") %}
+          {% include "partials/work-card.html" %}
         </div>
         <div class="pattern-code" data-pattern-code data-project-code hidden>
           <div class="pattern-code__bar"><span>HTML</span><button type="button" data-copy-code>Copy</button></div>

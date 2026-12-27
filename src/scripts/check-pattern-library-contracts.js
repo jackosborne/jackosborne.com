@@ -59,27 +59,31 @@ required.push(
   ["patternScript", "applyColorTheme"],
 );
 
-for (const [stage, project, modifier] of [
-  ["phone", "hypertrending", "single-phone"],
-  ["laptop", "website", "wide-browser"],
-  ["split", "savewise", "split-stage"],
+// Homepage cards and the Pattern Library stage specimens share one partial,
+// fed by src/_data/work.js.
+const cardInclude = '{% include "partials/work-card.html" %}';
+sources.card = read("src/_includes/partials/work-card.html");
+required.push(
+  ["homepage", cardInclude],
+  ["layout", cardInclude],
+  ["card", 'href="{{ study.url }}"'],
+  ["card", 'aria-label="{{ label }}"'],
+  ["card", 'class="work-card__media" aria-hidden="true"'],
+  ["card", "{% cardImage "],
+  ["card", 'class="work-card__text"><h3>'],
+  ["card", 'class="work-card__composition"'],
+);
+for (const [stage, url, modifier] of [
+  ["phone", "/work/foursquare/labs/hypertrending/", "single-phone"],
+  ["laptop", "/work/foursquare/swarm/website/", "wide-browser"],
+  ["split", "/work/freelance/savewise/", "split-stage"],
 ]) {
-  const partial = `partials/project-${project}.html`;
-  const include = `{% include "${partial}" %}`;
-  sources[project] = read(`src/_includes/${partial}`);
   required.push(
-    ["homepage", include],
-    ["layout", include],
     ["layout", `data-pattern-project-stage="${stage}"`],
-    [project, `<a class="work-card work-card--${modifier}`],
-    [project, 'href="/work/'],
-    [project, 'aria-label="View '],
-    [project, 'class="work-card__media" aria-hidden="true"'],
-    [project, "{% cardImage "],
-    [project, 'class="work-card__text"><h3>'],
+    ["layout", `workStudy("${url}")`],
+    ["card", `<a class="work-card work-card--${modifier}`],
   );
 }
-required.push(["savewise", 'class="work-card__composition"']);
 
 const missing = required.filter(([source, fragment]) =>
   !sources[source].includes(fragment),
@@ -87,9 +91,7 @@ const missing = required.filter(([source, fragment]) =>
 
 const forbidden = [
   ["layout", /work-card__stage/],
-  ...["hypertrending", "website", "savewise"].map((project) =>
-    [project, /work-card--disabled|work-card__mock--placeholder/],
-  ),
+  ["card", /work-card--disabled|work-card__mock--placeholder/],
   ["pattern", /\.pattern-table\s*\{/],
   ["pattern", /\.pattern-figure\b/],
   ["pattern", /\.pattern-type-(?:hero|section|supporting|utility)\b/],
