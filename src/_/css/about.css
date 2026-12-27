@@ -4,7 +4,7 @@ body#about .bio p {
 
 body#about .bio > p:first-child {
   color: var(--color-ink-muted);
-  font-size: clamp(1.125rem, 1.5vw, var(--font-size-md));
+  font-size: var(--font-size-lead);
   line-height: var(--line-height-base);
 }
 

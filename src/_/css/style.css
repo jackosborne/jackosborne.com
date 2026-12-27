@@ -741,7 +741,7 @@ main[role="main"] header {
 
 .page-intro__description {
   color: var(--color-ink-muted);
-  font-size: clamp(1.125rem, 1.5vw, var(--font-size-md));
+  font-size: var(--font-size-lead);
   line-height: var(--line-height-base);
   margin: var(--space-2) 0 0;
   max-width: 42rem;
@@ -790,6 +790,17 @@ main[role="main"] header {
 @media (min-width: 641px) {
   .prose {
     --prose-text: var(--font-size-prose);
+  }
+}
+
+/* Lead text (page intros, the About lead, a post's first paragraph and
+   standalone case-study quotes) steps up at the same breakpoint as prose,
+   so it always sits clearly above the body: 18/16 on phones, 20/17 above.
+   The override lives here because tokens.css holds only the light and dark
+   :root blocks. */
+@media (min-width: 641px) {
+  :root {
+    --font-size-lead: var(--font-size-md);
   }
 }
 
@@ -948,7 +959,7 @@ main[role="main"] header {
 
 .article-prose > p:first-of-type {
   color: var(--color-ink-muted);
-  font-size: clamp(1.125rem, 1.5vw, var(--font-size-md));
+  font-size: var(--font-size-lead);
   line-height: var(--line-height-base);
 }
 
