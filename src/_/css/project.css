@@ -32,26 +32,11 @@
     margin-bottom: var(--project-chapter-space);
   }
   
-  /* The whole banner plays and pauses, but it never moves, so attention stays on
-     the artwork. Its fill shifts on hover and only the control scales on press,
-     wherever the press lands. */
+  /* The whole banner plays and pauses, but it never moves or changes colour, so
+     attention stays on the artwork. Only the control responds: its fill shifts on
+     hover and it scales on press, wherever on the banner the pointer is. */
   #case-study .banner.has-controls {
     cursor: pointer;
-    transition: background-color var(--duration-base) ease-in-out;
-  }
-
-  #case-study .banner.has-controls:has(:focus-visible) {
-    background-color: var(--color-stage-hover);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    #case-study .banner.has-controls:hover {
-      background-color: var(--color-stage-hover);
-    }
-  }
-
-  #case-study .banner.has-controls:active {
-    background-color: var(--color-stage-hover);
   }
   
   #case-study .banner .banner-container {
@@ -73,9 +58,13 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--color-white-glass);
+    /* The .button-link fill, made opaque because artwork can sit behind it. */
+    background: color-mix(in srgb, var(--color-ink) 8%, var(--color-stage));
     cursor: pointer;
-    transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease-in-out;
+    transition:
+      opacity var(--duration-fast) ease,
+      background-color var(--duration-fast) ease-in-out,
+      transform var(--duration-fast) ease-in-out;
   }
   
   #case-study .banner .banner-controls[hidden] {
@@ -94,6 +83,17 @@
   #case-study .banner .banner-controls:focus-visible {
     outline: var(--focus-ring-width) solid var(--color-focus);
     outline-offset: var(--focus-ring-offset);
+  }
+
+  #case-study .banner .banner-controls:focus-visible,
+  #case-study .banner.has-controls:active .banner-controls {
+    background: color-mix(in srgb, var(--color-ink) 15%, var(--color-stage));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #case-study .banner.has-controls:hover .banner-controls {
+      background: color-mix(in srgb, var(--color-ink) 15%, var(--color-stage));
+    }
   }
 
   /* The second selector covers Space, which does not activate the banner. */
