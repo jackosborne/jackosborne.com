@@ -776,9 +776,18 @@ main[role="main"] header {
   color: var(--color-ink-muted);
 }
 
-/* Shared long-form content */
+/* Shared long-form content. Reading text is a step larger than interface
+   text on wider screens; phones keep the base size so lines stay long
+   enough to read comfortably. */
 .prose {
   --prose-flow: var(--space-3);
+  font-size: var(--font-size-base);
+}
+
+@media (min-width: 641px) {
+  .prose {
+    font-size: var(--font-size-prose);
+  }
 }
 
 .prose > * + * {

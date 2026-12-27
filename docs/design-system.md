@@ -31,6 +31,7 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--font-size-hero` | `clamp(2.125rem, 5vw, 3rem)` | — |
 | `--font-size-product-title` | `clamp(1.375rem, 2.4vw, 1.75rem)` | — |
 | `--font-size-card-label` | `1rem` | — |
+| `--font-size-prose` | `1.0625rem` | — |
 | `--font-size-utility` | `0.875rem` | — |
 | `--line-height-xs` | `1.45` | — |
 | `--line-height-base` | `1.5` | — |
@@ -221,7 +222,9 @@ Dark mode follows the operating-system preference through `prefers-color-scheme:
 
 Use the system San Francisco family on Apple platforms. Everywhere else (Windows, Android, Linux), use self-hosted Inter, declared as `Inter Web` in `style.css`: Inter 4, Latin subset, one variable file with weight and optical-size axes, `font-display: swap`, and a `size-adjust` tuned so it sets close to San Francisco. Apple devices match the system font first and never download the file. An italic file covers real italics and only downloads on pages that use them. `Inter Fallback` is local Arial with metric overrides, so text keeps its layout while Inter loads; recalculate its values if Inter's `size-adjust` changes. Don't preload either file, because a preload would make Apple devices download it too. Helvetica Neue and Arial remain as last-resort fallbacks.
 
-Use `--font-display` for display roles, `--font-base` for body and interface copy, and `--font-mono` only for genuinely monospaced content. Their canonical fallback stacks live in `tokens.css`.
+Use `--font-display` for display roles, `--font-base` for body and interface copy, and `--font-mono` only for genuinely monospaced content.
+
+Long-form reading text (everything inside `.prose`: case studies, blog posts, About, Work With Me) uses `--font-size-prose`, 17px, from 641px up, and the 16px base size on phones, where a larger size would leave too few words per line. Interface text (header, footer, buttons, labels, card text) stays at 16px, and utility text at 14px. Their canonical fallback stacks live in `tokens.css`.
 
 The site currently uses a deliberately light weight ladder. Large statements are regular rather than bold; supporting labels use medium weight.
 
