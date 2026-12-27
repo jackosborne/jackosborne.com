@@ -279,7 +279,7 @@ a.work-card:visited {
 .work-card:not(.work-card--disabled):active,
 .work-card:not(.work-card--disabled):focus-visible {
   color: var(--color-ink);
-  background: color-mix(in srgb, var(--color-stage), #000 var(--surface-darken));
+  background: var(--color-stage-hover);
   text-decoration: none;
 }
 
@@ -386,22 +386,22 @@ a.work-card:visited {
   transition-delay: 80ms;
 }
 
-.work-card:not(.work-card--disabled):focus-visible {
-  transform: scale(.99);
-}
-
 @media (hover: hover) {
   .work-card:not(.work-card--disabled):hover {
     color: var(--color-ink);
-    background: color-mix(in srgb, var(--color-stage), #000 var(--surface-darken));
+    background: var(--color-stage-hover);
     text-decoration: none;
-    transform: scale(.99);
   }
 
   .work-card:not(.work-card--disabled):hover .work-card__text {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.work-card:not(.work-card--disabled):active {
+  transform: scale(var(--scale-surface-press));
+  transition-duration: var(--duration-instant);
 }
 
 .work-card:not(.work-card--disabled):focus-visible .work-card__text {
@@ -634,22 +634,12 @@ html.skip-entrance body#home main[role="main"] {
 
 }
 
-/* Touch uses native link navigation with immediate pressed feedback. */
-@media (hover: none) {
-  .work-card:not(.work-card--disabled):active {
-    transform: scale(.99);
-    transition-duration: var(--duration-instant);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .work-card,
   .work-card__text {
     transition: none;
   }
 
-  .work-card:not(.work-card--disabled):hover,
-  .work-card:not(.work-card--disabled):focus-visible,
   .work-card:not(.work-card--disabled):active,
   .work-card__text {
     transform: none;

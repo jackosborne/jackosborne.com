@@ -104,13 +104,14 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--duration-base` | `300ms` | — |
 | `--duration-slow` | `420ms` | — |
 | `--duration-entrance` | `1000ms` | — |
+| `--scale-surface-press` | `0.99` | — |
+| `--scale-control-press` | `0.97` | — |
 | `--audio-blur` | `12px` | — |
 | `--audio-sat` | `1.35` | `1.2` |
 | `--audio-bright` | `1.05` | `0.95` |
 | `--audio-fill` | `color-mix(in oklab, canvas 24%, transparent)` | `color-mix(in oklab, canvasText 14%, transparent)` |
 | `--audio-milk` | `color-mix(in oklab, canvas 16%, transparent)` | `color-mix(in oklab, canvasText 10%, transparent)` |
 | `--audio-stroke` | `color-mix(in oklab, canvasText 8%, transparent)` | `color-mix(in oklab, canvasText 40%, transparent)` |
-| `--surface-darken` | `4%` | `16%` |
 <!-- DESIGN-TOKENS:END -->
 
 ## Design intent
@@ -316,7 +317,7 @@ The header uses the same centered `40rem` reading column as editorial content, w
 
 The hero is a centered personal statement, not a product-marketing masthead. It spans the grid, caps its line length at roughly `32ch`, and uses regular-weight display type.
 
-The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. On hover, the background darkens and the pill scales to `0.98`, both over 200ms with `ease-in-out`. Keep the control flat; it does not need elevation or a shadow.
+The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. It follows the shared [hover and press](#hover-and-press) response for compact controls. Keep the control flat; it does not need elevation or a shadow.
 
 The hero’s bottom spacing uses the homepage section spacing (96px, increasing to 128px on desktop), followed by the product header’s existing inset; avoid adding a second decorative spacer. Mobile retains its 112px hero bottom spacing.
 
@@ -481,15 +482,28 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 - Use the existing expressive ease: `cubic-bezier(.16, 1, .3, 1)`.
 - Run entrance motion only above 640px and only when reduced motion is not requested.
 
+### Hover and press
+
+Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, the play/pause button on case-study banners, the PechaKucha arrows and the buttons inside the floating bar.
+
+| | Fill on hover and focus | Scale when pressed | Duration |
+|---|---|---:|---:|
+| Large surface (card) | `--color-stage` to `--color-stage-hover` | `--scale-surface-press` (0.99) | `--duration-base` |
+| Compact control (`.button-link`, PechaKucha arrows, `.floating-bar__button`) | `--color-subtle-fill` to `--color-subtle-fill-hover` (stage tokens for the arrows; the floating bar keeps its own fills) | `--scale-control-press` (0.97) | `--duration-fast` |
+
+- Use `ease-in-out` for both, and `--duration-instant` on the way into the pressed state. The ratios differ because the same percentage moves a large card much further than a pill.
+- The hover fill is slightly darker in light mode and slightly lighter in dark mode.
+- Touch gets the pressed state. Reduced motion keeps the fill change and drops the scaling.
+- Case-study banners are the exception among large surfaces. The banner never changes colour or scales, so attention stays on the artwork. Only the play/pause button responds: hovering anywhere on the banner strengthens its fill, and pressing anywhere scales it. Do not add a separate state for hovering the button itself.
+
 ### Project hover and focus
 
-- Darken the neutral project stage by about 4%.
-- On hover or keyboard focus, scale the entire card to `0.99` and transition its background color together over 300ms using `ease-in-out`. Keep artwork fixed relative to the card.
-- Hover-capable pointers and keyboard focus reveal the bottom-left project label with a 4px upward entrance. Touch cards retain native single-tap navigation and use background darkening plus a subtle 0.99 whole-card scale while pressed; do not require a first tap to reveal a label.
+- Cards use the large-surface response above. Keep artwork fixed relative to the card.
+- Hover-capable pointers and keyboard focus reveal the bottom-left project label with a 4px upward entrance. Touch cards retain native single-tap navigation and use the shared pressed state; do not require a first tap to reveal a label.
 - Keyboard focus uses a 3px dark outline with a 6px offset.
 - Disabled/coming-soon projects do not scale or reveal a project label; they may show a persistent muted status pill.
 
-Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress card scaling, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
+Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress the pressed scale, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
 
 ### Scroll response
 
@@ -597,11 +611,11 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Topographic reveal | `.topography-trigger`, `.topography-map` | `home.css` | Implemented for the homepage location text. Keep it specific to the homepage. |
 | Career/product group | `.product`, `.product__header` | `home.css` | Implemented; homepage-specific until another page demonstrates reuse. |
 | Homepage project grid | `.product__projects` | `home.css` | Implemented as a responsive one/two-column composition within the 1320px homepage container. |
-| Homepage project stage | `.work-card` | `home.css` | Linked cards use responsive project imagery. The entire card scales to `0.99` on hover or keyboard focus. |
+| Homepage project stage | `.work-card` | `home.css` | Linked cards use responsive project imagery. The entire card uses the shared large-surface hover and press response. |
 | Stage compositions | `.work-card--*` | `home.css` | The pattern library shares the Hypertrending, Website and Savewise card templates with the homepage and displays the selected card’s rendered HTML. |
 | Project label | `.work-card__text` | `home.css` | Linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, while remaining hidden at rest. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
 | Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline when a case study is unavailable; do not style it as an action or overlay it on project imagery. |
-| Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. |
+| Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners never change colour or scale; only the play/pause button responds. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
 | Blog supplement | `.post-details` | `style.css` | Always-visible editorial metadata with a divider, heading, and optional location, mood, and song rows. |
 | Metadata accordion | `.content-meta .acc` | `style.css` | Implemented for case-study metadata. |
@@ -642,11 +656,11 @@ Narration, the records picker, and ticket-year filters use the same `floatingBar
 - Spacing follows the narration player through `--floating-control-*`: 0.35rem glass inset and 0.85rem × 1.2rem button padding; at 720px and below use 0.25rem and 0.8rem × 1rem. All buttons retain a 2.75rem minimum height. Let labels determine their width.
 - Use `.floating-bar-dock` for sticky bottom placement on records and audio. Ticket filters remain in their page introduction and use `.floating-bar--scroll` with `.floating-bar__inner--scroll` for native horizontal scrolling. Do not add a second layer of toolbar padding.
 - Tickets adds a local overflow cue: keep the shell full-width and aligned to its content column. When all years cannot fit, adjust the inter-button gap to end the viewport halfway through the next year, choosing the nonnegative gap closest to the shared inset. Preserve the shared content-sized buttons, native scrolling and keyboard access. Recalculate spacing on container resizing and font readiness; do not add chevrons, fades or a scroll-hint animation. This behavior belongs only to the ticket page.
-- The ticket-filter shell does not scale on hover or press: it is a scroll viewport, not an action. Individual year buttons retain shared hover, pressed, focus and selected feedback.
+- The glass shell never moves, on any page. Its buttons use the shared compact-control response: colour on hover, `--scale-control-press` when pressed. The blue primary and selected fill darkens on hover in both themes, which keeps its white label readable.
 - Keep page-specific composition local: record selection feedback, audio icons/playback state, and ticket-filter placement. The record control remains a single compact row containing the content-sized pick action and, after selection, a “Clear” button with full-opacity ink text and a background mixing 50% semantic subtle fill with transparency (full subtle fill on pointer hover). Retain shared button padding and height; do not use an icon-only glass segment. Do not repeat the album title or collection count in the floating control.
 - Mark the chosen record with a semantic ink outline around its sleeve: white in dark mode and dark ink in light mode. Retain the full-opacity selected artwork, dimming of other albums and scroll-to-selection behavior. Do not add a Selected badge or blue selection border; blue remains scoped to the floating action buttons. Announce the artist, album and optional year through a separate polite status region. Clearing removes the outline and returns focus to the pick action. Keep the shell pill-shaped in both states at every width.
 - The optional progress layer uses `.floating-bar__progress`; narration retains its JS hook. Playback and random selection remain separate page behaviors.
-- Glass, shadow and blue-gradient buttons are scoped floating-control exceptions, not a general site accent or default prose button. Hover movement is gated to fine hover-capable pointers; reduced motion retains immediate state/color feedback.
+- Glass, shadow and blue-gradient buttons are scoped floating-control exceptions, not a general site accent or default prose button. Hover color is gated to fine hover-capable pointers; reduced motion drops the pressed scale and keeps immediate color feedback.
 
 ### Controls and interaction taxonomy
 
@@ -656,9 +670,9 @@ Narration, the records picker, and ticket-year filters use the same `floatingBar
 - New controls require default, hover, active, focus-visible, and disabled states where applicable.
 - Shared disabled controls use the native `disabled` attribute (or `aria-disabled="true"` when native disabling is unavailable), retain their semantics, use a not-allowed cursor, and reduce to 45% opacity.
 - Ticket triggers are semantic button wrappers around the ticket artwork only, not a reusable visual button. The reverse-side details are a sibling of the trigger, connected with `aria-controls` and kept `inert` while closed, so the full-scan link is never nested inside the button or reachable when hidden. Closing details that contain focus returns focus to the trigger.
-- `.button-link` lifts on hover only for fine hover-capable pointers and settles to `scale(0.98)` immediately when pressed; reduced motion keeps the color change without movement.
+- `.button-link` uses the shared compact-control hover and press response; reduced motion keeps the color change without movement.
 - Extra-wide ticket scans use the local `.ticket--wide` variant, which contains the full artwork inside a `3 / 2` surface so the card remains usable within the masonry archive and has sufficient depth for its reverse-side details.
-- Slider buttons are compact circular controls local to PechaKucha.
+- Slider buttons are compact circular controls local to PechaKucha. They and the presentation-mode buttons use the shared compact-control hover and press response; a disabled arrow does not respond.
 - The blue floating-control gradient is a scoped exception, not permission to introduce blue throughout shared navigation or calls to action.
 
 ### State conventions
@@ -731,7 +745,7 @@ From 1024px, leave 56px between the page introduction and opening banner or High
 
 Add a `highlights` list to case-study front matter with one entry per row. Full-width rows take `url` and `alt` directly and default to `width: full`. For a two-image row, set `width: half` and list the two slots under `images`, each with its own `url` and `alt`. Use `{}` for an empty slot in that list. Consecutive flat `width: half` entries from older drafts still pair from 1024px. The gallery follows the overview, uses the shared 1320px frame and 24px gaps, and stacks every image at full available width below 1024px. Use 16:9 stages for full-width entries and 4:3 stages for half-width entries, with 24px corners and artwork contained without cropping. Omit the `url` from an entry to preview an empty stage while preparing artwork. An empty or omitted list falls back to the banner.
 
-Case-study animated banners retain their 400ms image-sequence cadence and click-to-pause behavior. Provide an always-visible 48px native play/pause button once the first image is ready, with an action label, decorative icons, visible keyboard focus, and hover/pressed feedback. Hide playback controls for a single image. Decode the currently selected responsive source before replacing a visible frame; retain the current frame on failure, and try subsequent frames. Use a sequential timer so decoding cannot overlap frame changes, suspend cycling in background tabs, and start paused when reduced motion is requested. Enabling reduced motion while viewing pauses playback; users can explicitly resume. Avoid forcing a compositor layer for every frame.
+Case-study animated banners retain their 400ms image-sequence cadence and click-to-pause behavior. The whole banner is one click target. The banner itself never changes; the play/pause button shifts its fill when the banner is hovered and scales by `--scale-control-press` wherever the press lands. Provide a 48px native play/pause button once the first image is ready, with an action label, decorative icons and visible keyboard focus. Its fill mixes `--color-ink` into `--color-stage`, 8% at rest and 15% on hover or focus, which reads like `.button-link` but stays opaque over artwork. With a mouse, it is hidden while the sequence plays and fades in when the banner is hovered. It stays visible on touch devices, on keyboard focus, and whenever the sequence is paused. Hide playback controls for a single image. Decode the currently selected responsive source before replacing a visible frame; retain the current frame on failure, and try subsequent frames. Use a sequential timer so decoding cannot overlap frame changes, suspend cycling in background tabs, and start paused when reduced motion is requested. Enabling reduced motion while viewing pauses playback; users can explicitly resume. Avoid forcing a compositor layer for every frame.
 
 Inline media supports both flush artwork and explicit surfaces. Keep `.multi.row` and `.multi.col` for arrangement, including nested compositions. Apply `.media-surface` to an item that needs the neutral stage background, 8px corners, and clipping; row membership must not add that treatment implicitly. Existing `.bg` additionally supplies the shared subtle border, and `.padding` independently supplies an 8px inset. Preserve those distinctions when editing existing artwork: a surface does not automatically require padding, and flush artwork does not require an outer stage. Keep figure alignment, layout gaps, and captions consistent across treatments.
 

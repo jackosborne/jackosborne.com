@@ -32,7 +32,10 @@
     margin-bottom: var(--project-chapter-space);
   }
   
-  #case-study .banner.has-controls:hover {
+  /* The whole banner plays and pauses, but it never moves or changes colour, so
+     attention stays on the artwork. Only the control responds: its fill shifts on
+     hover and it scales on press, wherever on the banner the pointer is. */
+  #case-study .banner.has-controls {
     cursor: pointer;
   }
   
@@ -55,16 +58,26 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--color-ink-muted);
+    /* The .button-link fill, made opaque because artwork can sit behind it. */
+    background: color-mix(in srgb, var(--color-ink) 8%, var(--color-stage));
     cursor: pointer;
+    transition:
+      opacity var(--duration-fast) ease,
+      background-color var(--duration-fast) ease-in-out,
+      transform var(--duration-fast) ease-in-out;
   }
   
   #case-study .banner .banner-controls[hidden] {
     display: none;
   }
 
-  #case-study .banner .banner-controls:hover {
-    background: var(--color-ink);
+  /* With a mouse, the control stays out of the way while the sequence plays and
+     appears on hover, like a card label. Touch, keyboard focus and a paused
+     sequence always show it. */
+  @media (hover: hover) and (pointer: fine) {
+    #case-study .banner:not(:hover) .banner-controls.playing:not(:focus-visible) {
+      opacity: 0;
+    }
   }
 
   #case-study .banner .banner-controls:focus-visible {
@@ -72,8 +85,24 @@
     outline-offset: var(--focus-ring-offset);
   }
 
-  #case-study .banner .banner-controls:active {
-    transform: scale(0.96);
+  #case-study .banner .banner-controls:focus-visible,
+  #case-study .banner.has-controls:active .banner-controls {
+    background: color-mix(in srgb, var(--color-ink) 15%, var(--color-stage));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #case-study .banner.has-controls:hover .banner-controls {
+      background: color-mix(in srgb, var(--color-ink) 15%, var(--color-stage));
+    }
+  }
+
+  /* The second selector covers Space, which does not activate the banner. */
+  @media (prefers-reduced-motion: no-preference) {
+    #case-study .banner.has-controls:active .banner-controls,
+    #case-study .banner.has-controls .banner-controls:active {
+      transform: scale(var(--scale-control-press));
+      transition-duration: var(--duration-instant);
+    }
   }
   
   .banner-controls .icon {

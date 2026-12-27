@@ -126,6 +126,11 @@
   --duration-slow: 420ms;
   --duration-entrance: 1000ms;
 
+  /* Pressed scale. Hover changes only the fill. Large surfaces (cards)
+     need a smaller change than compact controls. */
+  --scale-surface-press: 0.99;
+  --scale-control-press: 0.97;
+
   /* Specialized effects retained from the existing site */
   --audio-blur: 12px;
   --audio-sat: 1.35;
@@ -133,7 +138,6 @@
   --audio-fill: color-mix(in oklab, canvas 24%, transparent);
   --audio-milk: color-mix(in oklab, canvas 16%, transparent);
   --audio-stroke: color-mix(in oklab, canvasText 8%, transparent);
-  --surface-darken: 4%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -156,7 +160,6 @@
     --color-callout-bg: #3a3424;
     --color-callout-text: #e8d9b0;
     --color-callout-icon: #ffb703;
-    --surface-darken: 16%;
     --audio-sat: 1.2;
     --audio-bright: 0.95;
     --audio-fill: color-mix(in oklab, canvasText 14%, transparent);

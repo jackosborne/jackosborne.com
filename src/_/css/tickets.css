@@ -299,9 +299,6 @@ body#tickets .ticket-card__media img {
 
 .tickets-filterbar-wrap .floating-bar {
   width: 100%;
-  /* The shell is a scroll viewport; only individual year buttons press. */
-  transform: none;
-  transition: none;
 }
 
 .tickets-filterbar-wrap .floating-bar__inner {
