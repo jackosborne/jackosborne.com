@@ -11,10 +11,11 @@
 #case-study .content-meta ul li:before {
   display: none !important;
 }
+/* Inline comma and ordinary space: the line can only break after the comma,
+   so a line never starts with a stray comma. */
 #case-study .content-meta ul li:after {
-  display: inline-block;
   color: var(--color-ink-muted);
-  content: ",\00a0"; /* comma + NBSP */
+  content: ", ";
 }
 #case-study .content-meta ul li:last-child:after {
   content: "";
@@ -429,12 +430,16 @@
     stroke: var(--brand-color);
   }
   
-  /* Footnotes */
+  /* Footnotes. line-height: 0 keeps the raised number from pushing its line
+     further from the line above. */
+  #case-study .content-main p sup {
+    line-height: 0;
+  }
   #case-study .content-main p sup a {
     padding: 0 1px;
     text-decoration: none;
     font-size: var(--font-size-sm);
-    line-height: var(--line-height-display);
+    line-height: 0;
     font-family: var(--font-mono);
   }
   #case-study .content-main .section-label:has(+ ol#footnotes) {
