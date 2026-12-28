@@ -5,6 +5,8 @@ product: Foursquare Labs
 shortcode: Foursquare / Labs
 overview: Using anonymised data gathered from our existing app users, we sought to create a dynamic and immersive experience for attendees of the two-week technology segment of the SXSW festival in Austin, Texas, to discover the city. This innovative showcase paid homage to Foursquare's legacy in location-based services while inviting users to witness how our technology transforms real-time data into meaningful insights, enriching their exploration of Austin.
 tags: ["casestudy", "fsqlabs"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/labs/hypertrending/banner/phone1.png
     alt: text

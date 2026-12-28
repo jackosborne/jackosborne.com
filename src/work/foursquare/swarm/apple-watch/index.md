@@ -5,6 +5,8 @@ product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: A streamlined version of Swarm for those who live constantly on the go. By focusing on essential actions, the Apple Watch app offers quicker check‐ins while keeping more detailed features on the mobile app for when users need greater control.
 tags: ["casestudy", "fsqswarm"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/swarm/apple-watch/banner/watch1.png
     alt: text

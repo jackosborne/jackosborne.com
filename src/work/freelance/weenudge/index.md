@@ -5,6 +5,8 @@ metaDesc: "How Paddy Donnelly and I built Wee Nudge to help designers and develo
 #shortcode: Freelance
 overview: Wee Nudge was a small, practical resource designed to help designers and developers explain commonly misunderstood concepts to clients. By curating clear, well-written articles around industry grey areas, it gave practitioners a simple way to redirect difficult conversations towards shared understanding rather than repeated justification.
 tags: ["casestudy", "freelance"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/freelance/weenudge/banner/desktop1.png
     alt: text

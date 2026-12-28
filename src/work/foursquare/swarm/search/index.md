@@ -5,6 +5,8 @@ product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: Scattered across three separate views, users found themselves navigating a labyrinth of searches to uncover their activity and that of their friends. Over time, Swarm's search experience had become increasingly fragmented, leaving users frustrated and unsure where to find what they were looking for.
 tags: ["casestudy", "fsqswarm"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/swarm/search/banner/phone1.png
     alt: text

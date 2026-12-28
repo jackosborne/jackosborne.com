@@ -5,6 +5,8 @@ product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: Concise insights that enrich your check‐in experience by revealing intriguing details about you and the places you visit. Each card offers a new perspective, adding a discovery layer that enhances your experience, keeping you engaged with each interaction.
 tags: ["casestudy", "fsqswarm"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/swarm/pci-cards/banner/phone1.png
     alt: text
