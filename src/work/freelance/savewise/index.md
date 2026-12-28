@@ -123,7 +123,7 @@ I shared much of the newcomers' starting point. The rewards landscape was new to
 <path d="M3 15h34M3 19h34M8 26h8m4 0h3"/>
 </svg>
 <strong>Credit card rewards</strong>
-<span class="reward-stack__amount">+ $1</span>
+<span class="reward-stack__amount"><span class="reward-stack__plus">+</span> $1</span>
 <p>Paying with your card could earn you 100 points, worth an estimated $1.</p>
 </li>
 <li>
@@ -133,7 +133,7 @@ I shared much of the newcomers' starting point. The rewards landscape was new to
 <path d="M16 25l12-4m-9-2v1m6 6v1"/>
 </svg>
 <strong>Card-linked offer</strong>
-<span class="reward-stack__amount">+ $10</span>
+<span class="reward-stack__amount"><span class="reward-stack__plus">+</span> $10</span>
 <p>Your card issuer might offer another 10% back at Nike if you activate the offer before checkout.</p>
 </li>
 <li class="reward-stack__total">

@@ -439,6 +439,7 @@
   
   /* Worked example: rewards add up like a receipt, one container with a total. */
   #case-study .content-main .reward-stack {
+    --reward-supporting-ink: color-mix(in srgb, var(--color-ink-muted) 85%, var(--color-ink));
     margin: 0;
     padding: var(--space-1) var(--space-3);
     background: var(--color-stage);
@@ -460,7 +461,7 @@
   #case-study .content-main .reward-stack p {
     grid-column: 2 / -1;
     margin: 0;
-    color: color-mix(in srgb, var(--color-ink-muted) 85%, var(--color-ink));
+    color: var(--reward-supporting-ink);
     font-size: inherit;
     line-height: inherit;
   }
@@ -478,8 +479,13 @@
   }
   #case-study .content-main .reward-stack__amount {
     font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
     text-align: right;
     white-space: nowrap;
+  }
+  #case-study .content-main .reward-stack__plus {
+    color: var(--reward-supporting-ink);
+    font-weight: var(--font-weight-normal);
   }
   #case-study .content-main .reward-stack .reward-stack__total {
     align-items: baseline;
