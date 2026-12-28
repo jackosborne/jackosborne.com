@@ -106,50 +106,43 @@ We focused on three connected parts of that journey. The homepage could explain 
 ## Making sense of rewards
 I shared much of the newcomers' starting point. The rewards landscape was new to me, and I needed to understand both Savewise and the services it brought together. Take something as familiar as buying a pair of trainers from Nike. If the price on the website was $100, how much could you earn back on that purchase?
 
-<figure class="img breakout">
-<div>
-<ul class="quotes reward-stack">
+<figure class="img">
+<ul class="reward-stack">
 <li>
-<div class="card">
-<p><strong>
 <svg aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 40 40">
 <rect x="3" y="6" width="34" height="28" rx="4"/>
 <path d="M3 14h34M8 10h1m4 0h1m4 0h1M15 28l9-9m-8 0h8v8"/>
 </svg>
-Shopping portal</strong>
-Following a link from TopCashback to Nike could earn you 10% cashback.</p>
-<span>$10</span>
-</div>
+<strong>Shopping portal</strong>
+<span class="reward-stack__amount">$10</span>
+<p>Following a link from TopCashback to Nike could earn you 10% cashback.</p>
 </li>
 <li>
-<div class="card">
-<p><strong>
 <svg aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 40 40">
 <rect x="3" y="8" width="34" height="24" rx="4"/>
 <path d="M3 15h34M3 19h34M8 26h8m4 0h3"/>
 </svg>
-Credit card rewards</strong>
-Paying with your card could earn you 100 points, worth an estimated $1.</p>
-<span>+ $1</span>
-</div>
+<strong>Credit card rewards</strong>
+<span class="reward-stack__amount">+ $1</span>
+<p>Paying with your card could earn you 100 points, worth an estimated $1.</p>
 </li>
 <li>
-<div class="card">
-<p><strong>
 <svg aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 40 40">
 <path d="M5 8a3 3 0 0 1 3-3h12l15 15a3 3 0 0 1 0 4L24 35a3 3 0 0 1-4 0L5 20Z"/>
 <circle cx="12" cy="12" r="2.5"/>
 <path d="M16 25l12-4m-9-2v1m6 6v1"/>
 </svg>
-Card-linked offer</strong>
-Your card issuer might offer another 10% back at Nike if you activate the offer before checkout.</p>
-<span>+ $10</span>
-</div>
+<strong>Card-linked offer</strong>
+<span class="reward-stack__amount">+ $10</span>
+<p>Your card issuer might offer another 10% back at Nike if you activate the offer before checkout.</p>
+</li>
+<li class="reward-stack__total">
+<p>Estimated total</p>
+<span class="reward-stack__amount">$21</span>
 </li>
 </ul>
-</div>
 <figcaption>
-On a $100 purchase, the two cashback offers and the value of the points add up to an estimated $21, assuming all three rewards apply.
+On a $100 purchase, assuming all three rewards apply.
 </figcaption>
 </figure>
 
