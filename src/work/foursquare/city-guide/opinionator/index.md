@@ -5,6 +5,8 @@ product: Foursquare City Guide
 overview: Whether it's a quick stop at a new café or a return to a neighbourhood favourite, every visit gives you something new—an opinion, insight, or knowledge you didn't have before. The Opinionator builds on this connection by tailoring questions to your familiarity, ensuring every contribution feels purposeful. The result? A community-driven tool that keeps venue information accurate, engaging, and deeply relevant.
 shortcode: Foursquare / City Guide
 tags: ["casestudy", "fsqcityguide"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/city-guide/opinionator/banner/phone1.png
     alt: text

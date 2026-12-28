@@ -5,6 +5,8 @@ product: Foursquare Web
 shortcode: Foursquare / Web
 overview: With responsive web design still in its infancy and Foursquare's desktop site not optimised for the growing number of mobile users, Touch Pages offered a bridge. This mobile-friendly web layer ensured anyone without the app could seamlessly view shared content on their mobile phone while providing a clear path to installing or opening the app directly.
 tags: ["casestudy", "fsqweb"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/web/touch-pages/banner/phone1.png
     alt: text

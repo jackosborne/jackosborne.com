@@ -5,6 +5,8 @@ product: Foursquare Labs
 shortcode: Foursquare / Labs
 overview: You walk through the city. When you pass a place with a story, it speaks. Marsbot Audio was a proactive walking assistant that delivered short, contextual audio clips tied to nearby places. Powered by your phone's virtual assistant and triggered only when headphones were in, it offered a seamless, screen-free experience—inviting users to keep their phones in their pockets and stay present in the world around them.
 tags: ["casestudy", "fsqlabs"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/labs/marsbot-audio/banner/phone1.png
     alt: text

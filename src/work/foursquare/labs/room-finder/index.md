@@ -5,6 +5,8 @@ product: Foursquare Labs
 shortcode: Foursquare / Labs
 overview: Foursquare recently made the move to a new office space, and the new location—three times larger than our previous one—providing ample room for growth, including an impressive increase in conference rooms from fourteen to forty-five. We wanted to ensure that everyone could navigate this new environment with ease, making the transition as smooth as possible for the entire team.
 tags: ["casestudy", "fsqlabs"]
+socialImage: ""
+socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/labs/room-finder/banner/phone1.png
     alt: text
