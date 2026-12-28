@@ -39,14 +39,18 @@
 
 {# --- Social image --- #}
 {# A page can choose its preview with `socialImage` (and `socialImageAlt`) in
-   front matter. Otherwise case studies use their first banner image, and every
-   other page uses the name card. #}
+   front matter. Otherwise case studies use their first banner or highlights image,
+   and every other page uses the name card. #}
 {% set socialFallbackAlt = title + (', ' + product if product else '') + (' case study' if isCaseStudy else '') %}
 {% if socialImage %}
   {% set socialAlt = socialImageAlt or socialFallbackAlt %}
 {% elif banner and banner[0] and banner[0].url %}
   {% set socialImage = banner[0].url %}
   {% set socialAlt = socialImageAlt or (banner[0].alt if banner[0].alt and banner[0].alt != 'text' else socialFallbackAlt) %}
+{% elif highlights and highlights[0] %}
+  {% set firstHighlight = highlights[0] if highlights[0].url else highlights[0].images[0] %}
+  {% set socialImage = firstHighlight.url %}
+  {% set socialAlt = socialImageAlt or firstHighlight.alt or socialFallbackAlt %}
 {% else %}
   {% set socialImage = '/_/images/misc/social-card.png' %}
   {% set socialAlt = 'Jack Osborne, Digital Product Designer with over fifteen years of experience, based in Brooklyn, New York' %}
