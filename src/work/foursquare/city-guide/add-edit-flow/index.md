@@ -5,8 +5,8 @@ product: Foursquare City Guide
 overview: Imagine arriving at your favourite café only to discover that the opening hours have changed. For years, fixing mistakes like this meant waiting until you got home, sitting at a computer, and navigating a desktop interface. But what if updating venue information could happen right where you were? Easily and in the moment when it matters most.
 shortcode: Foursquare / City Guide
 tags: ["casestudy", "fsqcityguide"]
-socialImage: ""
-socialImageAlt: ""
+socialImage: /_/images/work/foursquare/city-guide/add-edit-flow/card/featured.png
+socialImageAlt: "Foursquare City Guide on iPhone, editing the name and map location of a venue called Lucali"
 banner:
   - url: /_/images/work/foursquare/city-guide/add-edit-flow/banner/phone8.png
     alt: text

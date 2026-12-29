@@ -5,8 +5,8 @@ product: Foursquare City Guide
 shortcode: Foursquare / City Guide
 overview: Venue pages are packed with content—photos, tips, tastes, and more—but not everyone has time to take it all in. Summaries distilled the best of a venue, pairing popular photos with standout tips to create quick, digestible snapshots. This feature surfaced what to see and what to try in a format that instantly highlighted what the place was known for.
 tags: ["casestudy", "fsqcityguide"]
-socialImage: ""
-socialImageAlt: ""
+socialImage: /_/images/work/foursquare/city-guide/summaries/card/featured.png
+socialImageAlt: "A Foursquare City Guide summary on iPhone for Rubirosa, showing a photo of a pizza slice"
 banner:
   - url: /_/images/work/foursquare/city-guide/summaries/banner/phone1.png
     alt: text

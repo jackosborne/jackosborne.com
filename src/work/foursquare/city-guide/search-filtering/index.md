@@ -5,8 +5,8 @@ product: Foursquare City Guide
 overview: Foursquare City Guide has been the go‐to tool for discovering local gems for years, but even the most trusted platforms must adapt to meet evolving user expectations. We identified an opportunity to enhance how users refine their results—ensuring searches remain personal and purposeful—while preserving the sense of discovery that makes Foursquare so engaging.
 shortcode: Foursquare / City Guide
 tags: ["casestudy", "fsqcityguide"]
-socialImage: ""
-socialImageAlt: ""
+socialImage: /_/images/work/foursquare/city-guide/search-filtering/card/featured.png
+socialImageAlt: "Foursquare City Guide on iPhone, with search filters for sort, price, open now and more over a list of results"
 banner:
   - url: /_/images/work/foursquare/city-guide/search-filtering/banner/phone1.png
     alt: text

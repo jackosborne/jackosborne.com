@@ -5,6 +5,7 @@ const Image = require("@11ty/eleventy-img");
 const { parseDocument } = require("htmlparser2");
 const fs = require("fs");
 const path = require("path");
+const { socialPreviewUrl, writeSocialPreviews } = require("./scripts/social-preview");
 
 /* ------------------------------------------------------
    🧠 Define helper functions OUTSIDE module.exports
@@ -417,6 +418,11 @@ module.exports = function (eleventyConfig) {
     "date",
     require("./src/filters/nunjucks-dayjs-filter"),
   );
+  // Case-study link previews: 1200 × 630 versions of each study's socialImage,
+  // written after the build (see scripts/social-preview.js).
+  eleventyConfig.addNunjucksFilter("socialPreview", socialPreviewUrl);
+  eleventyConfig.on("eleventy.after", ({ dir }) => writeSocialPreviews(dir.output));
+
   eleventyConfig.addNunjucksFilter("imageSrc", imageSrc);
   eleventyConfig.addNunjucksFilter("highlightImageSrc", (value) => {
     const src = typeof value === "string" ? value.trim() : "";
