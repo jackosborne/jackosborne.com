@@ -6,7 +6,7 @@ metaDesc: "How missing T in the Park inspired me to build my first web app, brin
 overview: Tweet in the Park was a lightweight web app built to capture the live pulse of Scotlands music festival T in the Park through Twitter. By aggregating festival-related tweets into a single, real-time feed, it offered a way to experience the energy, commentary, and shared moments of the festival without physically being there.
 tags: ["casestudy", "freelance"]
 socialImage: /_/images/work/freelance/titp/banner/desktop1.png
-socialImageAlt: ""
+socialImageAlt: "The Tweet in the Park website in a browser, a feed of festival tweets beside the event logo on a blue sky"
 banner:
   - url: /_/images/work/freelance/titp/banner/desktop1.png
     alt: text

@@ -6,7 +6,7 @@ overview: Imagine arriving at your favourite café only to discover that the ope
 shortcode: Foursquare / City Guide
 tags: ["casestudy", "fsqcityguide"]
 socialImage: /_/images/work/foursquare/city-guide/add-edit-flow/card/featured.png
-socialImageAlt: ""
+socialImageAlt: "Foursquare City Guide on iPhone, editing the name and map location of a venue called Lucali"
 banner:
   - url: /_/images/work/foursquare/city-guide/add-edit-flow/banner/phone8.png
     alt: text

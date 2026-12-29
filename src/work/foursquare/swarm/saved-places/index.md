@@ -6,7 +6,7 @@ shortcode: Foursquare / Swarm
 overview: When a friend checks in at a venue, it might encourage you to explore that page for more information. But how can you make sure you don’t forget any places? The Saved Places feature provides an easy way to organize the venues you'd like to visit and keep track of the ones you've already been to.
 tags: ["casestudy", "fsqswarm"]
 socialImage: /_/images/work/foursquare/swarm/saved-places/card/featured.png
-socialImageAlt: ""
+socialImageAlt: "Swarm on iPhone showing saved places as pins on a map of Lower Manhattan"
 banner:
   - url: /_/images/work/foursquare/swarm/saved-places/banner/phone1.png
     alt: text

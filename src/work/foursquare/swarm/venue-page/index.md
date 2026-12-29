@@ -6,7 +6,7 @@ shortcode: Foursquare / Swarm
 overview: When a friend checks into a venue, it sparks curiosity to explore that place further. Yet, with City Guide now housing all the information about a place, users communicated that the experience often frustrated them. Could Swarm prioritise key elements that align with its core purpose while still offering a venue page without overlapping the content of its sister app?
 tags: ["casestudy", "fsqswarm"]
 socialImage: /_/images/work/foursquare/swarm/venue-page/card/featured.png
-socialImageAlt: ""
+socialImageAlt: "A Swarm venue page on iPhone for Rubirosa Ristorante, with pizza photos, a 9.6 rating and Save, Rate and Write a Tip buttons"
 banner:
   - url: /_/images/work/foursquare/swarm/venue-page/banner/phone1.png
     alt: text

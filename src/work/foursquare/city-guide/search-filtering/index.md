@@ -6,7 +6,7 @@ overview: Foursquare City Guide has been the go‐to tool for discovering local 
 shortcode: Foursquare / City Guide
 tags: ["casestudy", "fsqcityguide"]
 socialImage: /_/images/work/foursquare/city-guide/search-filtering/card/featured.png
-socialImageAlt: ""
+socialImageAlt: "Foursquare City Guide on iPhone, with search filters for sort, price, open now and more over a list of results"
 banner:
   - url: /_/images/work/foursquare/city-guide/search-filtering/banner/phone1.png
     alt: text
