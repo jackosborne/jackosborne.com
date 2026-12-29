@@ -7,8 +7,8 @@
 //
 // - Tall phones sit in from the top and run off the bottom, as on the homepage.
 // - Anything else is trimmed to its visible pixels and scaled to fit inside the
-//   padding. If the artwork already runs off an edge of its source image, it
-//   stays flush with that edge.
+//   padding. If the artwork runs off the top or bottom of its source image,
+//   it stays flush with that edge; it is always centred horizontally.
 //
 // The filter returns the preview's URL straight away; the files are written
 // once the build finishes, so templates stay synchronous.
@@ -24,7 +24,7 @@ const HEIGHT = 630 * SCALE;
 const PADDING = 64 * SCALE;
 const PHONE_WIDTH = 340 * SCALE;
 const BACKGROUND = "#3e4045"; // --color-dark-stage
-const VERSION = "2";
+const VERSION = "3";
 
 const queue = new Map();
 
@@ -77,8 +77,10 @@ async function renderPreview(file, destination) {
   const touches = {
     top: edge.top && !edge.bottom,
     bottom: edge.bottom && !edge.top,
-    left: edge.left && !edge.right,
-    right: edge.right && !edge.left,
+    // Horizontal bleeds aren't honoured: device art is often offset in its
+    // source (the watch sits against the left edge), so always centre it.
+    left: false,
+    right: false,
   };
 
   let width;
