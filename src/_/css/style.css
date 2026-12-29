@@ -1153,44 +1153,25 @@ body#case-study .article-prose h2 {
   padding: 0;
 }
 
-/* Accordion */
-.content-meta .acc {
+/* Project details: labelled groups, always visible (partials/project-detail.html). */
+.content-meta > .project-detail {
   border-top: 1px solid var(--color-divider);
-}
-.content-meta .acc:last-of-type {
-  border-bottom: none;
-}
-
-.content-meta .acc__summary {
-  align-items: center;
-  color: var(--color-ink-muted);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  list-style: none;
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-base);
-  letter-spacing: var(--tracking-sm);
+  margin: 0;
   padding: var(--space-3) 0;
 }
-.content-meta .acc__summary::-webkit-details-marker {
-  display: none;
+.content-meta > .project-detail:first-child {
+  border-top: none;
+  padding-top: 0;
 }
-.content-meta .acc__chev {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--duration-fast) ease;
-  transform: rotate(180deg);
+.content-meta .project-detail__label {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--tracking-sm);
+  line-height: var(--line-height-base);
+  margin: 0 0 var(--space-1);
 }
-.content-meta .acc[open] .acc__chev {
-  transform: rotate(0deg);
-}
-.content-meta .acc__panel {
-  padding: 0 0 var(--space-3);
-}
-.content-meta .acc__panel p,
-.content-meta .acc__panel ul {
+.content-meta .project-detail > p:not(.project-detail__label),
+.content-meta .project-detail > ul {
   margin: 0;
   padding: 0;
 }

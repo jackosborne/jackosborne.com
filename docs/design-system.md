@@ -622,7 +622,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners never change colour or scale; only the play/pause button responds. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
 | Blog supplement | `.post-details` | `style.css` | Always-visible editorial metadata with a divider, heading, and optional location, mood, and song rows. |
-| Metadata accordion | `.content-meta .acc` | `style.css` | Pattern Library specimen only; case-study details now use the always-visible `.project-detail` groups. |
+| Project details | `.content-meta .project-detail` | `style.css` | Implemented for case-study details: always-visible labelled groups, no disclosure. |
 | Floating controls | `.floating-bar`, `.floating-bar__button` | `style.css`, `partials/floating-bar.html` | Shared narration, record picker and ticket-filter shell; optional primary/selected buttons, progress and horizontal scrolling. |
 | Audio player | `.post-audio` | `narration.css` | Local. |
 | Record cards and picker | `.record-card`, `.records-picker__*` | `records.css` | Local to the records experience. |
