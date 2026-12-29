@@ -21,6 +21,13 @@
   content: "";
 }
 
+/* Project details sit between the gallery and the story: closed off with a
+   rule below so the intro paragraph starts clearly after them. */
+#case-study .content-main > .content-meta--top {
+  border-bottom: 1px solid var(--color-divider);
+  margin: 0 0 var(--space-6);
+}
+
 /* Team with roles: one person per entry, role muted under the name. */
 #case-study .content-meta ul.team-roles {
   display: grid;
