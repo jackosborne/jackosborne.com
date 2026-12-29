@@ -5,7 +5,8 @@
 // preview (rendered at 2x) on the dark stage colour, so apps never crop or
 // squash a device:
 //
-// - Tall phones sit in from the top and run off the bottom, as on the homepage.
+// - Tall phones and tall web pages sit in from the top and run off the
+//   bottom, as on the homepage.
 // - Anything else is trimmed to its visible pixels and scaled to fit inside the
 //   padding. If the artwork runs off the top or bottom of its source image,
 //   it stays flush with that edge; it is always centred horizontally.
@@ -22,9 +23,11 @@ const SCALE = 2;
 const WIDTH = 1200 * SCALE;
 const HEIGHT = 630 * SCALE;
 const PADDING = 64 * SCALE;
-const PHONE_WIDTH = 340 * SCALE;
+const PHONE_WIDTH = 410 * SCALE;
+const PAGE_WIDTH = 880 * SCALE;
+const OBJECT_HEIGHT = 440 * SCALE;
 const BACKGROUND = "#3e4045"; // --color-dark-stage
-const VERSION = "3";
+const VERSION = "4";
 
 const queue = new Map();
 
@@ -87,16 +90,26 @@ async function renderPreview(file, destination) {
   let height;
   let left;
   let top;
-  if (box.height / box.width > 1.6) {
-    // A phone: homepage-style, in from the top and off the bottom.
-    width = PHONE_WIDTH;
+  // A screenshot fills its box nearly to the corner (browser windows round
+  // theirs slightly); a device's rounded body leaves its corners transparent.
+  const inset = Math.round(Math.min(box.width, box.height) * 0.06);
+  const corner = await sharp(file).extract({ left: box.left + inset, top: box.top + inset, width: 1, height: 1 }).ensureAlpha().raw().toBuffer();
+  const opaqueCorner = corner[3] > 200;
+  const tallPage = opaqueCorner && box.height / box.width > 0.8;
+
+  if (box.height / box.width > 1.6 || tallPage) {
+    // A phone or a tall web page: in from the top and off the bottom, so the
+    // part that identifies it is shown large.
+    width = tallPage ? PAGE_WIDTH : PHONE_WIDTH;
     height = Math.round(box.height * (width / box.width));
     left = Math.round((WIDTH - width) / 2);
     top = PADDING;
   } else {
     const roomX = WIDTH - (touches.left ? 0 : PADDING) - (touches.right ? 0 : PADDING);
     const roomY = HEIGHT - (touches.top ? 0 : PADDING) - (touches.bottom ? 0 : PADDING);
-    const scale = Math.min(roomX / box.width, roomY / box.height);
+    // Devices (transparent corners) are capped so a watch matches a phone.
+    const maxHeight = opaqueCorner ? roomY : Math.min(roomY, OBJECT_HEIGHT);
+    const scale = Math.min(roomX / box.width, maxHeight / box.height);
     width = Math.round(box.width * scale);
     height = Math.round(box.height * scale);
     left = touches.left && !touches.right ? 0
