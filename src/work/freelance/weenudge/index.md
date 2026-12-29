@@ -25,7 +25,11 @@ banner:
   - url: /_/images/work/freelance/weenudge/banner/desktop8.png
     alt: text
 responsibilities: ["Front-End Engineering", "Planning", "Prototyping", "Sketching", "UI Design"]
-team: ["Paddy Donnelly"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Paddy Donnelly
+    role: Product Designer
 platform: Web
 year: 2011
 press:

@@ -49,15 +49,22 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  [
-    "Andrew Chao",
-    "Tim Deng",
-    "Avneesh Kohli",
-    "Hannah Nicdao",
-    "Christy Smith",
-    "David Weissler",
-    "Jay Zhou",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Andrew Chao
+    role: Software Engineer (Android)
+  - name: Tim Deng
+    role: Software Engineer (Android)
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: Hannah Nicdao
+    role: Product Designer
+  - name: Christy Smith
+    role: Software Engineer (Backend)
+  - name: David Weissler
+    role: Software Engineer (iOS)
+  - name: Jay Zhou
+    role: Software Engineer (iOS)
 platform: Android & iOS
 year: 2018
 ---

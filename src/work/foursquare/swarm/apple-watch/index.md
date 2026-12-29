@@ -42,7 +42,13 @@ banner:
     alt: text
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
-team: ["Avneesh Kohli", "David Weissler"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: David Weissler
+    role: Software Engineer (iOS)
 platform: watchOS
 year: 2017
 ---

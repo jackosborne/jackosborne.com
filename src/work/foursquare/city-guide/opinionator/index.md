@@ -38,7 +38,17 @@ banner:
     alt: text
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
-team: ["Marissa Chacko", "Jeffrey Kao", "Mitchell Livingston", "Clare Lynch"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Marissa Chacko
+    role: Product Manager
+  - name: Jeffrey Kao
+    role: Software Engineer (Android)
+  - name: Mitchell Livingston
+    role: Software Engineer (iOS)
+  - name: Clare Lynch
+    role: Software Engineer (Analytics)
 platform: Android & iOS
 year: 2016
 ---

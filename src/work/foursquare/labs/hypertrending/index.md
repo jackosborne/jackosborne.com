@@ -42,14 +42,20 @@ responsibilities:
     "UX Design",
   ]
 team:
-  [
-    "Andrew Chao",
-    "Emma Cramer",
-    "Nate Folkert",
-    "Avneesh Kohli",
-    "Ben Mackey",
-    "David Weissler",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Andrew Chao
+    role: Software Engineer (Android)
+  - name: Emma Cramer
+    role: Software Engineer (Backend)
+  - name: Nate Folkert
+    role: Software Engineer (Backend)
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: Ben Mackey
+    role: Engineering Manager
+  - name: David Weissler
+    role: Software Engineer (iOS)
 platform: Android & iOS
 year: 2019
 press:

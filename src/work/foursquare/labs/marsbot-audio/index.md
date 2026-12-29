@@ -41,13 +41,18 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  [
-    "Dennis Crowley",
-    "Anish Kumar",
-    "Matt Schrage",
-    "Max Sklar",
-    "David Weissler",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Dennis Crowley
+    role: CEO/Product Manager
+  - name: Anish Kumar
+    role: Software Engineer (iOS)
+  - name: Matt Schrage
+    role: Software Engineer (Backend)
+  - name: Max Sklar
+    role: Software Engineer (Backend)
+  - name: David Weissler
+    role: Software Engineer (iOS)
 platform: iOS
 year: 2021
 ---

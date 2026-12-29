@@ -55,10 +55,12 @@ responsibilities:
     "UX Design",
   ]
 team:
-  [
-    "Avneesh Kohli",
-    "Muhammad Usama"
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Avneesh Kohli
+    role: CEO/Product Manager/Engineer
+  - name: Muhammad Usama
+    role: Software Engineer (iOS)
 platform: iOS, Web & Browser Extension
 year: 2026
 press:

@@ -47,7 +47,11 @@ banner:
   - url: /_/images/work/foursquare/labs/room-finder/banner/phone5-1.png
     alt: text
 responsibilities: ["Planning", "Sketching", "UI Design", "UX Design"]
-team: ["David Weissler"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: David Weissler
+    role: Software Engineer (iOS)
 platform: iOS
 year: 2018
 ---

@@ -39,7 +39,15 @@ banner:
   - url: /_/images/work/foursquare/web/touch-pages/banner/phone5.png
     alt: text
 responsibilities: ["Front-End Engineering", "Planning", "Prototyping", "Sketching", "UI Design"]
-team: ["Ben Ludman", "Andrew McKenzie", "Zack Sheppard"]
+team:
+  - name: Jack Osborne
+    role: Product Designer & Software Engineer (Frontend)
+  - name: Ben Ludman
+    role: Software Engineer (Backend)
+  - name: Andrew McKenzie
+    role: Software Engineer (Backend)
+  - name: Zack Sheppard
+    role: Software Engineer (Frontend)
 platform: Web
 year: 2013
 press:

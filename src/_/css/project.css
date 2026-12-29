@@ -28,8 +28,10 @@
 #case-study .content-meta ul.team-roles li:after {
   content: none;
 }
+/* The role wraps as one unit, so it never splits across lines. */
 #case-study .content-meta .team-roles__role {
   color: var(--color-ink-muted);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
