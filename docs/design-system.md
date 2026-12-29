@@ -622,7 +622,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners never change colour or scale; only the play/pause button responds. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
 | Blog supplement | `.post-details` | `style.css` | Always-visible editorial metadata with a divider, heading, and optional location, mood, and song rows. |
-| Metadata accordion | `.content-meta .acc` | `style.css` | Implemented for case-study metadata. |
+| Metadata accordion | `.content-meta .acc` | `style.css` | Pattern Library specimen only; case-study details now use the always-visible `.project-detail` groups. |
 | Floating controls | `.floating-bar`, `.floating-bar__button` | `style.css`, `partials/floating-bar.html` | Shared narration, record picker and ticket-filter shell; optional primary/selected buttons, progress and horizontal scrolling. |
 | Audio player | `.post-audio` | `narration.css` | Local. |
 | Record cards and picker | `.record-card`, `.records-picker__*` | `records.css` | Local to the records experience. |
@@ -747,7 +747,7 @@ Inline image-and-caption groups follow the standard 24px prose rhythm before and
 
 From 1024px, leave 56px between the page introduction and opening banner or Highlights gallery. Preserve the existing title-to-description spacing. The intended composition uses either a banner or a Highlights gallery as opening media, with Highlights replacing the banner as each study is migrated.
 
-Project details (the metadata disclosures) sit between the opening media and the written article: 56px below the media with no rule above, and one rule below them with 48px before the first paragraph. They run Team, Role, Release, Press. End matter shares that rhythm: the footnote divider and the More case studies divider each sit 48px below the preceding content.
+Project details sit between the opening media and the written article, always visible (no disclosures): 56px below the media with no rule above, and one rule below them with 48px before the first paragraph. They run Team, Role, Release, Press. Each group (`projectDetail` macro, `partials/project-detail.html`) is a muted `--font-size-sm` label 8px above its content, with 24px padding and a fine rule between groups. End matter shares that rhythm: the footnote divider and the More case studies divider each sit 48px below the preceding content.
 
 - **Team** entries in front matter are `{name, role}`. Each person is a name in ink with the role in muted ink beneath it, never side by side, in two columns where the column allows (16rem minimum) and one on phones. The template sorts the list (`teamOrder` filter): Jack first, then product managers, engineering managers, design and writing partners, then Android, iOS, frontend and backend engineers, by surname within each group. Do not invent a teammate's role, and leave levels off for everyone, Jack included. Plain-name lists still render as a comma list.
 - **Role** (front matter `responsibilities`) stays a comma list with muted commas.

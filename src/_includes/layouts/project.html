@@ -1,5 +1,5 @@
 {% extends "layouts/base.html" %}
-{% from "partials/accordion.html" import accordion %}
+{% from "partials/project-detail.html" import projectDetail %}
 {% from "partials/page-intro.html" import pageIntro %}
 
 {% block content %}
@@ -62,7 +62,7 @@
       <div class="main content-main prose row-start-7 row-end-19">
       <div class="meta content-meta content-meta--top">
         {%- if team %}
-        {% call accordion("acc-team", "Team") %}
+        {% call projectDetail("detail-team", "Team") %}
           {%- set teamRoles = (team | selectattr("role") | length) > 0 %}
           <ul{% if teamRoles %} class="team-roles"{% endif %}>
             {%- for person in (team | teamOrder if teamRoles else team) %}
@@ -77,7 +77,7 @@
         {%- endif %}
 
         {%- if responsibilities %}
-        {% call accordion("acc-resp", "Role") %}
+        {% call projectDetail("detail-role", "Role") %}
           <ul>
             {%- for role in responsibilities %}
             <li>{{ role }}</li>
@@ -88,7 +88,7 @@
 
         {%- if platform or year %}
         {#- Release: "Android & iOS · 2018"; work that never shipped reads "Prototype · iOS · 2018". #}
-        {% call accordion("acc-platform", "Release") %}
+        {% call projectDetail("detail-release", "Release") %}
           {%- set sep = ' <span class="release__sep" aria-hidden="true">·</span> ' %}
           {%- set parts = [] %}
           {%- if prototype %}{% set parts = (parts.push("Prototype"), parts) %}{% endif %}
@@ -99,7 +99,7 @@
         {%- endif %}
 
         {%- if press %}
-        {% call accordion("acc-press", "Press") %}
+        {% call projectDetail("detail-press", "Press") %}
           <ul>
             {%- for item in press %}
             <li><a href="{{ item.url }}" target="_blank" rel="nofollow">{{ item.publisher }}</a></li>
