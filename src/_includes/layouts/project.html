@@ -64,16 +64,6 @@
 
 
       <div class="meta content-meta">
-        {%- if responsibilities %}
-        {% call accordion("acc-resp", "Responsibilities") %}
-          <ul>
-            {%- for role in responsibilities %}
-            <li>{{ role }}</li>
-            {%- endfor %}
-          </ul>
-        {% endcall %}
-        {%- endif %}
-
         {%- if team %}
         {% call accordion("acc-team", "Team") %}
           {%- set teamRoles = (team | selectattr("role") | length) > 0 %}
@@ -84,6 +74,16 @@
             {%- else %}
             <li>{{ person }}</li>
             {%- endif %}
+            {%- endfor %}
+          </ul>
+        {% endcall %}
+        {%- endif %}
+
+        {%- if responsibilities %}
+        {% call accordion("acc-resp", "Responsibilities") %}
+          <ul>
+            {%- for role in responsibilities %}
+            <li>{{ role }}</li>
             {%- endfor %}
           </ul>
         {% endcall %}
