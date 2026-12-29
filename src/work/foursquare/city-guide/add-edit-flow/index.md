@@ -98,7 +98,18 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  ["Matthew Dyson", "Ben Mackey", "Thomas Meng", "Zack Sheppard", "Tori Ugarte"]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Matthew Dyson
+    role: Software Engineer (iOS)
+  - name: Ben Mackey
+    role: Engineering Manager
+  - name: Thomas Meng
+    role: Software Engineer (Android)
+  - name: Zack Sheppard
+    role: Software Engineer (iOS)
+  - name: Tori Ugarte
+    role: Product Manager
 platform: Android & iOS
 year: 2017
 ---

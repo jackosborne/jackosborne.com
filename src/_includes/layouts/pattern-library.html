@@ -1,5 +1,5 @@
 {% extends "layouts/base.html" %}
-{% from "partials/accordion.html" import accordion %}
+{% from "partials/project-detail.html" import projectDetail %}
 {% from "partials/page-intro.html" import pageIntro %}
 {% from "partials/floating-bar.html" import floatingBar %}
 
@@ -318,24 +318,21 @@
       </article>
 
       <article class="pattern-specimen">
-        <header class="pattern-specimen__header"><h3>Disclosure</h3><p>Supporting context remains available without competing with the primary narrative.</p></header>
+        <header class="pattern-specimen__header"><h3>Project details</h3><p>Who worked on it, what Jack did and when it shipped, visible between the opening media and the story.</p></header>
         <div class="pattern-component-stage pattern-component-stage--plain">
-          <div class="meta content-meta pattern-accordion-demo">
-            {% call accordion("pattern-context", "Context") %}
-              <ul>
-                <li><span class="heading">Role:</span> <span class="output">Product design</span></li>
-                <li><span class="heading">Year:</span> <span class="output mono">2026</span></li>
-              </ul>
+          <div class="meta content-meta pattern-details-demo">
+            {% call projectDetail("pattern-role", "Role") %}
+              <p>Prototyping, UI Design, UX Design</p>
+            {% endcall %}
+            {% call projectDetail("pattern-release", "Release") %}
+              <p>Android &amp; iOS · 2018</p>
             {% endcall %}
           </div>
         </div>
         <div class="pattern-code" data-pattern-code>
           <div class="pattern-code__bar"><span>Nunjucks</span><button type="button" data-copy-code>Copy</button></div>
-          <pre><code>{% raw %}{% call accordion("project-context", "Context") %}
-  &lt;ul&gt;
-    &lt;li&gt;&lt;span class="heading"&gt;Role:&lt;/span&gt; Product design&lt;/li&gt;
-    &lt;li&gt;&lt;span class="heading"&gt;Year:&lt;/span&gt; 2026&lt;/li&gt;
-  &lt;/ul&gt;
+          <pre><code>{% raw %}{% call projectDetail("detail-release", "Release") %}
+  &lt;p&gt;Android &amp;amp; iOS · 2018&lt;/p&gt;
 {% endcall %}{% endraw %}</code></pre>
         </div>
       </article>

@@ -497,19 +497,9 @@ body#pattern .pattern-intro-demo {
   width: 100%;
 }
 
-body#pattern .pattern-accordion-demo {
+body#pattern .pattern-details-demo {
   margin: 0;
   max-width: 42rem;
-}
-
-body#pattern .pattern-accordion-demo ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-body#pattern .pattern-accordion-demo li + li {
-  margin-top: var(--space-1);
 }
 
 body#pattern .pattern-callout {

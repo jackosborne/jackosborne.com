@@ -44,7 +44,14 @@ banner:
     alt: text
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
-team: ["Emma Cramer", "Mitchell Livingston"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Emma Cramer
+    role: Software Engineer (Backend)
+  - name: Mitchell Livingston
+    role: Software Engineer (iOS)
+prototype: true
 platform: Android & iOS
 year: 2017
 ---

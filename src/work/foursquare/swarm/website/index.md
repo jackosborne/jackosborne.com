@@ -41,7 +41,13 @@ responsibilities:
     "UI Design",
     "UX Design",
   ]
-team: ["Emma Cramer", "Emily Kane"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Emma Cramer
+    role: Software Engineer (Backend)
+  - name: Emily Kane
+    role: UX Writer
 platform: Web
 year: 2018
 ---

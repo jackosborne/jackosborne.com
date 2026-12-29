@@ -1,0 +1,7 @@
+{#- One labelled group in a case study's project details: a muted label above its content, always visible. -#}
+{% macro projectDetail(id, label) %}
+<div class="project-detail" role="group" aria-labelledby="{{ id }}">
+  <p class="project-detail__label" id="{{ id }}">{{ label }}</p>
+  {{ caller() }}
+</div>
+{% endmacro %}

@@ -31,15 +31,22 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  [
-    "Paddy Donnelly",
-    "Shashank Gupta",
-    "Emily Kane",
-    "Avneesh Kohli",
-    "Tom Meng",
-    "Jacob Ruth",
-    "Zack Sheppard",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Paddy Donnelly
+    role: Visual Illustrator
+  - name: Shashank Gupta
+    role: Software Engineer (iOS)
+  - name: Emily Kane
+    role: UX Writer
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: Tom Meng
+    role: Software Engineer (Android)
+  - name: Jacob Ruth
+    role: Software Engineer (iOS)
+  - name: Zack Sheppard
+    role: Software Engineer (iOS)
 platform: Android & iOS
 year: 2017
 press:

@@ -37,16 +37,24 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  [
-    "Matthew Dyson",
-    "David Hwang",
-    "Adell Hanson-Kahn",
-    "Avneesh Kohli",
-    "Fuad Mohamoud",
-    "Saumya Soman",
-    "Tonie Wan",
-    "Jay Zhou",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Matthew Dyson
+    role: Software Engineer (iOS)
+  - name: David Hwang
+    role: Engineering Manager
+  - name: Adell Hanson-Kahn
+    role: Software Engineer (Android)
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: Fuad Mohamoud
+    role: Software Engineer (Android)
+  - name: Saumya Soman
+    role: Software Engineer (Backend)
+  - name: Tonie Wan
+    role: Product Manager
+  - name: Jay Zhou
+    role: Software Engineer (iOS)
 platform: Android & iOS
 year: 2018
 ---

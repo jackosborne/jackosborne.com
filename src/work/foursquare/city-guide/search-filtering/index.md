@@ -77,14 +77,20 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  [
-    "Marissa Chacko",
-    "Jeffrey Kao",
-    "Mitchell Livingston",
-    "Clare Lynch",
-    "Matthew Michihara",
-    "David Pimentel",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Marissa Chacko
+    role: Product Manager
+  - name: Jeffrey Kao
+    role: Software Engineer (Android)
+  - name: Mitchell Livingston
+    role: Software Engineer (iOS)
+  - name: Clare Lynch
+    role: Software Engineer (Analytics)
+  - name: Matthew Michihara
+    role: Software Engineer (Android)
+  - name: David Pimentel
+    role: Software Engineer (Android)
 platform: Android & iOS
 year: 2016
 press:

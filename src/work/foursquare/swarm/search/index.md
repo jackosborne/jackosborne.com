@@ -32,7 +32,17 @@ banner:
     alt: text
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
-team: ["Avneesh Kohli", "Tom Meng", "David Weissler", "Jay Zhou"]
+team:
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: Tom Meng
+    role: Software Engineer (Android)
+  - name: David Weissler
+    role: Software Engineer (iOS)
+  - name: Jay Zhou
+    role: Software Engineer (iOS)
 platform: Android & iOS
 year: 2017
 press:

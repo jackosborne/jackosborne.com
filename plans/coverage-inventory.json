@@ -1176,7 +1176,7 @@
     "src/_includes/layouts/reading.html",
     "src/_includes/layouts/records.html",
     "src/_includes/layouts/tickets.html",
-    "src/_includes/partials/accordion.html",
+    "src/_includes/partials/project-detail.html",
     "src/_includes/partials/footer.html",
     "src/_includes/partials/header.html",
     "src/_includes/partials/meta.html",

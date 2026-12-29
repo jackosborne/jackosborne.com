@@ -49,15 +49,22 @@ banner:
 responsibilities:
   ["Prototyping", "Sketching", "UI Design", "User Testing", "UX Design"]
 team:
-  [
-    "Andrew Chao",
-    "Tim Deng",
-    "Avneesh Kohli",
-    "Hannah Nicdao",
-    "Christy Smith",
-    "David Weissler",
-    "Jay Zhou",
-  ]
+  - name: Jack Osborne
+    role: Product Designer
+  - name: Andrew Chao
+    role: Software Engineer (Android)
+  - name: Tim Deng
+    role: Software Engineer (Android)
+  - name: Avneesh Kohli
+    role: Product Manager
+  - name: Hannah Nicdao
+    role: Product Designer (early concepts)
+  - name: Christy Smith
+    role: Software Engineer (Backend)
+  - name: David Weissler
+    role: Software Engineer (iOS)
+  - name: Jay Zhou
+    role: Software Engineer (iOS)
 platform: Android & iOS
 year: 2018
 ---
@@ -158,7 +165,7 @@ It would be great if Swarm provided more information upfront so I could decide w
 
 However, this wasn't simply about adding more information but rethinking how venue exploration could align with Swarm's social DNA while complementing City Guide's functionality. We resolved to bridge the gap between the two apps, ensuring Swarm could provide immediate, actionable insights about venues without compromising its focus on social discovery.
 
-To guide this initiative, I facilitated a series of workshops to address a key challenge: how could we add meaningful venue details to Swarm without duplicating City Guide's functionality? By aligning stakeholders on this goal, we crafted user stories that focused on simplifying the venue discovery process while reinforcing Swarm's social-first identity<sup><a href="#fn-2" id="fnref-2" class="footnote">2</a></sup>. Through competitor analysis, I identified design patterns that balanced rich information with social interactivity. These findings helped shape early creative explorations, where mood boards and content blocks helped visualise how Swarm could uniquely present venue details without compromising its playful, social tone.
+To guide this initiative, I facilitated a series of workshops to address a key challenge: how could we add meaningful venue details to Swarm without duplicating City Guide's functionality? By aligning stakeholders on this goal, we crafted user stories that focused on simplifying the venue discovery process while reinforcing Swarm's social-first identity<sup><a href="#fn-2" id="fnref-2" class="footnote">2</a></sup>. Through competitor analysis, I identified design patterns that balanced rich information with social interactivity. These findings helped shape early creative explorations, where mood boards and content blocks helped visualise how Swarm could uniquely present venue details without compromising its playful, social tone. Hannah Nicdao worked on the project's early concepts before I took it over.
 
 <p class="section-label"><span class="mono">03</span>&mdash;Ideate</p>
 
