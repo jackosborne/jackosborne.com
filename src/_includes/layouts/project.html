@@ -89,10 +89,10 @@
         {%- if platform or year %}
         {#- Release: "Android & iOS · 2018"; work that never shipped reads "Prototype · iOS · 2018". #}
         {% call accordion("acc-platform", "Release") %}
-          {%- set sep = ' <span class="release__sep">·</span> ' %}
+          {%- set sep = ' <span class="release__sep" aria-hidden="true">·</span> ' %}
           {%- set parts = [] %}
           {%- if prototype %}{% set parts = (parts.push("Prototype"), parts) %}{% endif %}
-          {%- if platform %}{% set parts = (parts.push(platform | escape | replace(", ", '<span class="release__sep">,</span> ') | replace(" &amp; ", ' <span class="release__sep">&amp;</span> ')), parts) %}{% endif %}
+          {%- if platform %}{% set parts = (parts.push(platform | escape | replace(", ", '<span class="release__sep">,</span> ')), parts) %}{% endif %}
           {%- if year %}{% set parts = (parts.push('<span class="mono">' + year + '</span>'), parts) %}{% endif %}
           <p class="release">{{ parts | join(sep) | safe }}</p>
         {% endcall %}

@@ -32,8 +32,8 @@
   border-top: none;
 }
 
-/* Release line: the year keeps the platform's weight, and the dot and
-   ampersand separators are muted like the commas in the lists. */
+/* Release line: the year keeps the platform's weight; the dots and commas
+   are muted like the commas in the lists (the ampersand stays ink). */
 #case-study .content-meta .release .mono {
   font-weight: var(--font-weight-normal);
 }
