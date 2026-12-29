@@ -21,17 +21,17 @@
   content: "";
 }
 
-/* Team with roles: one person per line, role muted after the name. */
+/* Team with roles: one person per entry, role muted under the name. */
 #case-study .content-meta ul.team-roles li {
   display: block;
 }
 #case-study .content-meta ul.team-roles li:after {
   content: none;
 }
-/* The role wraps as one unit, so it never splits across lines. */
+/* The role always sits on its own line under the name. */
 #case-study .content-meta .team-roles__role {
   color: var(--color-ink-muted);
-  white-space: nowrap;
+  display: block;
 }
 
 /* ==========================================================================

@@ -421,6 +421,29 @@ module.exports = function (eleventyConfig) {
   // Case-study link previews: 1200 × 630 versions of each study's socialImage,
   // written after the build (see scripts/social-preview.js).
   eleventyConfig.addNunjucksFilter("socialPreview", socialPreviewUrl);
+
+  // Team lists: Jack first, then product, engineering management, design and
+  // writing partners, then engineers by discipline; surname order within each.
+  const TEAM_ORDER = [
+    [/^Jack Osborne$/, null],
+    [null, /product manager|ceo/i],
+    [null, /engineering manager/i],
+    [null, /designer|writer|illustrator/i],
+    [null, /android/i],
+    [null, /ios/i],
+    [null, /frontend/i],
+    [null, /backend/i],
+  ];
+  const teamRank = (person) => {
+    const name = person.name || String(person);
+    const role = person.role || "";
+    const i = TEAM_ORDER.findIndex(([n, r]) => (n ? n.test(name) : r.test(role)));
+    return i === -1 ? TEAM_ORDER.length : i;
+  };
+  const surname = (person) => (person.name || String(person)).split(" ").slice(-1)[0];
+  eleventyConfig.addNunjucksFilter("teamOrder", (team = []) =>
+    [...team].sort((a, b) => teamRank(a) - teamRank(b) || surname(a).localeCompare(surname(b))),
+  );
   eleventyConfig.on("eleventy.after", ({ dir }) => writeSocialPreviews(dir.output));
 
   eleventyConfig.addNunjucksFilter("imageSrc", imageSrc);
