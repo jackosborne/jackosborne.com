@@ -21,11 +21,15 @@
   content: "";
 }
 
-/* Project details sit between the gallery and the story: closed off with a
-   rule below so the intro paragraph starts clearly after them. */
-#case-study .content-main > .content-meta--top {
+/* Project details sit between the gallery and the story: no rule above (the
+   gallery already ends the section), one below before the intro paragraph. */
+#case-study .content-main > .content-meta.content-meta--top {
   border-bottom: 1px solid var(--color-divider);
-  margin: 0 0 var(--space-6);
+  /* Sit as close to the gallery as the intro sits above it. */
+  margin: calc(var(--space-7) - var(--project-chapter-space)) 0 var(--space-6);
+}
+#case-study .content-meta--top > .acc:first-child {
+  border-top: none;
 }
 
 /* Team with roles: one person per entry, role muted under the name. */
