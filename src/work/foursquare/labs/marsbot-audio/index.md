@@ -53,6 +53,7 @@ team:
     role: Software Engineer (Backend)
   - name: David Weissler
     role: Software Engineer (iOS)
+prototype: true
 platform: iOS
 year: 2021
 ---

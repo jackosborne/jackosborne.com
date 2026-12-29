@@ -52,6 +52,7 @@ team:
     role: Product Designer
   - name: David Weissler
     role: Software Engineer (iOS)
+prototype: true
 platform: iOS
 year: 2018
 ---

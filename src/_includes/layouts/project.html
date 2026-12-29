@@ -87,8 +87,9 @@
         {%- endif %}
 
         {%- if platform or year %}
-        {% call accordion("acc-platform", "Platform & year" if (platform and year) else ("Platform" if platform else "Year")) %}
-          <p>{{ platform }}{% if platform and year %} · {% endif %}{% if year %}<span class="mono">{{ year }}</span>{% endif %}</p>
+        {#- Release: "Android & iOS · 2018"; work that never shipped reads "Prototype · iOS · 2018". #}
+        {% call accordion("acc-platform", "Release") %}
+          <p>{{ ([("Prototype" if prototype else ""), platform] | select | join(" · ")) }}{% if year %}{% if platform or prototype %} · {% endif %}<span class="mono">{{ year }}</span>{% endif %}</p>
         {% endcall %}
         {%- endif %}
 

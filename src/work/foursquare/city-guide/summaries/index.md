@@ -51,6 +51,7 @@ team:
     role: Software Engineer (Backend)
   - name: Mitchell Livingston
     role: Software Engineer (iOS)
+prototype: true
 platform: Android & iOS
 year: 2017
 ---
