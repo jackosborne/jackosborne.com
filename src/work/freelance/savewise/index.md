@@ -56,7 +56,7 @@ responsibilities:
   ]
 team:
   - name: Jack Osborne
-    role: Product Designer
+    role: Product Designer/Design Engineer
   - name: Avneesh Kohli
     role: CEO/Product Manager/Engineer
   - name: Muhammad Usama
