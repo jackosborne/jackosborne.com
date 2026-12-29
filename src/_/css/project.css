@@ -32,6 +32,15 @@
   border-top: none;
 }
 
+/* Release line: the year keeps the platform's weight, and the dot and
+   ampersand separators are muted like the commas in the lists. */
+#case-study .content-meta .release .mono {
+  font-weight: var(--font-weight-normal);
+}
+#case-study .content-meta .release__sep {
+  color: var(--color-ink-muted);
+}
+
 /* Team with roles: one person per entry, role muted under the name. */
 #case-study .content-meta ul.team-roles {
   display: grid;
@@ -540,8 +549,11 @@
     line-height: 0;
     font-family: var(--font-mono);
   }
-  #case-study .content-main .section-label:has(+ ol#footnotes) {
+  /* End matter (footnotes, then More case studies) and the project details
+     share one rhythm: a rule with --space-6 of air before it. */
+  #case-study .content-main > .section-label:has(+ ol#footnotes) {
     border-top: 1px solid var(--color-divider);
+    margin-top: var(--space-6);
     padding-top: calc(3 * var(--spacing-unit));
   }
 
@@ -704,6 +716,7 @@
 /* More from this product: the other studies in the homepage group. */
 #case-study .work-more {
   border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-6);
 }
 #case-study .work-more__heading {
   color: var(--color-ink-muted);

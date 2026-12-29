@@ -77,7 +77,7 @@
         {%- endif %}
 
         {%- if responsibilities %}
-        {% call accordion("acc-resp", "My role") %}
+        {% call accordion("acc-resp", "Role") %}
           <ul>
             {%- for role in responsibilities %}
             <li>{{ role }}</li>
@@ -89,7 +89,12 @@
         {%- if platform or year %}
         {#- Release: "Android & iOS · 2018"; work that never shipped reads "Prototype · iOS · 2018". #}
         {% call accordion("acc-platform", "Release") %}
-          <p>{{ ([("Prototype" if prototype else ""), platform] | select | join(" · ")) }}{% if year %}{% if platform or prototype %} · {% endif %}<span class="mono">{{ year }}</span>{% endif %}</p>
+          {%- set sep = ' <span class="release__sep">·</span> ' %}
+          {%- set parts = [] %}
+          {%- if prototype %}{% set parts = (parts.push("Prototype"), parts) %}{% endif %}
+          {%- if platform %}{% set parts = (parts.push(platform | escape | replace(", ", '<span class="release__sep">,</span> ') | replace(" &amp; ", ' <span class="release__sep">&amp;</span> ')), parts) %}{% endif %}
+          {%- if year %}{% set parts = (parts.push('<span class="mono">' + year + '</span>'), parts) %}{% endif %}
+          <p class="release">{{ parts | join(sep) | safe }}</p>
         {% endcall %}
         {%- endif %}
 
