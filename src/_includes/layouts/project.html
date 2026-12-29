@@ -76,9 +76,14 @@
 
         {%- if team %}
         {% call accordion("acc-team", "Team") %}
-          <ul>
+          {%- set teamRoles = (team | selectattr("role") | length) > 0 %}
+          <ul{% if teamRoles %} class="team-roles"{% endif %}>
             {%- for person in team %}
+            {%- if person.name %}
+            <li>{{ person.name }}{% if person.role %} <span class="team-roles__role">{{ person.role }}</span>{% endif %}</li>
+            {%- else %}
             <li>{{ person }}</li>
+            {%- endif %}
             {%- endfor %}
           </ul>
         {% endcall %}
