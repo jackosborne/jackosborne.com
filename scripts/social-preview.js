@@ -27,7 +27,7 @@ const PHONE_WIDTH = 410 * SCALE;
 const PAGE_WIDTH = 880 * SCALE;
 const OBJECT_HEIGHT = 440 * SCALE;
 const BACKGROUND = "#3e4045"; // --color-dark-stage
-const VERSION = "4";
+const VERSION = "5";
 
 const queue = new Map();
 
@@ -100,7 +100,7 @@ async function renderPreview(file, destination) {
   if (box.height / box.width > 1.6 || tallPage) {
     // A phone or a tall web page: in from the top and off the bottom, so the
     // part that identifies it is shown large.
-    width = tallPage ? PAGE_WIDTH : PHONE_WIDTH;
+    width = box.height / box.width > 1.6 ? PHONE_WIDTH : PAGE_WIDTH;
     height = Math.round(box.height * (width / box.width));
     left = Math.round((WIDTH - width) / 2);
     top = PADDING;
