@@ -441,6 +441,10 @@ Supported compositions:
 
 Choose the composition that best communicates the work; do not use variants merely to create visual variety.
 
+### Link previews
+
+Pages share one of two kinds of preview image. Pages that are not case studies use the name card, `/_/images/misc/social-card.png`: 2400 × 1260, on the dark canvas, with Jack's name, the role line and the domain. Each case study names one image with `socialImage` in its front matter (usually its homepage card image) and describes it with `socialImageAlt`. The build (`scripts/social-preview.js`) turns that image into a 2400 × 1260 JPEG on `--color-dark-stage`, so apps never crop or squash a device. Tall phones sit 64px (1x) in from the top and run off the bottom, as on the homepage. Other artwork is trimmed to its visible pixels and scaled to fit inside 64px of padding, unless it bleeds off one edge of its source, in which case it stays flush with that edge. Alt text describes the image, not the page title, which apps already show beside it.
+
 ### About page
 
 The About page uses the same shell but shifts to a more editorial typographic composition:

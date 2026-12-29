@@ -5,7 +5,7 @@ product: Foursquare Swarm
 shortcode: Foursquare / Swarm
 overview: The Swarm website had long been a static placeholder, simply redirecting users to the app store. The redevelopment aimed to create a versatile and engaging web platform that complemented the mobile app, offering users a more integrated and accessible experience.
 tags: ["casestudy", "fsqswarm"]
-socialImage: ""
+socialImage: /_/images/work/foursquare/swarm/website/card/featured.png
 socialImageAlt: ""
 banner:
   - url: /_/images/work/foursquare/swarm/website/banner/desktop1.png

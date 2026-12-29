@@ -5,7 +5,7 @@ product: Freelance
 shortcode: Freelance
 overview: Savewise helps people get more from their everyday purchases by bringing together shopping portals, cashback, card-linked offers and credit card rewards. It helps people compare offers, understand which rewards they can combine and work out the steps needed to use them, turning information spread across different services into a clearer plan for their next purchase.
 tags: ["casestudy", "freelance"]
-socialImage: ""
+socialImage: /_/images/work/freelance/savewise/card/phone.png
 socialImageAlt: ""
 highlights:
   - width: full
