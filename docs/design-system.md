@@ -457,13 +457,13 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, distribute Explore, Utilities and Elsewhere with equal gaps across the centred 40rem reading column. Left-align the links within each group. Reserve at least 64px on each side as the column narrows: Home sits in the left side and Email in the right.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, lay out Home, Explore, Utilities, Elsewhere and Contact as five sibling columns across the full wrapper, with equal gaps between them. Size each column to its longest link and left-align the links within it. The columns do not follow the reading column.
 
 - Home stays at the outer left edge, aligned with the header and copyright.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
 - Elsewhere lists LinkedIn, Twitter and GitHub in that order.
-- Contact holds Email alone, right-aligned to the outer edge, in line with the header email and Back to top. It returns to the left edge at 640px and below.
+- Contact holds Email alone, on the outer right edge, in line with the header email and Back to top. It returns to the left edge at 640px and below.
 
 At rest, only the current page uses primary ink. All other links, including Email, use muted ink. Hover brings links to primary ink and adds an underline.
 
