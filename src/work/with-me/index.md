@@ -1,6 +1,6 @@
 ---
 title: With Me
-metaDesc: "Jack Osborne’s ‘Work With Me’ outlines his leadership philosophy, design principles, and team rituals—a transparent README on how he collaborates, decides, and builds trust."
+metaDesc: "How I work with teams: my leadership philosophy, design principles and team rituals, written as an open README on how I collaborate, decide and build trust."
 product: Work
 ---
 

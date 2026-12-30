@@ -1,4 +1,5 @@
 ---
+metaDesc: "A Scottish product designer in Brooklyn with over fifteen years of experience, moving between hands-on craft and leadership as the work needs."
 title: About
 layout: "layouts/about.html"
 css:
