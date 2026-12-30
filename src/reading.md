@@ -1,6 +1,6 @@
 ---
 title: "Reading"
-metaDesc: "A curated reading list of design classics and modern insights—from Müller-Brockmann to Kenya Hara—covering typography, systems thinking, user experience, and creative leadership."
+metaDesc: "Books that shaped my design career, from Müller-Brockmann to Kenya Hara, on typography, systems thinking, user experience and creative leadership."
 layout: "layouts/reading.html"
 css:
   - /_/css/reading.min.css
