@@ -459,8 +459,9 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's edges, so its links always start on the text's left edge when they sit beside Home:
 
-- From 1024px: Home in the left margin, Explore on the left edge of the 40rem reading column, and Contact on the outer right edge. Space Explore, Utilities, Elsewhere and Contact with equal gaps between them.
-- Below 1024px: everything stacks at the page gutter, because the margin is too narrow for Home to sit clearly apart from Explore.
+- From 920px: Home in the left margin, Explore on the left edge of the 40rem reading column, and Contact on the outer right edge. Space Explore, Utilities, Elsewhere and Contact with equal gaps between them.
+- From 744px to 919px: the same five columns, with equal gaps between all of them. The margin is too narrow to keep Home beside the reading column, so Explore sits clearly to the right of its edge.
+- Below 744px: everything stacks at the page gutter.
 
 The groups:
 
@@ -468,7 +469,7 @@ The groups:
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
 - Elsewhere lists LinkedIn, Twitter and GitHub in that order.
-- Contact holds the full email address alone, on the outer right edge, in line with the header email and Back to top. It copies the address with the same confirmation as the header, through `partials/copy-email.html`. It returns to the left edge below 1024px.
+- Contact holds the full email address alone, on the outer right edge, in line with the header email and Back to top. It copies the address with the same confirmation as the header, through `partials/copy-email.html`. It returns to the left edge below 744px.
 
 At rest, only the current page uses primary ink. All other links, including the email address, use muted ink. Hover brings links to primary ink and adds an underline.
 
@@ -531,7 +532,7 @@ Cards may scale subtly as part of a scroll-linked effect, provided the motion re
 - Project gap tightens to 24px.
 - Three-phone rows simplify to the central phone. Savewise retains its shared browser-and-phone composition.
 - Topography is hidden.
-- Footer navigation is one column (up to 1023px).
+- Footer navigation is one column (up to 743px).
 
 ### Tablet: 641–1023px
 
