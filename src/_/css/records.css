@@ -58,6 +58,15 @@
   border-radius: var(--radius-small);
 }
 
+/* Keep every sleeve and vinyl on its own layer. Without this, each hover makes
+   the browser split and redraw the grid around the card, which feels slow. */
+@media (hover: hover) and (pointer: fine) {
+  .record-card__sleeve,
+  .record-card__vinyl {
+    will-change: transform;
+  }
+}
+
 .record-card__sleeve {
   position: relative;
   z-index: 2;
