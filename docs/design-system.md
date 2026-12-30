@@ -457,19 +457,23 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, lay out Home, Explore, Utilities, Elsewhere and Contact as five sibling columns across the full wrapper, with the links left-aligned within each. From 1140px, where the header becomes three columns, start Explore on the left edge of the 40rem reading column, in line with the header navigation and body text, and space the starts of Utilities, Elsewhere and Contact evenly across the rest. Below 1140px, use equal gaps between the columns.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's three-column grid, so its links always start on the text's left edge when they sit beside the name:
+
+- From 1360px: Home in the left margin, Contact in the right margin, and Explore, Utilities and Elsewhere spread with equal gaps across the 40rem reading column.
+- From 1024px to 1359px: the same three columns, with the middle groups stacked in one column on the reading column's left edge, 24px between groups. Spreading them any narrower crowds the email address.
+- Below 1024px: everything stacks at the page gutter, because the margin is too narrow for the name.
 
 - Home reads “Jack Osborne” and stays at the outer left edge, aligned with the name in the header and the copyright.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
 - Elsewhere lists LinkedIn, Twitter and GitHub in that order.
-- Contact holds the full email address alone, on the outer right edge, in line with the header email and Back to top. It copies the address with the same confirmation as the header, through `partials/copy-email.html`. It returns to the left edge at 640px and below.
+- Contact holds the full email address alone, on the outer right edge, in line with the header email and Back to top. It copies the address with the same confirmation as the header, through `partials/copy-email.html`. It returns to the left edge below 1024px.
 
 At rest, only the current page uses primary ink. All other links, including the email address, use muted ink. Hover brings links to primary ink and adds an underline.
 
 On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
 
-On mobile, stack Home, Explore, Utilities, Elsewhere and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
+When stacked, order the groups Home, Explore, Utilities, Elsewhere and Contact, with 24px between them. Keep 8px between links within each group at every width. At 640px and below, use 24px top padding, left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
 
 ## Interaction and motion
 
@@ -526,7 +530,7 @@ Cards may scale subtly as part of a scroll-linked effect, provided the motion re
 - Project gap tightens to 24px.
 - Three-phone rows simplify to the central phone. Savewise retains its shared browser-and-phone composition.
 - Topography is hidden.
-- Footer navigation becomes one column.
+- Footer navigation is one column (up to 1023px).
 
 ### Tablet: 641–1023px
 

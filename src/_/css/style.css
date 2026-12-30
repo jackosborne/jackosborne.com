@@ -579,18 +579,31 @@ footer[role="contentinfo"] > .wrapper {
 /* Footer */
 .site-footer-nav {
   display: grid;
-  /* Equal gaps between columns: Home on the left edge, Email on the right. */
-  grid-template-columns: repeat(5, auto);
-  justify-content: space-between;
-  gap: var(--layout-gap);
+  row-gap: var(--space-3);
 }
 
-/* With the three-column header, the second column starts on the reading
-   column's left edge and the rest divide the remaining width evenly. */
-@media screen and (min-width: 1140px) {
+.footer-groups {
+  display: grid;
+  row-gap: var(--space-3);
+}
+
+/* Name and email take the margins, with every other link in one column on the
+   reading column's left edge. Below this the margin is too narrow for the name. */
+@media screen and (min-width: 1024px) {
   .site-footer-nav {
-    grid-template-columns: calc((100% - var(--reading-width)) / 2) repeat(3, minmax(0, 1fr)) auto;
-    column-gap: 0;
+    grid-template-columns: minmax(0, 1fr) min(100%, var(--reading-width)) minmax(0, 1fr);
+  }
+
+  .site-footer-nav > :last-child {
+    justify-self: end;
+  }
+}
+
+/* The links spread across the reading column once the email has room beside it. */
+@media screen and (min-width: 1360px) {
+  .footer-groups {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
   }
 }
 
@@ -606,6 +619,12 @@ footer[role="contentinfo"] > .wrapper {
 
 .footer-email {
   position: relative;
+}
+
+@media screen and (max-width: 1023px) {
+  .footer-email .email {
+    justify-items: start;
+  }
 }
 
 .site-footer a,
@@ -668,15 +687,6 @@ footer[role="contentinfo"] .copyright {
   footer[role="contentinfo"] {
     padding-top: var(--space-3);
     padding-bottom: var(--space-4);
-  }
-
-  .site-footer-nav {
-    grid-template-columns: 1fr;
-    row-gap: var(--space-3);
-  }
-
-  .footer-email .email {
-    justify-items: start;
   }
 
   .site-footer .copyright,
