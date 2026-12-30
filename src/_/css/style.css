@@ -579,15 +579,23 @@ footer[role="contentinfo"] > .wrapper {
 /* Footer */
 .site-footer-nav {
   display: grid;
-  /* Reserve matching side gutters for Home and the empty right side. */
-  grid-template-columns: 1fr min(var(--reading-width), 100% - var(--space-16)) 1fr;
+  row-gap: var(--space-3);
 }
 
-.footer-groups {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: var(--layout-gap);
+/* Tablets: five columns. The auto columns share the spare width, so the gaps
+   between them are equal. The narrowest is an iPad mini in portrait. */
+@media screen and (min-width: 744px) {
+  .site-footer-nav {
+    grid-template-columns: repeat(4, auto) max-content;
+  }
+}
+
+/* Once the left margin has room for Home, About starts on the reading column's
+   left edge and the gaps from there to the email stay equal. */
+@media screen and (min-width: 920px) {
+  .site-footer-nav {
+    grid-template-columns: calc((100% - var(--reading-width)) / 2) repeat(3, auto) max-content;
+  }
 }
 
 .footer-col ul.footer-links {
@@ -598,6 +606,16 @@ footer[role="contentinfo"] > .wrapper {
 
 .footer-links li + li {
   margin-top: var(--space-1);
+}
+
+.footer-email {
+  position: relative;
+}
+
+@media screen and (max-width: 743px) {
+  .footer-email .email {
+    justify-items: start;
+  }
 }
 
 .site-footer a,
@@ -626,7 +644,8 @@ footer[role="contentinfo"] a.active {
 footer[role="contentinfo"] .copyright {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* The monospaced years make the copyright line taller, so match baselines. */
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2);
   margin-top: var(--space-9);
@@ -660,12 +679,6 @@ footer[role="contentinfo"] .copyright {
   footer[role="contentinfo"] {
     padding-top: var(--space-3);
     padding-bottom: var(--space-4);
-  }
-
-  .site-footer-nav,
-  .footer-groups {
-    grid-template-columns: 1fr;
-    row-gap: var(--space-3);
   }
 
   .site-footer .copyright,

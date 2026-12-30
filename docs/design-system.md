@@ -457,18 +457,25 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, distribute Explore, Utilities and Contact with equal gaps across the centred 40rem reading column. Left-align the links within each group. Reserve at least 64px on each side as the column narrows, leaving the right side empty.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's edges, so its links always start on the text's left edge when they sit beside Home:
 
-- Home stays at the outer left edge, aligned with the header and copyright.
+- From 920px: Home in the left margin, Explore on the left edge of the 40rem reading column, and Contact on the outer right edge. Space Explore, Utilities, Elsewhere and Contact with equal gaps between them.
+- From 744px to 919px: the same five columns, with equal gaps between all of them. The margin is too narrow to keep Home beside the reading column, so Explore sits clearly to the right of its edge.
+- Below 744px: everything stacks at the page gutter.
+
+The groups:
+
+- Home stays at the outer left edge, aligned with the name in the header and the copyright. It reads “Home” here, because it sits among other page links; the header keeps the name.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
-- Contact lists LinkedIn, Twitter and Email in that order.
+- Elsewhere lists LinkedIn, Twitter and GitHub in that order.
+- Contact holds the full email address alone, on the outer right edge, in line with the header email and Back to top. It copies the address with the same confirmation as the header, through `partials/copy-email.html`. It returns to the left edge below 744px.
 
-At rest, only the current page uses primary ink. All other links, including Email, use muted ink. Hover brings links to primary ink and adds an underline.
+At rest, only the current page uses primary ink. All other links, including the email address, use muted ink. Hover brings links to primary ink and adds an underline.
 
-On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
+On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row, on the same text baseline as the copyright. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
 
-On mobile, stack Home, Explore, Utilities and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
+When stacked, order the groups Home, Explore, Utilities, Elsewhere and Contact, with 24px between them. Keep 8px between links within each group at every width. At 640px and below, use 24px top padding, left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
 
 ## Interaction and motion
 
@@ -525,7 +532,7 @@ Cards may scale subtly as part of a scroll-linked effect, provided the motion re
 - Project gap tightens to 24px.
 - Three-phone rows simplify to the central phone. Savewise retains its shared browser-and-phone composition.
 - Topography is hidden.
-- Footer navigation becomes one column.
+- Footer navigation is one column (up to 743px).
 
 ### Tablet: 641–1023px
 
@@ -607,7 +614,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Editorial table | `.prose table`, `.data-table` | `style.css` | Implemented and reusable; Markdown tables inherit the prose contract, while standalone tables opt in with `.data-table`. Includes quiet borders, generous cells, and alternating row surfaces by default; case studies use the header surface and horizontal-divider treatment documented below. |
 | Editorial figure | `.prose figure.img` | `style.css` | Implemented and reusable; use the `.bg` wrapper for the shared stage surface and pair captions with an optional muted secondary `<span>`. Combine with `.breakout` for grid-width media. |
 | Site header and navigation | `.site-header`, `.site-nav`, `header[role="banner"]` | `style.css` | Implemented; uses the 24-track Home/context/email composition with a dynamic current-page hierarchy. |
-| Copy confirmation | `.email__feedback`, `.copy-status` | `style.css`, `partials/header.html`, `header.js` | Implemented as a vertical text transition within the header email action, paired with a polite visually hidden live region. |
+| Copy confirmation | `.email__feedback`, `.copy-status` | `style.css`, `partials/copy-email.html`, `header.js` | Implemented as a vertical text transition within the header and footer email actions, paired with a polite visually hidden live region. |
 | Site footer | `.site-footer`, `footer[role="contentinfo"]` | `style.css` | Implemented. |
 | Interior page introduction | `.page-intro` | `style.css`, `partials/page-intro.html` | Implemented; use the macro for the standard structure and its caller block for local additions. |
 | Homepage introduction | `.hero` | `home.css` | Implemented from the new homepage prototype. |
