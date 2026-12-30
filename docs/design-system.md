@@ -287,11 +287,11 @@ The four-column composition governs alignment more than density; the 24-track im
 | Small | 12px | Product logos |
 | Card mobile | 24px | Project stages at 640px and below |
 | Card desktop | 32px | Project stages above 640px |
-| Pill | 999px | Read More, statuses, compact reveal labels |
+| Pill | 999px | Get to know me, statuses, compact reveal labels |
 
 Project stages are the dominant shape. Do not scatter rounded containers around ordinary text sections. Pills signal small actions or metadata, not general decoration.
 
-Inline editorial links remain ordinary underlined text. Do not turn a prose link into a pill merely to increase emphasis. Pills are appropriate for compact standalone actions such as Read More, picker controls, and View full scan on a ticket reverse.
+Inline editorial links remain ordinary underlined text. Do not turn a prose link into a pill merely to increase emphasis. Pills are appropriate for compact standalone actions such as Get to know me, picker controls, and View full scan on a ticket reverse.
 
 The shared interface is mostly flat. Avoid shadows on buttons, navigation, text, and project cards. A very soft shadow may be used on a freestanding product logo or an image that genuinely needs separation from its stage, but it should be rare and visually quiet.
 
@@ -317,7 +317,7 @@ The header uses the same centered `40rem` reading column as editorial content, w
 
 The hero is a centered personal statement, not a product-marketing masthead. The header name is its visible subject, so the visible statement starts at the role (“Digital Product Designer with…”); “Jack Osborne is a ” stays in the H1 as visually hidden text, so search results and screen readers still get the full sentence. Don't show the name twice above the fold. It spans the grid, caps its line length at roughly `32ch`, and uses regular-weight display type.
 
-The only primary action is a neutral pill beneath the statement. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. It follows the shared [hover and press](#hover-and-press) response for compact controls. Keep the control flat; it does not need elevation or a shadow.
+The only primary action is a neutral pill beneath the statement. It reads “Get to know me” (sentence case, like every control) and leads to About, the only route there above the fold, so keep it. Jack chose this label on 29 December over “Read More”, “More about me” and Scots variants: it is the friendliest and covers whatever About grows into. Its current specification uses a 44px minimum height, 16px text, 16px horizontal padding, and the shared subtle-fill tokens. It follows the shared [hover and press](#hover-and-press) response for compact controls. Keep the control flat; it does not need elevation or a shadow.
 
 The hero’s bottom spacing uses the homepage section spacing (96px, increasing to 128px on desktop), followed by the product header’s existing inset; avoid adding a second decorative spacer. Mobile retains its 112px hero bottom spacing.
 
@@ -559,7 +559,7 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Use native links for navigable project cards and buttons only for in-page actions.
 - Every interactive project card needs a descriptive `aria-label` or equivalent accessible name.
 - Replace placeholder image alt text such as `alt="text"`. Decorative duplicate imagery should use empty alt text; meaningful project imagery should describe what the image communicates.
-- Maintain at least a 44px touch target for primary mobile actions. Read More has a minimum height of 44px.
+- Maintain at least a 44px touch target for primary mobile actions. Get to know me has a minimum height of 44px.
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
@@ -618,7 +618,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Site footer | `.site-footer`, `footer[role="contentinfo"]` | `style.css` | Implemented. |
 | Interior page introduction | `.page-intro` | `style.css`, `partials/page-intro.html` | Implemented; use the macro for the standard structure and its caller block for local additions. |
 | Homepage introduction | `.hero` | `home.css` | Implemented from the new homepage prototype. |
-| Neutral homepage action | `.button-link.hero__cta` | `style.css`, `home.css` | Read More uses the shared `.button-link` pill (44px minimum height, subtle fill, medium weight, line-height 1); `.hero__cta` only places it in the hero. Keep it flat without a shadow. |
+| Neutral homepage action | `.button-link.hero__cta` | `style.css`, `home.css` | Get to know me uses the shared `.button-link` pill (44px minimum height, subtle fill, medium weight, line-height 1); `.hero__cta` only places it in the hero. Keep it flat without a shadow. |
 | Topographic reveal | `.topography-trigger`, `.topography-map` | `home.css` | Implemented for the homepage location text. Keep it specific to the homepage. |
 | Career/product group | `.product`, `.product__header` | `home.css` | Implemented; homepage-specific until another page demonstrates reuse. |
 | Homepage project grid | `.product__projects` | `home.css` | Implemented as a responsive one/two-column composition within the 1320px homepage container. |
