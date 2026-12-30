@@ -17,7 +17,7 @@
           <div class="slider__viewport" id="slider-viewport">
             <div class="slider__track" id="slider-track">
               {% for s in pechakucha %}
-                <article class="slide" aria-label="{{ s.title }}">
+                <article class="slide" aria-label="Slide {{ loop.index }} of {{ pechakucha | length }}: {{ s.title }}">
                   <div class="media">
                     {% if s.image %}
                       {% responsiveImage s.image, s.alt, "(min-width: 1140px) min(40vw, 655px), (min-width: 992px) min(48vw, 640px), (min-width: 768px) min(60vw, 600px), calc(100vw - 64px)", "pechakucha" %}
