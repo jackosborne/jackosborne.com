@@ -27,6 +27,13 @@
 {% if not metaDesc and summary %}
   {% set metaDesc = summary %}
 {% endif %}
+{# Blog posts without their own description use the post's excerpt, cut to fit search results. #}
+{% if not metaDesc and isBlogPost %}
+  {% set postText = (excerpt or content or '') | striptags | replace('\n', ' ') | trim %}
+  {% if postText %}
+    {% set metaDesc = postText | truncate(155, false, '…') %}
+  {% endif %}
+{% endif %}
 {% if not metaDesc %}
   {% set metaDesc = site.description %}
 {% endif %}
@@ -90,3 +97,24 @@
 <meta name="twitter:image:alt" content="{{ socialAlt }}" />
 
 <link rel="icon" href="/_/images/misc/favicon.svg" type="image/svg+xml" />
+
+{# Structured data: who the site belongs to, on the homepage. #}
+{% if isHome %}
+{% set person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": site.name,
+  "url": site.url,
+  "jobTitle": "Product Designer",
+  "description": site.description,
+  "image": site.url + "/_/images/about/profile/featured.png",
+  "homeLocation": { "@type": "Place", "name": "Brooklyn, New York" },
+  "birthPlace": { "@type": "Place", "name": "Greenock, Scotland" },
+  "sameAs": [
+    "https://www.linkedin.com/in/jackosborne/",
+    "https://github.com/jackosborne",
+    "https://twitter.com/jackosborne"
+  ]
+} %}
+<script type="application/ld+json">{{ person | dump | safe }}</script>
+{% endif %}
