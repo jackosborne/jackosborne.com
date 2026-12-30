@@ -570,6 +570,28 @@ html.skip-entrance body#home main[role="main"] {
   }
 }
 
+/* Savewise on phones: the laptop is too small to read at this width, so the
+   split stage shows the phone alone, sized like the other single-phone cards. */
+@media (max-width: 640px) {
+  .work-card--split-stage .work-card__mock.laptop {
+    display: none;
+  }
+
+  .work-card--split-stage .work-card__composition {
+    display: flex;
+    justify-content: center;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .work-card--split-stage .work-card__composition .work-card__mock.phone {
+    position: static;
+    height: 100%;
+  }
+}
+
 @media (max-width: 640px) {
   .home-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
