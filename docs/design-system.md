@@ -457,14 +457,14 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's edges, so its links always start on the text's left edge when they sit beside the name:
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's edges, so its links always start on the text's left edge when they sit beside Home:
 
 - From 1024px: Home in the left margin, Explore on the left edge of the 40rem reading column, and Contact on the outer right edge. Space Explore, Utilities, Elsewhere and Contact with equal gaps between them.
-- Below 1024px: everything stacks at the page gutter, because the margin is too narrow for the name.
+- Below 1024px: everything stacks at the page gutter, because the margin is too narrow for Home to sit clearly apart from Explore.
 
 The groups:
 
-- Home reads “Jack Osborne” and stays at the outer left edge, aligned with the name in the header and the copyright.
+- Home stays at the outer left edge, aligned with the name in the header and the copyright. It reads “Home” here, because it sits among other page links; the header keeps the name.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
 - Elsewhere lists LinkedIn, Twitter and GitHub in that order.

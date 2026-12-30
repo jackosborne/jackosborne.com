@@ -582,9 +582,9 @@ footer[role="contentinfo"] > .wrapper {
   row-gap: var(--space-3);
 }
 
-/* The name takes the left margin and About starts on the reading column's left
+/* Home takes the left margin and About starts on the reading column's left
    edge. The auto columns share the spare width, so the gaps from there to the
-   email are equal. Below this the margin is too narrow for the name. */
+   email are equal. Below this the left margin gets too narrow. */
 @media screen and (min-width: 1024px) {
   .site-footer-nav {
     grid-template-columns: calc((100% - var(--reading-width)) / 2) repeat(3, auto) max-content;
