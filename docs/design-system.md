@@ -514,7 +514,7 @@ Every rounded, filled surface that can be clicked responds the same way, with on
 - Keyboard focus uses a 3px dark outline with a 6px offset.
 - Disabled/coming-soon projects do not scale or reveal a project label; they may show a persistent muted status pill.
 
-Project labels are hidden at rest and reveal only on pointer hover or keyboard focus. Under reduced motion, reveal labels immediately without translating them, suppress the pressed scale, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
+Project labels are hidden at rest and reveal on pointer hover or keyboard focus. On touch screens (`hover: none`) they are always visible, because a phone can't hover and the card would otherwise be an unlabelled screenshot (Jack, 29 December; chosen over persistent captions under each card). Under reduced motion, reveal labels immediately without translating them, suppress the pressed scale, and preserve focus and color feedback. Keep responsive image hints synchronized with the rendered device size, including the central image retained when multi-phone rows collapse.
 
 ### Scroll response
 
@@ -624,7 +624,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Homepage project grid | `.product__projects` | `home.css` | Implemented as a responsive one/two-column composition within the 1320px homepage container. |
 | Homepage project stage | `.work-card` | `home.css` | Linked cards use responsive project imagery. The entire card uses the shared large-surface hover and press response. |
 | Stage compositions | `.work-card--*` | `home.css` | The pattern library shares the Hypertrending, Website and Savewise card templates with the homepage and displays the selected card’s rendered HTML. |
-| Project label | `.work-card__text` | `home.css` | Linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, while remaining hidden at rest. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
+| Project label | `.work-card__text` | `home.css` | Linked cards retain descriptive accessible names. Project labels reveal on hover-capable pointers and keyboard focus, hidden at rest; on touch screens (`hover: none`) they are always visible. Position them at the bottom-left with a fluid 24–32px inset, separate from centered artwork, and use a subtle 4px entrance. |
 | Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline when a case study is unavailable; do not style it as an action or overlay it on project imagery. |
 | Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners never change colour or scale; only the play/pause button responds. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
