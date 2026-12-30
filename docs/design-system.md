@@ -457,18 +457,19 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, distribute Explore, Utilities and Contact with equal gaps across the centred 40rem reading column. Left-align the links within each group. Reserve at least 64px on each side as the column narrows, leaving the right side empty.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, distribute Explore, Utilities and Elsewhere with equal gaps across the centred 40rem reading column. Left-align the links within each group. Reserve at least 64px on each side as the column narrows: Home sits in the left side and Email in the right.
 
 - Home stays at the outer left edge, aligned with the header and copyright.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
-- Contact lists LinkedIn, Twitter and Email in that order.
+- Elsewhere lists LinkedIn, Twitter and GitHub in that order.
+- Contact holds Email alone, right-aligned to the outer edge, in line with the header email and Back to top. It returns to the left edge at 640px and below.
 
 At rest, only the current page uses primary ink. All other links, including Email, use muted ink. Hover brings links to primary ink and adds an underline.
 
 On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
 
-On mobile, stack Home, Explore, Utilities and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
+On mobile, stack Home, Explore, Utilities, Elsewhere and Contact in one column with 24px top padding and 24px between groups. Keep 8px between links within each group. Left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
 
 ## Interaction and motion
 

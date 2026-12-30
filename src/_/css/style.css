@@ -579,7 +579,7 @@ footer[role="contentinfo"] > .wrapper {
 /* Footer */
 .site-footer-nav {
   display: grid;
-  /* Reserve matching side gutters for Home and the empty right side. */
+  /* Matching side gutters: Home on the left edge, Email on the right. */
   grid-template-columns: 1fr min(var(--reading-width), 100% - var(--space-16)) 1fr;
 }
 
@@ -588,6 +588,10 @@ footer[role="contentinfo"] > .wrapper {
   grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   gap: var(--layout-gap);
+}
+
+.footer-col--end {
+  justify-self: end;
 }
 
 .footer-col ul.footer-links {
@@ -666,6 +670,10 @@ footer[role="contentinfo"] .copyright {
   .footer-groups {
     grid-template-columns: 1fr;
     row-gap: var(--space-3);
+  }
+
+  .footer-col--end {
+    justify-self: start;
   }
 
   .site-footer .copyright,
