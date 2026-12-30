@@ -2,7 +2,10 @@
 title: With Me
 metaDesc: "How I work with teams: my leadership philosophy, design principles and team rituals, written as an open README on how I collaborate, decide and build trust."
 product: Work
+js:
+  - /_/js/table-of-contents.min.js
 ---
+{% from "partials/table-of-contents.html" import tableOfContents %}
 
 I didn’t take a straight path into design. Honestly, I didn’t even know there was a path. I left high school without much to brag about, and for me, a computer was just a place to play games. No plan, no roadmap, no sense that I might one day work in tech. Then I stumbled into a multimedia design course at my local college, thanks Judy, and it was like someone switched the lights on. I felt that spark, the thrill of making something that didn’t exist five minutes before, and it's something I've been chasing ever since.
 
@@ -10,14 +13,14 @@ I started my career doing front-end design and development, which gave me a grou
 
 This README<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> is for two audiences: my future team, and those considering working with me. For teammates, it’s a guide to how I show up day to day. For employers, it’s a window into how I think about leadership, design, and impact. These views are entirely my own and not representative of my employer.
 
-<p class="section-label"><span class="mono">00</span>&mdash;Table of contents</p>
-
-- [Guiding Principles](#guiding-principles)
-- [Feedback & Communication](#feedback--communication)
-- [Decision Making](#decision-making)
-- [Working Style](#working-style)
-- [Team Rituals](#team-rituals)
-- [Strengths & Growth Areas](#strengths--growth-areas)
+{{ tableOfContents([
+  { id: "guiding-principles", title: "Guiding Principles" },
+  { id: "feedback--communication", title: "Feedback & Communication" },
+  { id: "decision-making", title: "Decision Making" },
+  { id: "working-style", title: "Working Style" },
+  { id: "team-rituals", title: "Team Rituals" },
+  { id: "strengths--growth-areas", title: "Strengths & Growth Areas" }
+], "00") }}
 
 
 <div id="guiding-principles" class="">

@@ -1,32 +1,4 @@
 (() => {
-  const sectionLinks = [...document.querySelectorAll("[data-pattern-section]")];
-  const sections = sectionLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-
-  const setActiveSection = (id) => {
-    sectionLinks.forEach((link) => {
-      const active = link.getAttribute("href") === `#${id}`;
-      link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
-  };
-
-  if ("IntersectionObserver" in window) {
-    const visible = new Map();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
-        else visible.delete(entry.target.id);
-      });
-      const current = [...visible.entries()].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
-      if (current) setActiveSection(current[0]);
-    }, { rootMargin: "-18% 0px -62% 0px" });
-    sections.forEach((section) => observer.observe(section));
-  }
-  setActiveSection(sections[0]?.id);
-
   const bindSwitcher = (selector, attribute, onChange) => {
     const switcher = document.querySelector(selector);
     if (!switcher) return;

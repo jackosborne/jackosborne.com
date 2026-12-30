@@ -314,6 +314,7 @@ h3 {
 
 h5,
 .section-label,
+.toc__title,
 time,
 .post-meta {
   color: var(--color-ink-muted);
@@ -1462,4 +1463,75 @@ ul#footnotes {
   width: var(--media-width);
   max-width: none;
   margin-inline: calc((100% - var(--media-width)) / 2);
+}
+
+/* ==========================================================================
+   TABLE OF CONTENTS
+   One component, two placements. By default it is a vertical list where it
+   sits in the page. From 1140px .toc fills the full height of the left gutter,
+   so .toc__inner can stick beside the text. The page sets the space around the
+   list; the nearest positioned ancestor must be the reading-column grid.
+   ========================================================================== */
+.toc .toc__title {
+  margin: 0 0 var(--space-3);
+}
+
+.toc .toc__list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc .toc__list li {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.toc .toc__list li::before {
+  color: var(--color-ink-muted);
+  content: "\2014" / "";
+}
+
+@media screen and (min-width: 1140px) {
+  .grid.reading-layout:has(.toc) {
+    position: relative;
+  }
+
+  .toc {
+    bottom: 0;
+    font-size: var(--font-size-base);
+    left: 0;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    width: calc((100% - var(--reading-width)) / 2);
+  }
+
+  .toc .toc__inner {
+    padding-right: var(--space-3);
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .toc .toc__list {
+    gap: var(--space-1);
+  }
+
+  .toc .toc__list li::before {
+    content: none;
+  }
+
+  .toc .toc__list a {
+    color: var(--color-ink-muted);
+    text-decoration-color: currentColor;
+    text-decoration-line: none;
+  }
+
+  .toc .toc__list a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+  }
 }

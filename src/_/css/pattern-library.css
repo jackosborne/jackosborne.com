@@ -3,64 +3,22 @@ body#pattern .page-intro {
 }
 
 /* The shell shares the reading column used by the site header and page
-   intro, so the contents rail sits in the left gutter and every section
-   starts on the same left edge as the title above it. */
+   intro, so the table of contents (.toc in style.css) can use the left
+   gutter and every section starts on the same left edge as the title above it. */
 body#pattern .pattern-shell {
   --reading-width: 40rem;
   align-items: start;
   column-gap: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(100%, var(--reading-width)) minmax(0, 1fr);
+  position: relative;
 }
 
-body#pattern .pattern-index {
-  grid-column: 1;
-  padding-right: var(--space-4);
-  position: sticky;
-  top: var(--space-4);
-}
-
-body#pattern .pattern-index ol,
 body#pattern .pattern-swatches,
 body#pattern .pattern-spacing {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-body#pattern .pattern-index ol {
-  display: grid;
-  gap: calc(0.5 * var(--space-1));
-}
-
-body#pattern .pattern-index .pattern-kicker {
-  color: var(--color-ink-muted);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: normal;
-  text-transform: uppercase;
-}
-
-body#pattern .pattern-index a {
-  align-items: center;
-  color: var(--color-ink-muted);
-  display: inline-flex;
-  text-decoration: none;
-  transition: color var(--duration-fast) ease;
-}
-
-body#pattern .pattern-index a.is-active {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: var(--link-underline-offset);
-}
-
-body#pattern .pattern-index a:hover,
-body#pattern .pattern-index a:focus-visible {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: var(--link-underline-offset);
 }
 
 body#pattern .pattern-content {
@@ -621,31 +579,10 @@ body#pattern .pattern-motion-demo button:focus-visible span {
     grid-column: 2;
   }
 
-  body#pattern .pattern-index {
-    grid-column: 1 / -1;
-    background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 0;
-    margin-bottom: var(--space-9);
-    margin-left: calc(-1 * var(--space-4));
-    margin-right: calc(-1 * var(--space-4));
-    overflow-x: auto;
-    padding: var(--space-1) var(--space-4);
-    position: sticky;
-    top: 0;
-    z-index: 3;
+  body#pattern .toc {
+    grid-column: 2;
+    margin-bottom: var(--space-12);
   }
-
-  body#pattern .pattern-index ol {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: var(--space-3);
-    /* Line the first link up with the reading column below. */
-    margin-left: calc((100% - min(100%, var(--reading-width))) / 2);
-    width: max-content;
-  }
-
-  body#pattern .pattern-index .pattern-kicker { display: none; }
 
   body#pattern .pattern-media-contained,
   body#pattern .pattern-breakout-context {
