@@ -309,6 +309,13 @@
     }
   }
 
+  /* In the text, the table of contents is spaced like a numbered chapter. */
+  @media screen and (max-width: 1139px) {
+    #case-study .content-main > .toc {
+      margin-top: var(--project-chapter-space);
+    }
+  }
+
   /* Images (multi) */
   #case-study .content-main .img div.multi {
     display: flex;
@@ -384,13 +391,13 @@
   #case-study .content-main ul {
     list-style-type: none;
   }
-  #case-study .content-main ul:not(.quotes, .reward-stack, .work-more__list) li {
+  #case-study .content-main ul:not(.quotes, .reward-stack, .work-more__list, .toc__list) li {
     padding-bottom: calc(1 * var(--spacing-unit));
   }
-  #case-study .content-main ul:not(.quotes, .reward-stack, .work-more__list) li:last-child {
+  #case-study .content-main ul:not(.quotes, .reward-stack, .work-more__list, .toc__list) li:last-child {
     padding-bottom: 0;
   }
-  #case-study .content-main ul:not(.quotes, .reward-stack, .work-more__list) li:before {
+  #case-study .content-main ul:not(.quotes, .reward-stack, .work-more__list, .toc__list) li:before {
     display: inline-block;
     color: var(--color-ink-muted);
     content: "—";

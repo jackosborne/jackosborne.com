@@ -275,9 +275,11 @@ time,
   font-variant-numeric: tabular-nums;
 }
 
-/* Leave room above anything reached through an in-page link. */
+/* Everything reached through an in-page link (sections, headings, footnotes
+   and their return links) lands the same distance from the top. Browsers
+   measure to the target's box, so keep space above a target outside it. */
 :where(h2, h3, h4, :target) {
-  scroll-margin-top: var(--space-4);
+  scroll-margin-top: var(--anchor-offset);
 }
 
 h1,
@@ -314,6 +316,7 @@ h3 {
 
 h5,
 .section-label,
+.toc__title,
 time,
 .post-meta {
   color: var(--color-ink-muted);
@@ -847,6 +850,8 @@ main[role="main"] header {
 .prose h4 {
   margin-bottom: var(--space-2);
   padding-top: var(--space-4);
+  /* Discount the padding above, so the words land at --anchor-offset. */
+  scroll-margin-top: calc(var(--anchor-offset) - var(--space-4));
   text-wrap: balance;
 }
 
@@ -974,6 +979,12 @@ main[role="main"] header {
   color: var(--color-ink-muted);
   font-size: var(--font-size-lead);
   line-height: var(--line-height-base);
+}
+
+/* Lists have no bottom margin, and .prose > * + * only spaces direct
+   children, so a paragraph after a list inside a section needs its own gap. */
+.article-prose :is(ul, ol):not([class]) + p {
+  margin-top: var(--prose-flow);
 }
 
 body#blog-post {
@@ -1462,4 +1473,76 @@ ul#footnotes {
   width: var(--media-width);
   max-width: none;
   margin-inline: calc((100% - var(--media-width)) / 2);
+}
+
+/* ==========================================================================
+   TABLE OF CONTENTS
+   One component, two placements. By default it is a vertical list where it
+   sits in the page. From 1140px .toc fills the full height of the left gutter,
+   so .toc__inner can stick beside the text. The page sets the space around the
+   list; the nearest positioned ancestor must be the reading-column grid.
+   ========================================================================== */
+.toc .toc__title {
+  margin: 0 0 var(--space-3);
+}
+
+.toc .toc__list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc .toc__list li {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.toc .toc__list li::before {
+  color: var(--color-ink-muted);
+  content: "\2014" / "";
+}
+
+@media screen and (min-width: 1140px) {
+  .grid.reading-layout:has(.toc) {
+    position: relative;
+  }
+
+  .toc {
+    bottom: 0;
+    font-size: var(--font-size-base);
+    left: 0;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    width: calc((100% - var(--reading-width)) / 2);
+  }
+
+  .toc .toc__inner {
+    padding-right: var(--space-3);
+    position: sticky;
+    /* Level with the section a link lands on. */
+    top: var(--anchor-offset);
+  }
+
+  .toc .toc__list {
+    gap: var(--space-1);
+  }
+
+  .toc .toc__list li::before {
+    content: none;
+  }
+
+  .toc .toc__list a {
+    color: var(--color-ink-muted);
+    text-decoration-color: currentColor;
+    text-decoration-line: none;
+  }
+
+  .toc .toc__list a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+  }
 }

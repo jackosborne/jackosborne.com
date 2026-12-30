@@ -6,6 +6,7 @@ const read = (relativePath) =>
   fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
 
 const sources = {
+  toc: read("src/_includes/partials/table-of-contents.html"),
   floating: read("src/_includes/partials/floating-bar.html"),
   tokens: read("src/_/css/tokens.css"),
   shared: read("src/_/css/style.css"),
@@ -16,6 +17,12 @@ const sources = {
 };
 
 const required = [
+  ["shared", "scroll-margin-top: var(--anchor-offset);"],
+  ["layout", "scroll-margin-top: var(--anchor-offset);"],
+  ["toc", "macro tableOfContents("],
+  ["toc", 'class="toc__list"'],
+  ["shared", ".toc .toc__list"],
+  ["layout", "{{ tableOfContents(["],
   ["floating", "macro floatingBar("],
   ["floating", "floating-bar__inner"],
   ["shared", ".floating-bar__button--primary"],
@@ -37,7 +44,6 @@ const required = [
   ["shared", ".prose figure.img"],
   ["pattern", ".pattern-state-focus"],
   ["pattern", "outline: var(--focus-ring-width) solid var(--color-focus);"],
-  ["pattern", "text-underline-offset: var(--link-underline-offset);"],
   ["pattern", "text-decoration-color: var(--color-link-visited);"],
   ["layout", "id=\"accessibility\""],
   ["layout", "<table class=\"data-table\">"],
@@ -90,6 +96,7 @@ const missing = required.filter(([source, fragment]) =>
 );
 
 const forbidden = [
+  ["pattern", /\.pattern-(?:index|kicker)\b/],
   ["layout", /work-card__stage/],
   ["card", /work-card--disabled|work-card__mock--placeholder/],
   ["pattern", /\.pattern-table\s*\{/],

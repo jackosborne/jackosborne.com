@@ -108,6 +108,7 @@
   --space-12: 96px;
   --space-16: 128px;
   --spacing-unit: var(--space-1);
+  --anchor-offset: var(--space-4);
   --layout-gap: 0.625rem;
 
   /* Shape */

@@ -2,24 +2,20 @@
 {% from "partials/project-detail.html" import projectDetail %}
 {% from "partials/page-intro.html" import pageIntro %}
 {% from "partials/floating-bar.html" import floatingBar %}
+{% from "partials/table-of-contents.html" import tableOfContents %}
 
 {% block content %}
 
 {{ pageIntro(title, site.domain, "The foundations, elements and interface patterns used across this site. This page is generated from the same tokens and components as the rest of the site, so it evolves with the work.") }}
 
 <div class="pattern-shell grid">
-  <aside class="pattern-index" aria-label="Pattern library sections">
-    <p class="pattern-kicker">Contents</p>
-    <nav>
-      <ol>
-        <li><a href="#how-this-is-built" data-pattern-section>How this is built</a></li>
-        <li><a href="#foundations" data-pattern-section>Foundations</a></li>
-        <li><a href="#elements" data-pattern-section>Elements</a></li>
-        <li><a href="#components" data-pattern-section>Components</a></li>
-        <li><a href="#accessibility" data-pattern-section>Accessibility</a></li>
-      </ol>
-    </nav>
-  </aside>
+  {{ tableOfContents([
+    { id: "how-this-is-built", title: "How this is built" },
+    { id: "foundations", title: "Foundations" },
+    { id: "elements", title: "Elements" },
+    { id: "components", title: "Components" },
+    { id: "accessibility", title: "Accessibility" }
+  ]) }}
 
   <div class="pattern-content">
     <section class="pattern-group" id="how-this-is-built" aria-labelledby="how-this-is-built-title">
@@ -98,6 +94,19 @@
           <li><code>72</code><span class="pattern-space pattern-space--9"></span></li>
           <li><code>96</code><span class="pattern-space pattern-space--12"></span></li>
         </ol>
+      </article>
+
+      <article class="pattern-specimen" id="anchor-offset">
+        <header class="pattern-specimen__header">
+          <h3>Anchor offset</h3>
+          <p>Every link that jumps within a page lands 32px from the top of the window: table of contents links, footnotes and the links back from them. <a href="#anchor-offset">Jump to this heading</a> to see it.</p>
+        </header>
+        <div class="pattern-code" data-pattern-code>
+          <div class="pattern-code__bar"><span>CSS</span><button type="button" data-copy-code>Copy</button></div>
+          <pre><code>:where(h2, h3, h4, :target) {
+  scroll-margin-top: var(--anchor-offset);
+}</code></pre>
+        </div>
       </article>
 
       <article class="pattern-specimen" id="grid">
@@ -314,6 +323,17 @@
     &lt;p class="page-intro__description"&gt;A focused explanation gives the page enough context.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/header&gt;</code></pre>
+        </div>
+      </article>
+
+      <article class="pattern-specimen">
+        <header class="pattern-specimen__header"><h3>Table of contents</h3><p>The one on this page is the component. On wide screens it stays beside the text and underlines the section being read. On smaller screens it is a list above the sections it links to.</p></header>
+        <div class="pattern-code" data-pattern-code>
+          <div class="pattern-code__bar"><span>Nunjucks</span><button type="button" data-copy-code>Copy</button></div>
+          <pre><code>{% raw %}{{ tableOfContents([
+  { id: "foundations", title: "Foundations" },
+  { id: "elements", title: "Elements" }
+]) }}{% endraw %}</code></pre>
         </div>
       </article>
 

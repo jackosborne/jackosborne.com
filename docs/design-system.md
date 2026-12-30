@@ -91,6 +91,7 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--space-12` | `96px` | — |
 | `--space-16` | `128px` | — |
 | `--spacing-unit` | `var(--space-1)` | — |
+| `--anchor-offset` | `var(--space-4)` | — |
 | `--layout-gap` | `0.625rem` | — |
 | `--radius-xsmall` | `4px` | — |
 | `--radius-small` | `12px` | — |
@@ -379,7 +380,7 @@ Within the supplement, labels remain muted while unlinked output values use prim
 song: ["Robert Palmer - Simply Irresistible", "https://example.com/song"]
 ```
 
-Numbered section labels and other small eyebrows use `<p class="section-label">`, not a heading, followed by their associated H2 or list. A label is not part of the document outline, so it must never skip heading levels (the page-introduction product eyebrow, “Footnotes” and the Work With Me table of contents use it too). In Markdown, leave a blank line after the label so the following H2 is still parsed as Markdown. On case studies, an H2 immediately following a label uses a single 16px top margin and drops its usual section `padding-top`, keeping the pair related without collapsing it into the tight page-introduction treatment. Lists and all other headings retain their standard spacing. The page-introduction eyebrow and H1 remain unchanged.
+Numbered section labels and other small eyebrows use `<p class="section-label">`, not a heading, followed by their associated H2 or list. A label is not part of the document outline, so it must never skip heading levels (the page-introduction product eyebrow and “Footnotes” use it too). In Markdown, leave a blank line after the label so the following H2 is still parsed as Markdown. On case studies, an H2 immediately following a label uses a single 16px top margin and drops its usual section `padding-top`, keeping the pair related without collapsing it into the tight page-introduction treatment. Lists and all other headings retain their standard spacing. The page-introduction eyebrow and H1 remain unchanged.
 
 Standalone prose blockquotes use the larger `--font-size-md` editorial treatment. On case studies, direct article blockquotes use the shared `--font-size-lead` size (18px on phones, 20px from 641px) with 1.5 line height, a 2px muted-ink left rule, and a 24px text inset. Their text mixes 85% muted ink with 15% primary ink for readable secondary emphasis. Keep the rule aligned to the reading column, omit extra bottom margin on the final paragraph, and retain the normal prose flow around the quotation. Blockquotes inside a `.quotes` review or testimonial grid use the regular body size and line height so several cards can be read together without competing with the surrounding case-study hierarchy. Cards stretch to the tallest item in each grid row. Text starts at the top and optional persona illustrations anchor at the bottom, separated from the text by at least 24px. Vertically stacked cards retain their natural height. Quote cards own their internal padding; generic prose-list spacing, including the last-item reset, does not apply inside `.quotes`.
 
@@ -563,7 +564,7 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
-- Headings and any in-page link target (`:target`) keep a 32px `scroll-margin-top`, so anchored content never lands flush against the viewport edge.
+- Every in-page jump lands `--anchor-offset` (32px) from the top of the window: table of contents links, footnotes, their return links and linked headings. It is set once, on headings and `:target` in `style.css`; don't add per-page offsets. The browser measures to the target's box, so put the space above a target outside it: as a margin, or as padding on the block before. If a target must carry its own top padding, as prose headings do, subtract that padding from its `scroll-margin-top`. Targets too close to the end of a page stop where the page does.
 - Links and form controls use `touch-action: manipulation`, which removes double-tap zoom delay on touch devices without disabling pinch zoom.
 - The `theme-color` meta tags match `--color-canvas` in each theme (`#ffffff` light, `#24262a` dark). Update them together if the canvas changes.
 
@@ -628,6 +629,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Availability status | `.product__status` | `home.css` | Implemented as quiet metadata beside the timeline when a case study is unavailable; do not style it as an action or overlay it on project imagery. |
 | Existing case-study banner | `#case-study .banner` | `project.css` | Legacy/implemented; preserve separately until a deliberate case-study migration. Animated banners never change colour or scale; only the play/pause button responds. |
 | Callout | `.callout` | `style.css` | Implemented and reusable for short contextual notices. |
+| Table of contents | `.toc`, `tableOfContents` | `style.css`, `partials/table-of-contents.html`, `table-of-contents.js` | Shared by the Pattern Library and Work With Me: a sticky rail with the current section underlined from 1140px, and a vertical list in the page below that. |
 | Blog supplement | `.post-details` | `style.css` | Always-visible editorial metadata with a divider, heading, and optional location, mood, and song rows. |
 | Project details | `.content-meta .project-detail` | `style.css` | Implemented for case-study details: always-visible labelled groups, no disclosure. |
 | Floating controls | `.floating-bar`, `.floating-bar__button` | `style.css`, `partials/floating-bar.html` | Shared narration, record picker and ticket-filter shell; optional primary/selected buttons, progress and horizontal scrolling. |
@@ -648,6 +650,15 @@ Status: Implemented and reusable. Use `.callout` for a short contextual notice i
 - An icon is optional and should be decorative unless it communicates information not present in the text.
 - Keep the message brief; do not use callouts as generic cards or stack several consecutively.
 - Blog post age warnings use a 24px (`--space-3`) bottom margin to group the notice with the opening paragraph, while preserving the spacing from the title above.
+
+#### Table of contents
+
+Status: Implemented and reusable. Use the `tableOfContents` macro in `partials/table-of-contents.html` for long pages with distinct sections, and load `/_/js/table-of-contents.min.js` on the same page. One piece of markup covers both placements.
+
+- From 1140px it sits in the left gutter, starts level with the content and sticks at `--anchor-offset` (32px) from the top of the window, level with the section a link lands on. Links are muted without underlines; the section being read is ink with an underline, as are hover and keyboard focus.
+- Below 1140px it is a “Table of contents” label above a vertical list with em-dash markers and ordinary underlined links, wherever the macro is placed in the page. It scrolls away with the text. Do not turn it into a horizontal or sticky bar.
+- The script marks the current link with `aria-current`, which also carries the styling. A section becomes current once it passes 30% of the window height (240px at most); nothing is current while the reader is still above the first section.
+- The label is always “Table of contents”, without a number, and the links are unnumbered even where the section headings have numbers. The page's own stylesheet sets the space around the list.
 
 #### Homepage work card
 

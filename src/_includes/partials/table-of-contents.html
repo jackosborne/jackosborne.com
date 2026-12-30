@@ -1,0 +1,16 @@
+{#- In-page table of contents: a list where it is placed, and a sticky rail in
+    the left gutter from 1140px. Pages that use it also load
+    /_/js/table-of-contents.min.js for the current-section state.
+    No blank lines in the output, so it can be called from Markdown. -#}
+{% macro tableOfContents(items) -%}
+<nav class="toc" aria-label="Table of contents" data-toc>
+  <div class="toc__inner">
+    <p class="toc__title">Table of contents</p>
+    <ul class="toc__list">
+      {%- for item in items %}
+      <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</nav>
+{%- endmacro %}
