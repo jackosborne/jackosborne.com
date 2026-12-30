@@ -457,11 +457,12 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's three-column grid, so its links always start on the text's left edge when they sit beside the name:
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. The footer follows the header's edges, so its links always start on the text's left edge when they sit beside the name:
 
-- From 1360px: Home in the left margin, Contact in the right margin, and Explore, Utilities and Elsewhere spread with equal gaps across the 40rem reading column.
-- From 1024px to 1359px: the same three columns, with the middle groups stacked in one column on the reading column's left edge, 24px between groups. Spreading them any narrower crowds the email address.
+- From 1024px: Home in the left margin, Explore on the left edge of the 40rem reading column, and Contact on the outer right edge. Space Explore, Utilities, Elsewhere and Contact with equal gaps between them.
 - Below 1024px: everything stacks at the page gutter, because the margin is too narrow for the name.
+
+The groups:
 
 - Home reads “Jack Osborne” and stays at the outer left edge, aligned with the name in the header and the copyright.
 - Explore groups About and Blog.
@@ -471,7 +472,7 @@ Use whitespace to separate the footer from the page. Leave the top edge borderle
 
 At rest, only the current page uses primary ink. All other links, including the email address, use muted ink. Hover brings links to primary ink and adds an underline.
 
-On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
+On desktop, align “© 2005–[current year]” with Home in the bottom row. Leave the name out, because it already sits directly above. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
 
 When stacked, order the groups Home, Explore, Utilities, Elsewhere and Contact, with 24px between them. Keep 8px between links within each group at every width. At 640px and below, use 24px top padding, left-align Back to top 24px below Contact and place the copyright 24px below it, aligned to the same edge. Do not convert the footer into cards or a large colored band.
 

@@ -582,28 +582,12 @@ footer[role="contentinfo"] > .wrapper {
   row-gap: var(--space-3);
 }
 
-.footer-groups {
-  display: grid;
-  row-gap: var(--space-3);
-}
-
-/* Name and email take the margins, with every other link in one column on the
-   reading column's left edge. Below this the margin is too narrow for the name. */
+/* The name takes the left margin and About starts on the reading column's left
+   edge. The auto columns share the spare width, so the gaps from there to the
+   email are equal. Below this the margin is too narrow for the name. */
 @media screen and (min-width: 1024px) {
   .site-footer-nav {
-    grid-template-columns: minmax(0, 1fr) min(100%, var(--reading-width)) minmax(0, 1fr);
-  }
-
-  .site-footer-nav > :last-child {
-    justify-self: end;
-  }
-}
-
-/* The links spread across the reading column once the email has room beside it. */
-@media screen and (min-width: 1360px) {
-  .footer-groups {
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
+    grid-template-columns: calc((100% - var(--reading-width)) / 2) repeat(3, auto) max-content;
   }
 }
 
