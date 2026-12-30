@@ -328,36 +328,46 @@ a.work-card:visited {
   aspect-ratio: 1;
 }
 
+/* Savewise: one framed browser with the phone inset on its right edge. The
+   browser keeps the label's clearance on every side, so the hover chip never
+   sits on the screenshot. Where the stage is wider than 3:2 the browser grows
+   to fill it and crops from the bottom of the page, keeping its window bar. */
 .work-card--split-stage {
-  --composition-lift: var(--space-2);
   --composition-label-gap: 12px;
-  --composition-bottom-clearance: calc(var(--label-inset) + var(--label-height) + var(--composition-label-gap));
-  /* Preserve the browser’s resting clearance above the label. */
-  --composition-height-limit: calc((var(--stage-height) - 2 * var(--composition-bottom-clearance)) / 1.04 + 2 * var(--composition-lift));
+  --composition-inset: calc(var(--label-inset) + var(--label-height) + var(--composition-label-gap));
+}
+
+.work-card--split-stage .work-card__media {
+  padding: var(--composition-inset);
 }
 
 .work-card__composition {
   position: relative;
-  top: calc(-1 * var(--composition-lift));
-  width: min(100%, max(0px, var(--composition-height-limit) * 1.65));
-  aspect-ratio: 1.65;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 3 / 2;
 }
 
 .work-card__composition .work-card__mock.laptop {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: auto;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto;
+}
+
+.work-card__composition .work-card__mock.laptop img {
+  object-fit: cover;
+  object-position: top center;
 }
 
 .work-card__composition .work-card__mock.phone {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: 3%;
+  bottom: 5%;
   z-index: 1;
   width: auto;
-  height: 85%;
+  height: 80%;
 }
 
 .work-card__composition picture {
@@ -471,24 +481,6 @@ body:is(#home, #pattern) .work-card__text h3 {
     width: 100%;
   }
 
-  .work-card--split-stage .work-card__media {
-    padding: var(--home-card-space);
-  }
-
-  .work-card__composition {
-    width: min(100%, max(0px, min(var(--composition-height-limit), var(--stage-height) - 2 * var(--home-card-space)) * 1.65));
-    aspect-ratio: 1.65;
-  }
-
-  .work-card--split-stage .work-card__mock.phone {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    width: auto;
-    height: 85%;
-  }
-
 }
 
 @media (max-width: 1023px) {
@@ -567,6 +559,32 @@ html.skip-entrance body#home main[role="main"] {
 
   .work-card--single-phone:not(.work-card--half) .work-card__mock.phone {
     height: min(calc(var(--shared-phone-height) * 1.12 + clamp(0px, calc((1280px - 100vw) * .7), 180px)), 100%);
+  }
+}
+
+/* Savewise on phones: the laptop is too small to read at this width, so the
+   split stage shows the phone alone, sized like the other single-phone cards. */
+@media (max-width: 640px) {
+  .work-card--split-stage .work-card__mock.laptop {
+    display: none;
+  }
+
+  .work-card--split-stage .work-card__media {
+    padding: var(--space-4);
+  }
+
+  .work-card--split-stage .work-card__composition {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .work-card--split-stage .work-card__composition .work-card__mock.phone {
+    position: static;
+    height: 100%;
   }
 }
 
