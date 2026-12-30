@@ -91,6 +91,7 @@ This section is generated from `src/_/css/tokens.css`. Do not edit it manually. 
 | `--space-12` | `96px` | — |
 | `--space-16` | `128px` | — |
 | `--spacing-unit` | `var(--space-1)` | — |
+| `--anchor-offset` | `var(--space-4)` | — |
 | `--layout-gap` | `0.625rem` | — |
 | `--radius-xsmall` | `4px` | — |
 | `--radius-small` | `12px` | — |
@@ -563,7 +564,7 @@ The existing Eleventy styles also use `540px`, `768px`, and `1140px` breakpoints
 - Never encode project availability through opacity alone; pair it with clear text such as “Coming soon.”
 - Honor `prefers-reduced-motion` for entrance, scroll, hover, and topographic effects.
 - Keep visible focus treatment on every interactive element, not only project cards.
-- Headings and any in-page link target (`:target`) keep a 32px `scroll-margin-top`, so anchored content never lands flush against the viewport edge.
+- Every in-page jump lands `--anchor-offset` (32px) from the top of the window: table of contents links, footnotes, their return links and linked headings. It is set once, on headings and `:target` in `style.css`; don't add per-page offsets. The browser measures to the target's box, so put the space above a target outside it: as a margin, or as padding on the block before. If a target must carry its own top padding, as prose headings do, subtract that padding from its `scroll-margin-top`. Targets too close to the end of a page stop where the page does.
 - Links and form controls use `touch-action: manipulation`, which removes double-tap zoom delay on touch devices without disabling pinch zoom.
 - The `theme-color` meta tags match `--color-canvas` in each theme (`#ffffff` light, `#24262a` dark). Update them together if the canvas changes.
 
@@ -654,7 +655,7 @@ Status: Implemented and reusable. Use `.callout` for a short contextual notice i
 
 Status: Implemented and reusable. Use the `tableOfContents` macro in `partials/table-of-contents.html` for long pages with distinct sections, and load `/_/js/table-of-contents.min.js` on the same page. One piece of markup covers both placements.
 
-- From 1140px it sits in the left gutter, starts level with the content and sticks 32px from the top of the window. Links are muted without underlines; the section being read is ink with an underline, as are hover and keyboard focus.
+- From 1140px it sits in the left gutter, starts level with the content and sticks at `--anchor-offset` (32px) from the top of the window, level with the section a link lands on. Links are muted without underlines; the section being read is ink with an underline, as are hover and keyboard focus.
 - Below 1140px it is a “Table of contents” label above a vertical list with em-dash markers and ordinary underlined links, wherever the macro is placed in the page. It scrolls away with the text. Do not turn it into a horizontal or sticky bar.
 - The script marks the current link with `aria-current`, which also carries the styling. A section becomes current once it passes 30% of the window height (240px at most); nothing is current while the reader is still above the first section.
 - The label is always “Table of contents”, without a number, and the links are unnumbered even where the section headings have numbers. The page's own stylesheet sets the space around the list.

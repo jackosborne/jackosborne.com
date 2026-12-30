@@ -96,6 +96,19 @@
         </ol>
       </article>
 
+      <article class="pattern-specimen" id="anchor-offset">
+        <header class="pattern-specimen__header">
+          <h3>Anchor offset</h3>
+          <p>Every link that jumps within a page lands 32px from the top of the window: table of contents links, footnotes and the links back from them. <a href="#anchor-offset">Jump to this heading</a> to see it.</p>
+        </header>
+        <div class="pattern-code" data-pattern-code>
+          <div class="pattern-code__bar"><span>CSS</span><button type="button" data-copy-code>Copy</button></div>
+          <pre><code>:where(h2, h3, h4, :target) {
+  scroll-margin-top: var(--anchor-offset);
+}</code></pre>
+        </div>
+      </article>
+
       <article class="pattern-specimen" id="grid">
         <header class="pattern-specimen__header">
           <h3>Grid</h3>

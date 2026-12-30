@@ -17,6 +17,8 @@ const sources = {
 };
 
 const required = [
+  ["shared", "scroll-margin-top: var(--anchor-offset);"],
+  ["layout", "scroll-margin-top: var(--anchor-offset);"],
   ["toc", "macro tableOfContents("],
   ["toc", 'class="toc__list"'],
   ["shared", ".toc .toc__list"],

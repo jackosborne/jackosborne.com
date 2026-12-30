@@ -26,10 +26,12 @@ body#pattern .pattern-content {
   min-width: 0;
 }
 
-body#pattern .pattern-group + .pattern-group {
-  border-top: 1px solid var(--color-divider);
-  margin-top: var(--space-16);
-  padding-top: var(--space-16);
+/* Dividers belong to the block above, so a link to a section lands on its
+   heading and not on the space before it (see --anchor-offset). */
+body#pattern .pattern-group:not(:last-child) {
+  border-bottom: 1px solid var(--color-divider);
+  margin-bottom: var(--space-16);
+  padding-bottom: var(--space-16);
 }
 
 body#pattern .pattern-group__header {
@@ -75,10 +77,10 @@ body#pattern .pattern-caption {
   text-transform: uppercase;
 }
 
-body#pattern .pattern-specimen + .pattern-specimen {
-  border-top: 1px solid var(--color-divider);
-  margin-top: var(--space-9);
-  padding-top: var(--space-9);
+body#pattern .pattern-specimen:not(:last-child) {
+  border-bottom: 1px solid var(--color-divider);
+  margin-bottom: var(--space-9);
+  padding-bottom: var(--space-9);
 }
 
 body#pattern .pattern-specimen__header {
@@ -595,9 +597,9 @@ body#pattern .pattern-motion-demo button:focus-visible span {
     margin-bottom: var(--space-9);
   }
 
-  body#pattern .pattern-group + .pattern-group {
-    margin-top: var(--space-12);
-    padding-top: var(--space-12);
+  body#pattern .pattern-group:not(:last-child) {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-12);
   }
 
   body#pattern .pattern-group__header,
