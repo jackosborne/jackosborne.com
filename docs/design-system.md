@@ -457,7 +457,7 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 ### Footer
 
-Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, lay out Home, Explore, Utilities, Elsewhere and Contact as five sibling columns across the full wrapper, with equal gaps between them. Size each column to its longest link and left-align the links within it. The columns do not follow the reading column.
+Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, lay out Home, Explore, Utilities, Elsewhere and Contact as five sibling columns across the full wrapper, with the links left-aligned within each. From 1140px, where the header becomes three columns, start Explore on the left edge of the 40rem reading column, in line with the header navigation and body text, and space the starts of Utilities, Elsewhere and Contact evenly across the rest. Below 1140px, use equal gaps between the columns.
 
 - Home stays at the outer left edge, aligned with the header and copyright.
 - Explore groups About and Blog.
