@@ -4,7 +4,7 @@
       <section class="footer-col" aria-labelledby="footer-site">
         <h2 id="footer-site" class="visually-hidden">Site</h2>
         <ul class="footer-links">
-          <li><a href="/"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="/"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>Jack Osborne</a></li>
         </ul>
       </section>
 
@@ -49,7 +49,9 @@
       <section class="footer-col" aria-labelledby="footer-contact">
         <h2 id="footer-contact" class="visually-hidden">Contact</h2>
         <ul class="footer-links">
-          <li><a href="mailto:{{ site.email }}">Email</a></li>
+          <li class="footer-email">
+            {% include "partials/copy-email.html" %}
+          </li>
         </ul>
       </section>
     </nav>

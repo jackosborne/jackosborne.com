@@ -604,6 +604,10 @@ footer[role="contentinfo"] > .wrapper {
   margin-top: var(--space-1);
 }
 
+.footer-email {
+  position: relative;
+}
+
 .site-footer a,
 footer[role="contentinfo"] a {
   color: var(--color-ink-muted);
@@ -669,6 +673,10 @@ footer[role="contentinfo"] .copyright {
   .site-footer-nav {
     grid-template-columns: 1fr;
     row-gap: var(--space-3);
+  }
+
+  .footer-email .email {
+    justify-items: start;
   }
 
   .site-footer .copyright,

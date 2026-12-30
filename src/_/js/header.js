@@ -1,13 +1,4 @@
 (() => {
-  const copyButton = document.querySelector("[data-copy-email]");
-  const feedback = copyButton?.querySelector(".email__feedback");
-  const copyStatus = document.querySelector(".copy-status");
-
-  if (!copyButton || !feedback || !copyStatus) return;
-
-  let feedbackTimer;
-  let pointerActivation = false;
-
   const copyWithFallback = (text) => {
     const input = document.createElement("textarea");
     input.value = text;
@@ -32,30 +23,43 @@
     copyWithFallback(email);
   };
 
-  const showFeedback = (message) => {
-    window.clearTimeout(feedbackTimer);
-    feedback.textContent = message;
-    copyStatus.textContent = message;
-    copyButton.classList.add("is-copied");
+  // The header and footer each have a copy button with its own confirmation.
+  const setUpCopyButton = (copyButton) => {
+    const feedback = copyButton.querySelector(".email__feedback");
+    const copyStatus = copyButton.parentElement.querySelector(".copy-status");
 
-    feedbackTimer = window.setTimeout(() => {
-      copyButton.classList.remove("is-copied");
-    }, 2400);
+    if (!feedback || !copyStatus) return;
+
+    let feedbackTimer;
+    let pointerActivation = false;
+
+    const showFeedback = (message) => {
+      window.clearTimeout(feedbackTimer);
+      feedback.textContent = message;
+      copyStatus.textContent = message;
+      copyButton.classList.add("is-copied");
+
+      feedbackTimer = window.setTimeout(() => {
+        copyButton.classList.remove("is-copied");
+      }, 2400);
+    };
+
+    copyButton.addEventListener("pointerdown", () => {
+      pointerActivation = true;
+    }, { passive: true });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await copyEmail(copyButton.dataset.copyEmail);
+        showFeedback("Email copied");
+      } catch {
+        showFeedback("Couldn’t copy email");
+      } finally {
+        if (pointerActivation) copyButton.blur();
+        pointerActivation = false;
+      }
+    });
   };
 
-  copyButton.addEventListener("pointerdown", () => {
-    pointerActivation = true;
-  }, { passive: true });
-
-  copyButton.addEventListener("click", async () => {
-    try {
-      await copyEmail(copyButton.dataset.copyEmail);
-      showFeedback("Email copied");
-    } catch {
-      showFeedback("Couldn’t copy email");
-    } finally {
-      if (pointerActivation) copyButton.blur();
-      pointerActivation = false;
-    }
-  });
+  document.querySelectorAll("[data-copy-email]").forEach(setUpCopyButton);
 })();

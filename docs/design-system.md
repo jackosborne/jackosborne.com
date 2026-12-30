@@ -459,13 +459,13 @@ On mobile, all About content becomes a single reading column. The visual system 
 
 Use whitespace to separate the footer from the page. Leave the top edge borderless. Use the same navigation layout on every page, including full-width collections and the homepage. Above 640px, lay out Home, Explore, Utilities, Elsewhere and Contact as five sibling columns across the full wrapper, with the links left-aligned within each. From 1140px, where the header becomes three columns, start Explore on the left edge of the 40rem reading column, in line with the header navigation and body text, and space the starts of Utilities, Elsewhere and Contact evenly across the rest. Below 1140px, use equal gaps between the columns.
 
-- Home stays at the outer left edge, aligned with the header and copyright.
+- Home reads “Jack Osborne” and stays at the outer left edge, aligned with the name in the header and the copyright.
 - Explore groups About and Blog.
 - Utilities groups RSS, Sitemap and Pattern Library.
 - Elsewhere lists LinkedIn, Twitter and GitHub in that order.
-- Contact holds Email alone, on the outer right edge, in line with the header email and Back to top. It returns to the left edge at 640px and below.
+- Contact holds the full email address alone, on the outer right edge, in line with the header email and Back to top. It copies the address with the same confirmation as the header, through `partials/copy-email.html`. It returns to the left edge at 640px and below.
 
-At rest, only the current page uses primary ink. All other links, including Email, use muted ink. Hover brings links to primary ink and adds an underline.
+At rest, only the current page uses primary ink. All other links, including the email address, use muted ink. Hover brings links to primary ink and adds an underline.
 
 On desktop, align “© 2005–[current year] Jack Osborne” with Home in the bottom row. Align Back to top and its arrow to the right edge of that row. Use a 16px arrow with a 1.75-unit stroke in its 22-unit viewBox and a 4px gap after the label. Extend the link’s tap area vertically to 44px without shifting the visible label. Use regular 16px text throughout the footer, including the monospaced copyright years. Keep the bottom row muted with 32px bottom padding at every width. Leave 72px below navigation on desktop.
 
@@ -608,7 +608,7 @@ The new homepage is the target visual direction. The Eleventy project is the mig
 | Editorial table | `.prose table`, `.data-table` | `style.css` | Implemented and reusable; Markdown tables inherit the prose contract, while standalone tables opt in with `.data-table`. Includes quiet borders, generous cells, and alternating row surfaces by default; case studies use the header surface and horizontal-divider treatment documented below. |
 | Editorial figure | `.prose figure.img` | `style.css` | Implemented and reusable; use the `.bg` wrapper for the shared stage surface and pair captions with an optional muted secondary `<span>`. Combine with `.breakout` for grid-width media. |
 | Site header and navigation | `.site-header`, `.site-nav`, `header[role="banner"]` | `style.css` | Implemented; uses the 24-track Home/context/email composition with a dynamic current-page hierarchy. |
-| Copy confirmation | `.email__feedback`, `.copy-status` | `style.css`, `partials/header.html`, `header.js` | Implemented as a vertical text transition within the header email action, paired with a polite visually hidden live region. |
+| Copy confirmation | `.email__feedback`, `.copy-status` | `style.css`, `partials/copy-email.html`, `header.js` | Implemented as a vertical text transition within the header and footer email actions, paired with a polite visually hidden live region. |
 | Site footer | `.site-footer`, `footer[role="contentinfo"]` | `style.css` | Implemented. |
 | Interior page introduction | `.page-intro` | `style.css`, `partials/page-intro.html` | Implemented; use the macro for the standard structure and its caller block for local additions. |
 | Homepage introduction | `.hero` | `home.css` | Implemented from the new homepage prototype. |
