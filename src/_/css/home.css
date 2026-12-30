@@ -419,6 +419,15 @@ a.work-card:visited {
   transform: translateY(0);
 }
 
+/* Touch screens can't hover, so the label stays visible at rest. */
+@media (hover: none) {
+  .work-card:not(.work-card--disabled) .work-card__text {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 body:is(#home, #pattern) .work-card__text h3 {
   margin: 0;
   color: inherit;
