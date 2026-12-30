@@ -493,6 +493,15 @@ Use the duration tokens rather than literal times: `--duration-instant` (120ms) 
 - Use the existing expressive ease: `cubic-bezier(.16, 1, .3, 1)`.
 - Run entrance motion only above 640px and only when reduced motion is not requested.
 
+### Signature
+
+Work With Me ends with Jack’s signature, which signs itself once per page load when it scrolls fully into view. It is a one-off sign-off, not a pattern for other line art.
+
+- The ink is the original filled artwork. A mask follows the pen’s route in writing order: the J and its flourish, a short lift, then “ack”. The mask is removed when the signing ends, so the finished signature is always the untouched original.
+- `--signature-duration` on `.signature` (2s) sets the pace of the whole thing; both strokes and the lift scale with it. This is longer than the duration tokens because it imitates handwriting, not an interface response.
+- Without JavaScript, in print, or with reduced motion, the finished signature shows with no animation. Nothing is stored between visits.
+- If the artwork changes, retrace the pen paths in `partials/signature.html` and update both `--pen-length` values.
+
 ### Hover and press
 
 Every rounded, filled surface that can be clicked responds the same way, with one change per state. Hover and keyboard focus shift the fill one step. Pressing settles the shape inward. Nothing moves on hover. This covers homepage cards, `.button-link`, the play/pause button on case-study banners, the PechaKucha arrows and the buttons inside the floating bar.

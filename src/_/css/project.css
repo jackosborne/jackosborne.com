@@ -834,3 +834,36 @@
 #case-study .work-more--empty .work-more__back {
   margin-top: 0;
 }
+
+/* Signature on Work With Me. It signs itself once when it scrolls into view;
+   project.js adds the classes and skips them under reduced motion. Change
+   --signature-duration to speed the whole thing up or slow it down. */
+.signature {
+  --signature-duration: 2s;
+}
+.signature svg {
+  max-width: 100%;
+}
+/* Each dash is a little longer than its line, so no dot of ink shows early. */
+.signature__pen--j {
+  --pen-length: 453px;
+}
+.signature__pen--ack {
+  --pen-length: 204px;
+}
+@media screen {
+  .signature.is-unsigned .signature__pen {
+    stroke-dasharray: calc(var(--pen-length) + 6px);
+    stroke-dashoffset: calc(var(--pen-length) + 9px);
+  }
+  /* The J speeds up into its flourish; the smaller letters start and end slowly. */
+  .signature.is-signing .signature__pen--j {
+    animation: signature-write calc(var(--signature-duration) * 0.52) ease-in 200ms forwards;
+  }
+  .signature.is-signing .signature__pen--ack {
+    animation: signature-write calc(var(--signature-duration) * 0.42) ease-in-out calc(var(--signature-duration) * 0.58 + 200ms) forwards;
+  }
+}
+@keyframes signature-write {
+  to { stroke-dashoffset: 0; }
+}

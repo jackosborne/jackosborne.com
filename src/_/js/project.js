@@ -94,3 +94,34 @@ window.addEventListener("DOMContentLoaded", () => {
   images[0].addEventListener("load", prepare);
   prepare();
 });
+
+// Work With Me: sign the page once, when the signature is fully in view.
+// Without JavaScript, or with reduced motion, the finished signature just shows.
+window.addEventListener("DOMContentLoaded", () => {
+  const signature = document.querySelector(".signature");
+  const ink = signature?.querySelector(".signature__ink");
+  if (!ink || !("IntersectionObserver" in window)) return;
+
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    signature.classList.add("is-signing");
+  }, { threshold: 0.95 });
+
+  function finish() {
+    observer.disconnect();
+    ink.removeAttribute("mask");
+    signature.classList.remove("is-unsigned", "is-signing");
+  }
+
+  ink.setAttribute("mask", "url(#signature-pen)");
+  signature.classList.add("is-unsigned");
+  signature.querySelector(".signature__pen--ack").addEventListener("animationend", finish);
+  motion.addEventListener("change", () => {
+    if (motion.matches) finish();
+  });
+  observer.observe(signature);
+});
