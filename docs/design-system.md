@@ -657,7 +657,7 @@ Status: Implemented and reusable. Use the `tableOfContents` macro in `partials/t
 - From 1140px it sits in the left gutter, starts level with the content and sticks 32px from the top of the window. Links are muted without underlines; the section being read is ink with an underline, as are hover and keyboard focus.
 - Below 1140px it is a “Table of contents” label above a vertical list with em-dash markers and ordinary underlined links, wherever the macro is placed in the page. It scrolls away with the text. Do not turn it into a horizontal or sticky bar.
 - The script marks the current link with `aria-current`, which also carries the styling. A section becomes current once it passes 30% of the window height (240px at most); nothing is current while the reader is still above the first section.
-- Pass a number (`"00"`) only on pages whose sections are numbered. The page's own stylesheet sets the space around the list.
+- The label is always “Table of contents”, without a number, and the links are unnumbered even where the section headings have numbers. The page's own stylesheet sets the space around the list.
 
 #### Homepage work card
 

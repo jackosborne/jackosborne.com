@@ -20,7 +20,7 @@ This README<sup><a href="#fn-1" id="fnref-1" class="footnote">1</a></sup> is for
   { id: "working-style", title: "Working Style" },
   { id: "team-rituals", title: "Team Rituals" },
   { id: "strengths--growth-areas", title: "Strengths & Growth Areas" }
-], "00") }}
+]) }}
 
 
 <div id="guiding-principles" class="">
