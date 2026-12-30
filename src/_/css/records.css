@@ -72,7 +72,7 @@
   z-index: 2;
   overflow: hidden;
   background: #111;
-  transform-origin: center bottom;
+  transform-origin: left bottom;
   transition: transform var(--duration-base) ease;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.04) inset,
@@ -186,7 +186,8 @@
 .record-card:hover .record-card__sleeve,
 .record-card:focus-within .record-card__sleeve,
 .record-card.is-picked .record-card__sleeve {
-  transform: perspective(900px) rotateX(4deg) rotateZ(-1.5deg) translateY(2px);
+  /* Tips over to the left on its bottom corner, flat to the page. */
+  transform: rotate(-1.5deg);
 }
 
 .record-card:hover .record-card__vinyl,
